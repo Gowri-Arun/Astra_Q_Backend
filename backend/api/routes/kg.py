@@ -35,7 +35,7 @@ async def kg_satellites(user_id: str = Depends(rate_limited_user)):
         return get_kg_satellites()
     except Exception as e:
         logger.error("KG satellites fetch failed: %s", e)
-        return []
+        raise HTTPException(status_code=503, detail="Knowledge graph unavailable")
 
 
 @router.get("/kg/satellites/{name}")
@@ -61,4 +61,4 @@ async def kg_products_endpoint(
         return get_kg_products(satellite)
     except Exception as e:
         logger.error("KG products fetch failed: %s", e)
-        return []
+        raise HTTPException(status_code=503, detail="Knowledge graph unavailable")

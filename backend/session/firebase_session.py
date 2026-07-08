@@ -120,13 +120,14 @@ def get_history(user_id: str, thread_id: str) -> List[Dict]:
     docs = col_ref.order_by("timestamp").stream()
     history: List[Dict] = []
     for d in docs:
+        data = d.to_dict() or {}
         history.append({
             "id": d.id,
-            "role": d.get("role"),
-            "content": d.get("content"),
-            "timestamp": d.get("timestamp"),
-            "sources_json": d.get("sources_json", "[]"),
-            "mode": d.get("mode", ""),
+            "role": data.get("role"),
+            "content": data.get("content"),
+            "timestamp": data.get("timestamp"),
+            "sources_json": data.get("sources_json", "[]"),
+            "mode": data.get("mode", ""),
         })
     return history
 

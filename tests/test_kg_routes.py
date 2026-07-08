@@ -37,6 +37,15 @@ def test_kg_graph_degrades_gracefully(client, monkeypatch):
     assert "error" in res.json()
 
 
+def test_kg_satellites_503_when_neo4j_down(client, monkeypatch):
+    def boom():
+        raise RuntimeError("cannot resolve address")
+
+    monkeypatch.setattr(kg_routes, "get_kg_satellites", boom)
+    res = client.get("/api/kg/satellites")
+    assert res.status_code == 503
+
+
 def test_satellite_detail_404_for_unknown(client, monkeypatch):
     monkeypatch.setattr(kg_routes, "get_kg_satellite_detail", lambda name: None)
     assert client.get("/api/kg/satellites/NOPE").status_code == 404
