@@ -1,10 +1,8 @@
 import os
 import logging
-from typing import Annotated
 
-import firebase_admin
 from firebase_admin import auth
-from fastapi import Depends, Header, HTTPException
+from fastapi import Header, HTTPException
 
 logger = logging.getLogger(__name__)
 
@@ -27,7 +25,6 @@ def _extract_bearer_token(authorization: str | None) -> str:
 
 
 async def verify_firebase_token(authorization: str | None = Header(None)) -> str:
-    """FastAPI dependency that verifies a Firebase ID token and returns the UID."""
     token = _extract_bearer_token(authorization)
     try:
         decoded = auth.verify_id_token(token, check_revoked=True)
@@ -48,14 +45,12 @@ async def verify_firebase_token(authorization: str | None = Header(None)) -> str
     return uid
 
 
-def get_user_id(
-    auth_required: bool,
-    firebase_uid: str | None,
-    request_user_id: str | None,
-) -> str:
-    """Resolve user_id based on AUTH_REQUIRED mode."""
-    if auth_required:
-        if not firebase_uid:
-            raise HTTPException(status_code=401, detail="Authentication required")
-        return firebase_uid
-    return request_user_id or "anonymous"
+async def get_current_user(authorization: str | None = Header(None)) -> str:
+    if _is_auth_required():
+        return await verify_firebase_token(authorization)
+    if authorization:
+        try:
+            return await verify_firebase_token(authorization)
+        except HTTPException:
+            pass
+    return "anonymous"

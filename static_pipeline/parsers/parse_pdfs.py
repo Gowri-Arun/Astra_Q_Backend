@@ -27,7 +27,7 @@ for file in os.listdir(pdf_dir):
             with pdfplumber.open(pdf_path) as pdf:
                 text = "\n".join([page.extract_text() or "" for page in pdf.pages])
 
-            print(f"text (truncated): {text[:1000]}...\n")  # Print only first 1000 chars for brevity
+
 
             parsed = {
                 "filename": file,
