@@ -1,0 +1,16 @@
+# Data pipeline dependencies: scraping MOSDAC, parsing documents, building the
+# FAISS index, and populating the Neo4j knowledge graph. NOT needed at runtime.
+#
+#   pip install -r requirements.txt -r requirements-pipeline.txt
+
+# === Index building ===
+langchain-text-splitters>=0.3
+
+# === Scraping ===
+requests>=2.32,<3.0
+playwright>=1.52,<2.0
+beautifulsoup4>=4.13,<5.0
+
+# === Utilities ===
+schedule>=1.2,<2.0
+tqdm>=4.67,<5.0

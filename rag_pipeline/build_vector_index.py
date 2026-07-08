@@ -1,5 +1,5 @@
 """
-Phase 5: Build FAISS vector index from docs_parsed.
+Build the FAISS vector index from parsed documents.
 
 - Input:  ../static_pipeline/output/docs_parsed/*.json
   Each JSON should contain:
@@ -11,24 +11,22 @@ Phase 5: Build FAISS vector index from docs_parsed.
 
 - Output: ./faiss_store/  (FAISS index + docstore)
 
-Keeps:
-- RecursiveCharacterTextSplitter (chunk_size=500, overlap=100)
-- HuggingFaceEmbeddings with all-MiniLM-L6-v2
-- Metadata: {"source": filename, "satellite": ..., "parameter": ..., "region": ... (if present)}
+Embeddings use fastembed (ONNX) with all-MiniLM-L6-v2 — this MUST match the
+query-side backend in retrieve.py, so rebuild the index after any change to
+EMBEDDING_MODEL_NAME or the embedding library.
+
+Run from the repo root:  python -m rag_pipeline.build_vector_index
 """
 
-import os
 import json
+import os
 from pathlib import Path
 from typing import List
 
-from sentence_transformers import SentenceTransformer
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_community.embeddings import FastEmbedEmbeddings
+from langchain_community.vectorstores import FAISS as LC_FAISS
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.vectorstores import FAISS as LC_FAISS
-from tqdm import tqdm
-
 
 # --------- Paths & Config ---------
 
@@ -40,7 +38,6 @@ FAISS_FOLDER = CURRENT_DIR / "faiss_store"
 EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 CHUNK_SIZE = 500
 CHUNK_OVERLAP = 100
-BATCH_SIZE = 64
 
 
 # --------- Core Helpers ---------
@@ -76,7 +73,6 @@ def load_docs_parsed(json_folder: Path) -> List[Document]:
         # Core metadata: always set a usable source
         source = data.get("url") or data.get("filename") or filename
 
-        # Optional “friends” if present in JSON
         metadata = {
             "source": source,
         }
@@ -100,34 +96,18 @@ def load_docs_parsed(json_folder: Path) -> List[Document]:
     return all_docs
 
 
-def build_embeddings(texts: List[str]):
-    """Embed texts in batches using HuggingFaceEmbeddings (all-MiniLM-L6-v2)."""
-    print("[build_vector_index] Initializing embedding model:", EMBEDDING_MODEL_NAME)
-    _ = SentenceTransformer(EMBEDDING_MODEL_NAME)  # kept for parity with old script
-    embedding_wrapper = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL_NAME)
-
-    embeddings = []
-    print("[build_vector_index] Embedding documents...")
-    for i in tqdm(range(0, len(texts), BATCH_SIZE), desc="Embedding Batches"):
-        batch = texts[i : i + BATCH_SIZE]
-        batch_embeds = embedding_wrapper.embed_documents(batch)
-        embeddings.extend(batch_embeds)
-
-    return embeddings, embedding_wrapper
-
-
 def build_faiss_index(docs: List[Document], faiss_folder: Path) -> None:
     """Create FAISS index from Documents and save to disk."""
     if not docs:
         raise ValueError("No documents provided to build FAISS index.")
 
-    texts = [doc.page_content for doc in docs]
-    embeddings, embedding_wrapper = build_embeddings(texts)
+    print("[build_vector_index] Initializing embedding model:", EMBEDDING_MODEL_NAME)
+    embeddings = FastEmbedEmbeddings(model_name=EMBEDDING_MODEL_NAME)
 
-    # Use the original docs to keep metadata
+    print(f"[build_vector_index] Embedding {len(docs)} chunks and building index...")
     vectorstore = LC_FAISS.from_documents(
         documents=docs,
-        embedding=embedding_wrapper,
+        embedding=embeddings,
     )
 
     faiss_folder.mkdir(parents=True, exist_ok=True)
@@ -135,11 +115,10 @@ def build_faiss_index(docs: List[Document], faiss_folder: Path) -> None:
     print(f"[build_vector_index] FAISS index saved to: {faiss_folder}")
 
 
-
 # --------- Entry Point ---------
 
 def main():
-    print("[build_vector_index] Phase 5: building vector index for RAG backend")
+    print("[build_vector_index] Building vector index for RAG backend")
     docs = load_docs_parsed(JSON_FOLDER)
     build_faiss_index(docs, FAISS_FOLDER)
     print("[build_vector_index] Done.")

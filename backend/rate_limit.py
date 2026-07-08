@@ -59,13 +59,22 @@ _limiter = InMemoryRateLimiter()
 
 def check_rate_limit(identifier: str) -> None:
     """
-    Raise HTTPException 429 if rate limit exceeded.
+    Raise HTTPException 429 (with Retry-After) if rate limit exceeded.
     identifier should be Firebase UID or client IP.
     """
     from fastapi import HTTPException
 
     if not _limiter.is_allowed(identifier):
-        raise HTTPException(status_code=429, detail="Rate limit exceeded. Please try again later.")
+        limit, window = _get_config()
+        raise HTTPException(
+            status_code=429,
+            detail="Rate limit exceeded. Please try again later.",
+            headers={
+                "Retry-After": str(window),
+                "X-RateLimit-Limit": str(limit),
+                "X-RateLimit-Remaining": "0",
+            },
+        )
 
 
 def get_rate_limit_headers(identifier: str) -> Dict[str, str]:

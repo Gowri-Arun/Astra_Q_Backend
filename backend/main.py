@@ -1,22 +1,40 @@
-import os
-import uuid
 import logging
-from pathlib import Path
+import os
+import threading
+import uuid
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
 
-from backend.api.routes.chat import router as chat_router
-from backend.session.firebase_session import init_firebase
-from backend.session.neo4j_session import get_driver, close_driver
-
 ROOT_DIR = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT_DIR / ".env")
 
+from backend.logging_config import request_id_var, setup_logging  # noqa: E402
+
+setup_logging()
+
+from backend.api.routes.chat import router as chat_router  # noqa: E402
+from backend.api.routes.kg import router as kg_router  # noqa: E402
+from backend.api.routes.search import router as search_router  # noqa: E402
+from backend.api.routes.share import router as share_router  # noqa: E402
+from backend.api.routes.suggestions import router as suggestions_router  # noqa: E402
+from backend.api.routes.threads import router as threads_router  # noqa: E402
+from backend.api.routes.upload import router as upload_router  # noqa: E402
+from backend.api.routes.user import router as user_router  # noqa: E402
+from backend.session.firebase_session import init_firebase  # noqa: E402
+from backend.session.neo4j_session import close_driver, get_driver  # noqa: E402
+
 logger = logging.getLogger(__name__)
+
+
+def _warm_up_rag() -> None:
+    from rag_pipeline.retrieve import warm_up
+
+    warm_up()
 
 
 @asynccontextmanager
@@ -33,15 +51,30 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logger.warning("Neo4j not available at startup: %s", e)
 
+    if os.getenv("RAG_WARMUP", "true").strip().lower() in ("true", "1", "yes", "on"):
+        threading.Thread(target=_warm_up_rag, name="rag-warmup", daemon=True).start()
+
     yield
 
     close_driver()
     logger.info("Neo4j driver closed")
 
 
-app = FastAPI(lifespan=lifespan)
+app = FastAPI(
+    title="Astra-Q API",
+    description="AI assistant for ISRO MOSDAC satellite data — hybrid RAG + Knowledge Graph.",
+    version="1.0.0",
+    lifespan=lifespan,
+)
 
 app.include_router(chat_router, prefix="/api")
+app.include_router(threads_router, prefix="/api")
+app.include_router(user_router, prefix="/api")
+app.include_router(search_router, prefix="/api")
+app.include_router(kg_router, prefix="/api")
+app.include_router(upload_router, prefix="/api")
+app.include_router(share_router, prefix="/api")
+app.include_router(suggestions_router, prefix="/api")
 
 
 _SECURITY_HEADERS = {
@@ -67,7 +100,11 @@ class RequestIDMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         request_id = str(uuid.uuid4())
         request.state.request_id = request_id
-        response = await call_next(request)
+        token = request_id_var.set(request_id)
+        try:
+            response = await call_next(request)
+        finally:
+            request_id_var.reset(token)
         response.headers["X-Request-ID"] = request_id
         return response
 
@@ -107,11 +144,12 @@ app.add_middleware(
 @app.get("/health")
 async def health():
     neo4j_ok = False
-    faiss_ok = False
     firebase_ok = False
+    faiss_status = "missing"
 
     try:
         from backend.session.firebase_session import get_db
+
         get_db()
         firebase_ok = True
     except Exception:
@@ -125,19 +163,27 @@ async def health():
         pass
 
     try:
-        from rag_pipeline.retrieve import retriever
-        faiss_ok = retriever is not None
+        from rag_pipeline.retrieve import vectorstore_status
+
+        faiss_status = vectorstore_status()
     except Exception:
         pass
 
     status = "ok" if (firebase_ok and neo4j_ok) else "degraded"
-    return {"status": status, "firebase": firebase_ok, "neo4j": neo4j_ok, "faiss": faiss_ok}
+    return {
+        "status": status,
+        "firebase": firebase_ok,
+        "neo4j": neo4j_ok,
+        "faiss": faiss_status in ("loaded", "available"),
+        "faiss_status": faiss_status,
+    }
 
 
 @app.get("/health/ready")
 async def health_ready():
     try:
         from backend.session.firebase_session import get_db
+
         get_db()
         return {"ready": True}
     except Exception:

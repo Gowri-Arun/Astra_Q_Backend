@@ -369,6 +369,97 @@ def search_messages(user_id: str, query: str) -> List[Dict]:
     return results
 
 
+# ---------------- SHARE LINKS ----------------
+
+SHARED_COLLECTION = "shared_threads"
+
+
+def create_share(user_id: str, thread_id: str) -> Optional[str]:
+    """Create (or reuse) a public share token for a thread.
+
+    Returns the token, or None if the thread doesn't exist.
+    """
+    import secrets
+
+    db = get_db()
+    thread_ref = (
+        db.collection("users")
+        .document(user_id)
+        .collection(THREAD_COLLECTION)
+        .document(thread_id)
+    )
+    snap = thread_ref.get()
+    if not snap.exists:
+        return None
+
+    data = snap.to_dict()
+    existing = data.get("share_token")
+    if existing:
+        # Reuse if the share doc still exists (idempotent)
+        share_snap = db.collection(SHARED_COLLECTION).document(existing).get()
+        if share_snap.exists:
+            return existing
+
+    token = secrets.token_urlsafe(16)
+    db.collection(SHARED_COLLECTION).document(token).set({
+        "user_id": user_id,
+        "thread_id": thread_id,
+        "title": data.get("title", "Shared chat"),
+        "created_at": SERVER_TIMESTAMP,
+    })
+    thread_ref.update({"share_token": token})
+    return token
+
+
+def revoke_share(user_id: str, thread_id: str) -> bool:
+    """Revoke a thread's share link. Returns True if one was revoked."""
+    db = get_db()
+    thread_ref = (
+        db.collection("users")
+        .document(user_id)
+        .collection(THREAD_COLLECTION)
+        .document(thread_id)
+    )
+    snap = thread_ref.get()
+    if not snap.exists:
+        return False
+    token = snap.to_dict().get("share_token")
+    if not token:
+        return False
+    db.collection(SHARED_COLLECTION).document(token).delete()
+    thread_ref.update({"share_token": None})
+    return True
+
+
+def get_shared_thread(token: str) -> Optional[Dict]:
+    """Resolve a share token to its thread content. Strips user identifiers."""
+    db = get_db()
+    share_snap = db.collection(SHARED_COLLECTION).document(token).get()
+    if not share_snap.exists:
+        return None
+    share = share_snap.to_dict()
+    owner_id = share.get("user_id")
+    thread_id = share.get("thread_id")
+    if not owner_id or not thread_id:
+        return None
+
+    messages = get_history(owner_id, thread_id)
+    return {
+        "title": share.get("title", "Shared chat"),
+        "created_at": share.get("created_at"),
+        "messages": [
+            {
+                "role": m["role"],
+                "content": m["content"],
+                "timestamp": m.get("timestamp"),
+                "sources_json": m.get("sources_json", "[]"),
+                "mode": m.get("mode", ""),
+            }
+            for m in messages
+        ],
+    }
+
+
 def save_trace(
     trace_id: str,
     user_id: str,

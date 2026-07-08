@@ -3,6 +3,8 @@ import os
 import re
 from typing import List, Dict, Optional
 
+from backend.domain_terms import mentions_entity as _mentions_entity
+
 class Mode(str, Enum):
     KG = "kg"
     RAG = "rag"
@@ -301,40 +303,7 @@ def is_domain_followup(question: str, history: list) -> bool:
     return False
 
 
-# ---------------- ENTITY DETECTION ----------------
-
-_SATELLITE_NAMES = (
-    "insat-3d", "insat-3a", "insat-3b", "insat-3dadr", "insat",
-    "oceansat-3", "oceansat-2", "oceansat",
-    "scatsat-1", "scatsat",
-    "cartosat-1", "cartosat-2", "cartosat-3", "cartosat",
-    "risat-1", "risat",
-    "resourcesat-1", "resourcesat-2", "resourcesat",
-    "megha-tropiques", "megha",
-    "saral", "alTIKA",
-    "nagos-1", "nagos",
-    "gsat-31", "gsat",
-    "hylas-4", "hylas",
-)
-
-_PRODUCT_KEYWORDS = (
-    "sst", "sea surface temperature", "rainfall", "rain",
-    "ocean", "wind", "chlorophyll", "ndvi", "vegetation",
-    "cloud", "moisture", "temperature", "humidity",
-    "precipitation", "snow", "ice", "flood",
-)
-
-
-def _mentions_entity(q: str) -> bool:
-    """Check if the question mentions a specific satellite or product type."""
-    q_lower = q.lower()
-    for name in _SATELLITE_NAMES:
-        if name in q_lower:
-            return True
-    for kw in _PRODUCT_KEYWORDS:
-        if kw in q_lower:
-            return True
-    return False
+# Entity detection lives in backend.domain_terms (shared with KG + suggestions).
 
 
 # ---------------- MAIN ROUTING ----------------

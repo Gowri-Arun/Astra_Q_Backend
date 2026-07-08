@@ -97,6 +97,67 @@ def get_kg_satellites() -> List[Dict]:
         return satellites
 
 
+def get_kg_satellite_detail(name: str) -> Optional[Dict]:
+    """Full detail for one satellite: props, products (with parameters/regions),
+    and payloads. Case-insensitive name match. Returns None if unknown."""
+    driver = get_driver()
+    with driver.session() as s:
+        sat_result = s.run(
+            """
+            MATCH (s:Satellite)
+            WHERE toLower(s.name) = toLower($name)
+            OPTIONAL MATCH (s)-[:CARRIES]->(pl:Payload)
+            WITH s, collect(DISTINCT properties(pl)) AS payloads
+            RETURN s.name AS name, properties(s) AS props, payloads
+            LIMIT 1
+            """,
+            name=name,
+        )
+        record = sat_result.single()
+        if record is None:
+            return None
+
+        props = dict(record["props"])
+        props.pop("name", None)
+        payloads = [p for p in record["payloads"] if p]
+
+        products_result = s.run(
+            """
+            MATCH (s:Satellite)-[:PRODUCES]->(p:Product)
+            WHERE toLower(s.name) = toLower($name)
+            OPTIONAL MATCH (p)-[:OBSERVES]->(param:Parameter)
+            OPTIONAL MATCH (p)-[:COVERS]->(r:Region)
+            OPTIONAL MATCH (p)-[:USES_ALGORITHM]->(a:Algorithm)
+            WITH p,
+                 collect(DISTINCT param.name) AS parameters,
+                 collect(DISTINCT r.name) AS regions,
+                 collect(DISTINCT a.name) AS algorithms
+            RETURN p.name AS name, properties(p) AS props,
+                   parameters, regions, algorithms
+            ORDER BY p.name
+            """,
+            name=name,
+        )
+        products = []
+        for r in products_result:
+            p_props = dict(r["props"])
+            p_props.pop("name", None)
+            products.append({
+                "name": r["name"],
+                "parameters": [x for x in r["parameters"] if x],
+                "regions": [x for x in r["regions"] if x],
+                "algorithms": [x for x in r["algorithms"] if x],
+                **p_props,
+            })
+
+    return {
+        "name": record["name"],
+        "payloads": payloads,
+        "products": products,
+        **props,
+    }
+
+
 def get_kg_products(satellite: Optional[str] = None) -> List[Dict]:
     driver = get_driver()
     with driver.session() as s:

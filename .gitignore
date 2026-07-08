@@ -113,8 +113,8 @@ cython_debug/
 __pypackages__/
 
 # === ASTRA-Q specific ===
-# RAG vector store index (regenerated, not source)
-rag_pipeline/faiss_store/
+# NOTE: rag_pipeline/faiss_store/ is intentionally COMMITTED — deploys build
+# from git and need the index. Rebuild with: python -m rag_pipeline.build_vector_index
 
 # Scraper output & logs
 static_pipeline/output/

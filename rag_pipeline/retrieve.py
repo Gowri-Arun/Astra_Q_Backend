@@ -1,37 +1,32 @@
 """
 rag_pipeline/retrieve.py
 RAG pipeline with query expansion, improved prompting, and better source quality.
+
+All heavy resources (embeddings, FAISS index, Gemini client) are lazy-loaded
+on first use so the API can boot degraded without them and tests can import
+this module with no environment configured.
+
+Embeddings use fastembed (ONNX runtime) — the same all-MiniLM-L6-v2 model as
+before, but without the PyTorch dependency, keeping memory well under the
+512MB free-tier ceiling. The FAISS index must be built with the same backend
+(see build_vector_index.py).
 """
 
-import os
 import logging
+import os
+import re
+import threading
 from pathlib import Path
-from typing import List, Dict
+from typing import Dict, List, Optional
 
 from dotenv import load_dotenv
-from langchain_huggingface.embeddings import HuggingFaceEmbeddings
-from langchain_community.vectorstores import FAISS as LC_FAISS
-import google.generativeai as genai
-from google.api_core.exceptions import ResourceExhausted, GoogleAPIError
-import spacy
 
 logger = logging.getLogger(__name__)
 
-# ---------------- ENV + MODEL SETUP ----------------
+# ---------------- ENV ----------------
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT_DIR / ".env")
-
-gemini_api_key = os.getenv("GEMINI_API_KEY")
-if not gemini_api_key:
-    raise RuntimeError("GEMINI_API_KEY is not set. Add it to your root .env file.")
-genai.configure(api_key=gemini_api_key)
-
-# Parse comma-separated model list from env
-_gemini_models_raw = os.getenv("GEMINI_MODELS", "gemini-2.5-flash-lite,gemini-2.5-flash")
-GEMINI_MODELS: List[str] = [m.strip() for m in _gemini_models_raw.split(",") if m.strip()]
-if not GEMINI_MODELS:
-    raise RuntimeError("GEMINI_MODELS is empty. Add at least one model name to your root .env file.")
 
 # Token-saving defaults (configurable via env)
 RAG_TOP_K = int(os.getenv("RAG_TOP_K", "3"))
@@ -40,31 +35,94 @@ RAG_SOURCE_PREVIEW_CHARS = int(os.getenv("RAG_SOURCE_PREVIEW_CHARS", "800"))
 KG_FACTS_MAX = int(os.getenv("KG_FACTS_MAX", "5"))
 MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "700"))
 
-embedding_model_name = "sentence-transformers/all-MiniLM-L6-v2"
-embedding_wrapper = HuggingFaceEmbeddings(model_name=embedding_model_name)
+EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+FAISS_FOLDER = os.path.join(os.path.dirname(__file__), "faiss_store")
 
-CURRENT_DIR = os.path.dirname(__file__)  # rag_pipeline/
-faiss_folder = os.path.join(CURRENT_DIR, "faiss_store")
+# ---------------- LAZY RESOURCES ----------------
 
-vectorstore = LC_FAISS.load_local(
-    folder_path=faiss_folder,
-    embeddings=embedding_wrapper,
-    allow_dangerous_deserialization=True,
-)
+_lock = threading.Lock()
+_vectorstore = None
+_retriever = None
+_genai_configured = False
 
-retriever = vectorstore.as_retriever(search_kwargs={"k": RAG_TOP_K})
-
-
-# ---------------- CUSTOM EXCEPTIONS ----------------
 
 class GeminiQuotaError(Exception):
     """Raised when ALL Gemini models are exhausted."""
-    pass
+
+
+def _get_gemini_models() -> List[str]:
+    raw = os.getenv("GEMINI_MODELS", "gemini-2.5-flash-lite,gemini-2.5-flash")
+    models = [m.strip() for m in raw.split(",") if m.strip()]
+    if not models:
+        raise RuntimeError("GEMINI_MODELS is empty. Add at least one model name to your root .env file.")
+    return models
+
+
+def _ensure_genai():
+    """Configure the Gemini client once. Raises if GEMINI_API_KEY is missing."""
+    global _genai_configured
+    import google.generativeai as genai
+
+    if not _genai_configured:
+        api_key = os.getenv("GEMINI_API_KEY")
+        if not api_key:
+            raise RuntimeError("GEMINI_API_KEY is not set. Add it to your root .env file.")
+        genai.configure(api_key=api_key)
+        _genai_configured = True
+    return genai
+
+
+def _get_vectorstore():
+    """Load the FAISS index on first use (thread-safe)."""
+    global _vectorstore
+    if _vectorstore is not None:
+        return _vectorstore
+    with _lock:
+        if _vectorstore is not None:
+            return _vectorstore
+        from langchain_community.embeddings import FastEmbedEmbeddings
+        from langchain_community.vectorstores import FAISS as LC_FAISS
+
+        embeddings = FastEmbedEmbeddings(model_name=EMBEDDING_MODEL_NAME)
+        # allow_dangerous_deserialization is safe: the pickle is built by our
+        # own build_vector_index.py and committed with the repo.
+        _vectorstore = LC_FAISS.load_local(
+            folder_path=FAISS_FOLDER,
+            embeddings=embeddings,
+            allow_dangerous_deserialization=True,
+        )
+        logger.info("FAISS index loaded from %s", FAISS_FOLDER)
+    return _vectorstore
+
+
+def _get_retriever():
+    global _retriever
+    if _retriever is None:
+        _retriever = _get_vectorstore().as_retriever(search_kwargs={"k": RAG_TOP_K})
+    return _retriever
+
+
+def vectorstore_status() -> str:
+    """'loaded', 'available' (files on disk, not loaded yet), or 'missing'."""
+    if _vectorstore is not None:
+        return "loaded"
+    if os.path.isfile(os.path.join(FAISS_FOLDER, "index.faiss")):
+        return "available"
+    return "missing"
+
+
+def warm_up() -> None:
+    """Pre-load the FAISS index (call from a background thread post-startup)."""
+    try:
+        _get_retriever()
+    except Exception as e:
+        logger.warning("RAG warm-up failed: %s", e)
 
 
 # ---------------- MODEL HELPERS ----------------
 
-def _create_model(model_name: str) -> genai.GenerativeModel:
+def _create_model(model_name: str):
+    genai = _ensure_genai()
     return genai.GenerativeModel(model_name)
 
 
@@ -152,7 +210,11 @@ def rag_qa(
         GeminiQuotaError: If Gemini API quota is exhausted for this model.
         RuntimeError: If the Gemini API call fails for any other reason.
     """
+    from google.api_core.exceptions import GoogleAPIError, ResourceExhausted
+
     model = _create_model(model_name)
+    retriever = _get_retriever()
+    vectorstore = _get_vectorstore()
 
     # Main retrieval call
     retrieved_docs = retriever.invoke(query)
@@ -254,13 +316,31 @@ Answer:"""
 
 # ---------------- FALLBACK KEYWORD EXTRACTION ----------------
 
-nlp = spacy.load("en_core_web_sm")
+# Acronyms (SST, AMV), hyphenated satellite ids (INSAT-3D), or Capitalized words.
+_KEYWORD_RE = re.compile(r"\b([A-Z]{2,}(?:-\w+)?|[A-Z][a-z]{3,}(?:-\w+)?)\b")
+
+_STOPWORDS = {
+    "what", "whats", "which", "where", "when", "how", "why", "does", "do",
+    "the", "this", "that", "tell", "about", "explain", "describe", "list",
+    "give", "show", "please", "data", "products", "satellite", "satellites",
+}
 
 
-def extract_fallback_keyword(query: str) -> str:
-    doc = nlp(query)
-    entities = [ent.text for ent in doc.ents]
-    return entities[0] if entities else None
+def extract_fallback_keyword(query: str) -> Optional[str]:
+    """Pick the most salient keyword from the query without an NLP model.
+
+    Preference order: known domain acronyms, then acronym/capitalized tokens.
+    """
+    q_lower = query.lower()
+    for acronym in _QUERY_EXPANSIONS:
+        if re.search(rf"\b{re.escape(acronym)}\b", q_lower):
+            return acronym.upper()
+
+    candidates = [m.group(1) for m in _KEYWORD_RE.finditer(query)]
+    for token in candidates:
+        if token.lower() not in _STOPWORDS:
+            return token
+    return None
 
 
 # ---------------- SOURCE QUALITY ----------------
@@ -327,7 +407,7 @@ def _rerank_sources(sources: List[Dict], query: str) -> List[Dict]:
         if any(x in source_text for x in ["atbd", "sst", "sea surface temperature"]):
             score += 2
         for sat in _UNRELATED_SATELLITES:
-            if sat in source_text and not sat in q_lower:
+            if sat in source_text and sat not in q_lower:
                 score -= 3
         scored.append((score, s))
 
@@ -379,7 +459,7 @@ def run_rag_pipeline(
         fallback_keyword = extract_fallback_keyword(query)
 
     # Retrieve docs using expanded query for better recall
-    retrieved_docs = retriever.invoke(expanded_query)
+    retrieved_docs = _get_retriever().invoke(expanded_query)
 
     # Extract sources with deduplication
     raw_sources = [
@@ -393,8 +473,7 @@ def run_rag_pipeline(
     sources = _rerank_sources(sources, query)[:5]
 
     # Try each model in order; return on first success
-    last_quota_error = None
-    for model_name in GEMINI_MODELS:
+    for model_name in _get_gemini_models():
         try:
             answer = rag_qa(
                 history_aware_query,
@@ -406,8 +485,7 @@ def run_rag_pipeline(
                 "answer": answer,
                 "sources": sources,
             }
-        except GeminiQuotaError as e:
-            last_quota_error = e
+        except GeminiQuotaError:
             logger.warning("Model %s exhausted, trying next...", model_name)
             continue
         except RuntimeError as e:
@@ -437,6 +515,26 @@ def run_rag_pipeline(
         "sources": sources if sources else [],
         "error": "gemini_quota_exhausted",
     }
+
+
+# ---------------- RETRIEVER-ONLY SEARCH (no Gemini) ----------------
+
+def semantic_search(query: str, k: int = 8) -> List[Dict]:
+    """Return top-k chunks with similarity scores for the global search page."""
+    vectorstore = _get_vectorstore()
+    results = vectorstore.similarity_search_with_score(_expand_query(query), k=k)
+    out = []
+    for doc, score in results:
+        preview = doc.page_content[:RAG_SOURCE_PREVIEW_CHARS]
+        if len(doc.page_content) > RAG_SOURCE_PREVIEW_CHARS:
+            preview += "..."
+        out.append({
+            "source": doc.metadata.get("source", "Unknown"),
+            "content_preview": preview,
+            # FAISS returns L2 distance; convert to a bounded relevance score.
+            "score": round(1.0 / (1.0 + float(score)), 4),
+        })
+    return out
 
 
 if __name__ == "__main__":

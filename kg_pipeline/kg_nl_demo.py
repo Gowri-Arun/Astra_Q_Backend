@@ -193,56 +193,9 @@ Answer:"""
 
 def _extract_target_entity(question: str) -> Optional[str]:
     """Extract the primary satellite/entity the user is asking about."""
-    q = question.lower().strip()
+    from backend.domain_terms import extract_satellite
 
-    # Priority order: specific models first, then generic
-    satellite_patterns = [
-        ("insat-3dr", "INSAT-3DR"),
-        ("insat 3dr", "INSAT-3DR"),
-        ("insat-3d", "INSAT-3D"),
-        ("insat 3d", "INSAT-3D"),
-        ("insat-3a", "INSAT-3A"),
-        ("insat 3a", "INSAT-3A"),
-        ("insat-3b", "INSAT-3B"),
-        ("insat 3b", "INSAT-3B"),
-        ("insat", "INSAT"),
-        ("oceansat-3", "Oceansat-3"),
-        ("oceansat 3", "Oceansat-3"),
-        ("oceansat-2", "Oceansat-2"),
-        ("oceansat 2", "Oceansat-2"),
-        ("oceansat", "Oceansat"),
-        ("scatsat-1", "Scatsat-1"),
-        ("scatsat 1", "Scatsat-1"),
-        ("scatsat", "Scatsat"),
-        ("cartosat-1", "Cartosat-1"),
-        ("cartosat 1", "Cartosat-1"),
-        ("cartosat", "Cartosat"),
-        ("risat-1", "RISAT-1"),
-        ("risat 1", "RISAT-1"),
-        ("risat", "RISAT"),
-        ("resourcesat-2", "Resourcesat-2"),
-        ("resourcesat 2", "Resourcesat-2"),
-        ("resourcesat", "Resourcesat"),
-        ("megha-tropiques", "Megha-Tropiques"),
-        ("megha tropiques", "Megha-Tropiques"),
-        ("megha", "Megha-Tropiques"),
-        ("saral", "SARAL"),
-        ("kalpana-1", "Kalpana-1"),
-        ("kalpana 1", "Kalpana-1"),
-        ("kalpana", "Kalpana"),
-        ("gsat-31", "GSAT-31"),
-        ("gsat 31", "GSAT-31"),
-        ("gsat", "GSAT"),
-        ("hylas-4", "Hylas-4"),
-        ("hylas 4", "Hylas-4"),
-        ("hylas", "Hylas"),
-    ]
-
-    for pattern, name in satellite_patterns:
-        if pattern in q:
-            return name
-
-    return None
+    return extract_satellite(question)
 
 
 def _is_metadata_node(product_name: str) -> bool:
