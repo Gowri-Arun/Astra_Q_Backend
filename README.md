@@ -1,131 +1,141 @@
-# Astra-Q Backend
+# 🛰️ Astra-Q Backend
 
-AI-powered question-answering backend for India's [MOSDAC](https://mosdac.gov.in) satellite data. Ask natural language questions about Indian satellite products and receive accurate, context-aware answers.
+[![Backend CI](../../actions/workflows/backend-ci.yml/badge.svg)](../../actions/workflows/backend-ci.yml)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)
+![Neo4j](https://img.shields.io/badge/Neo4j-AuraDB-4581C3?logo=neo4j&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Auth%20%2B%20Firestore-FFCA28?logo=firebase&logoColor=black)
 
-## Overview
+The API behind **Astra-Q** — an AI assistant for ISRO's [MOSDAC](https://www.mosdac.gov.in) satellite data portal. It answers natural-language questions about Indian satellites and their data products by combining **semantic document retrieval (RAG)** with a **Neo4j knowledge graph**, synthesized by **Gemini**.
 
-Astra-Q combines vector-based retrieval (RAG) with a Neo4j knowledge graph, routing each question to the most effective path automatically. Firebase handles authentication (token verification) and session persistence (Firestore for threads, messages, preferences, feedback, traces). Neo4j is used exclusively for the knowledge graph.
+> The frontend lives in the companion repo **AstraQ_Frontend** — React 19 + TypeScript + Tailwind.
 
-## Key Features
+## How a question is answered
 
-- **Hybrid retrieval** — RAG (FAISS + Gemini) for document answers, KG (Neo4j) for structured queries, fusion mode for both
-- **Automatic mode routing** — greetings to deterministic path, listings to KG, explanations to RAG, mixed to fusion
-- **Firebase Auth** — server-side token verification via `firebase-admin`, with `AUTH_REQUIRED` toggle for dev
-- **Firestore sessions** — threads, messages, preferences, favorites, feedback, traces
-- **Neo4j Knowledge Graph** — satellite/product/parameter relationships + exploration API
-- **In-conversation memory** — store/recall values without LLM calls
-- **Glossary lookups** — deterministic answers for MOSDAC acronyms (no Gemini call)
-- **Answer caching** — in-memory TTL cache for repeated questions
-- **Rate limiting** — per-user sliding-window limiter
-- **File upload** — PDF/DOCX/TXT text extraction for context injection
-
-## Architecture
-
-```
-User → FastAPI (backend/main.py)
-         │
-         ├── /api/chat              — query routing → RAG/KG/both → answer
-         ├── /api/threads           — list / delete / favorite threads (Firestore)
-         ├── /api/thread/{id}       — message history (Firestore)
-         ├── /api/user/me           — get / update preferences (Firestore)
-         ├── /api/feedback          — submit feedback (Firestore)
-         ├── /api/search            — full-text search across messages (Firestore)
-         ├── /api/kg/graph          — graph visualization data (Neo4j)
-         ├── /api/kg/satellites     — satellite listing (Neo4j)
-         ├── /api/kg/products       — product details (Neo4j)
-         ├── /api/upload            — file text extraction
-         │
-         ├── Firebase Admin SDK     — auth + Firestore
-         ├── Neo4j                  — KG queries
-         ├── FAISS                  — vector search
-         ├── Rate limiter           — in-memory sliding window
-         └── Answer cache           — in-memory TTL cache
+```mermaid
+flowchart TD
+    Q[User question] --> R{Intent router<br/>regex, no LLM}
+    R -->|greeting / memory| CHAT[Deterministic reply<br/>no API cost]
+    R -->|glossary term| GLOSS[Glossary lookup<br/>cached]
+    R -->|listing question| KG[Knowledge graph<br/>Cypher templates]
+    R -->|explanation| RAG[FAISS retrieval<br/>fastembed ONNX]
+    R -->|entity + explanation| BOTH[KG + RAG fused]
+    KG -->|no results, needs synthesis| RAG
+    RAG --> GEM{Gemini<br/>model fallback chain}
+    BOTH --> GEM
+    GEM -->|quota exhausted| FB[Deterministic fallback<br/>from retrieved snippets]
+    GEM --> A[Answer + sources + thread_id]
+    KG --> A
+    CHAT --> A
+    GLOSS --> A
 ```
 
-## Tech Stack
+Key properties:
 
-| Component | Technology |
+- **Cheap first** — greetings, memory, and glossary terms never touch an LLM. Answers are cached (in-memory TTL) so repeated questions cost nothing.
+- **Degrades gracefully** — if Neo4j is paused, KG questions fall back to RAG; if Gemini quota is exhausted, retrieved document snippets are returned directly.
+- **Free-tier friendly** — embeddings run on `fastembed` (ONNX, no PyTorch), so the whole service fits in a 512 MB instance.
+
+## Stack
+
+| Concern | Technology |
 |---|---|
-| Language | Python 3.10+ |
-| Web Framework | FastAPI |
-| LLM | Google Gemini (auto-fallback across models) |
-| Vector Store | FAISS + sentence-transformers |
-| Knowledge Graph | Neo4j |
-| Auth | Firebase Admin SDK |
-| Persistence | Firestore |
-| NLP | spaCy |
+| API | FastAPI + Uvicorn |
+| Auth | Firebase Auth (Bearer ID tokens, verified server-side) |
+| Sessions / threads | Firestore (`users/{uid}/threads/{id}/messages`) |
+| Knowledge graph | Neo4j (`Satellite→PRODUCES→Product→OBSERVES→Parameter`, `COVERS→Region`, `CARRIES→Payload`) |
+| Vector search | FAISS + `all-MiniLM-L6-v2` via fastembed |
+| LLM | Gemini (configurable fallback chain via `GEMINI_MODELS`) |
+| Rate limiting / cache | In-memory (single instance by design — see Deployment) |
 
-## Quick Start
+## Quickstart
 
 ```bash
-# 1. Install
-pip install -r requirements.txt
+git clone <this repo> && cd AstraQ_Backend
+python -m venv .venv && source .venv/bin/activate   # .venv\Scripts\activate on Windows
+pip install -r requirements.txt -r requirements-dev.txt
 
-# 2. Configure
-cp .env.example .env
-# Edit .env: set Firebase credentials, Neo4j, Gemini API key
+cp .env.example .env   # fill in Firebase, Neo4j, Gemini credentials
 
-# 3. Run
 uvicorn backend.main:app --reload
-
-# 4. Check
-# http://localhost:8000/health
+# → http://127.0.0.1:8000/docs (OpenAPI), /health
 ```
 
-## Environment Variables
+The FAISS index ships with the repo (`rag_pipeline/faiss_store/`), so RAG works out of the box. Firebase and Neo4j are optional at boot — the app starts degraded and reports component status at `/health`.
 
-| Variable | Required | Purpose |
-|---|---|---|
-| `GOOGLE_APPLICATION_CREDENTIALS` | Yes* | Path to Firebase service account JSON |
-| `FIREBASE_SERVICE_ACCOUNT_B64` | Yes* | Base64-encoded service account (alt) |
-| `AUTH_REQUIRED` | No | `false` to skip auth in dev (default: `true`) |
-| `GEMINI_API_KEY` | Yes | Google Gemini API key |
-| `NEO4J_URI` | Yes | Neo4j connection URI |
-| `NEO4J_USERNAME` | Yes | Neo4j username |
-| `NEO4J_PASSWORD` | Yes | Neo4j password |
-| `ENABLE_KG` | No | `false` to disable KG (default: `true`) |
-| `FRONTEND_ORIGINS` | No | Allowed CORS origins (default: localhost) |
-| `CHAT_RATE_LIMIT_PER_MINUTE` | No | Rate limit (default: `20`) |
-
-*One Firebase credential method is required.
-
-## API Endpoints
-
-### Chat
-- `POST /api/chat` — send message, get AI answer (headers: `Authorization: Bearer <token>`)
-- `GET /api/thread/{id}` — get thread message history
-- `GET /api/threads` — list all threads
-- `DELETE /api/threads/{id}` — delete thread
-
-### Favorites
-- `POST /api/threads/{id}/favorite` — toggle favorite
-- `GET /api/threads/favorites` — list favorited threads
-
-### User
-- `GET /api/user/me` — get preferences
-- `PATCH /api/user/me` — update preferences (theme, language, display_name)
-
-### Feedback & Search
-- `POST /api/feedback` — submit feedback (rating 1-5 + text)
-- `GET /api/search?q=...` — search across messages
-
-### Knowledge Graph
-- `GET /api/kg/graph` — nodes + edges for visualization
-- `GET /api/kg/satellites` — all satellites with products
-- `GET /api/kg/products?satellite=X` — products with parameters + regions
-
-### Other
-- `POST /api/upload` — file upload (PDF/DOCX/TXT), returns extracted text
-- `GET /health` — status check (Firebase + Neo4j + FAISS)
-- `GET /health/ready` — readiness probe
-
-## Docker
+### Running tests
 
 ```bash
-docker build -t astraq-backend .
-docker run -p 8000:8000 --env-file .env astraq-backend
+pytest          # 61 tests, fully offline — no Firebase/Neo4j/Gemini needed
+ruff check backend rag_pipeline kg_pipeline tests
 ```
 
-## License
+### Rebuilding the vector index
 
-CC BY-NC 4.0
+Needed only if you change the corpus (`static_pipeline/output/docs_parsed/`) or the embedding model:
+
+```bash
+pip install -r requirements-pipeline.txt
+python -m rag_pipeline.build_vector_index
+```
+
+⚠️ The index **must** be built with the same embedding backend used at query time (fastembed / all-MiniLM-L6-v2) — mixing backends silently degrades retrieval.
+
+### Populating the knowledge graph
+
+```bash
+pip install -r requirements-pipeline.txt
+python kg_pipeline/populate_kg.py
+```
+
+## API surface
+
+All endpoints under `/api`, authenticated with `Authorization: Bearer <Firebase ID token>` unless noted. Full reference in [docs/API.md](docs/API.md); live OpenAPI at `/docs`.
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /chat` | Main Q&A (returns answer, sources, mode, `thread_id`) |
+| `GET/DELETE /threads`, `GET /thread/{id}` | Thread management + history with citations |
+| `POST /threads/{id}/favorite`, `GET /threads/favorites` | Favorites |
+| `POST/DELETE /threads/{id}/share`, `GET /share/{token}` | Public share links (the GET is unauthenticated) |
+| `GET /kg/graph`, `/kg/satellites`, `/kg/satellites/{name}`, `/kg/products` | Knowledge-graph exploration |
+| `GET /search`, `GET /search/docs` | Message search / semantic document search |
+| `POST /suggestions` | Follow-up question chips |
+| `POST /upload` | Text extraction from txt / pdf / docx |
+| `GET /health`, `/health/ready` | Health probes (no auth) |
+
+Rate-limited endpoints return `X-RateLimit-Limit` / `X-RateLimit-Remaining` headers, and `429` + `Retry-After` when exceeded.
+
+## Deployment
+
+Runs as a **Docker web service on Render's free tier** — full walkthrough in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), architecture deep-dive in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+**Single-instance by design:** the rate limiter and answer cache are in-memory. This is intentional for the free tier (one instance); scaling horizontally means swapping both for Redis — the seams are `backend/rate_limit.py` and `backend/answer_cache.py`.
+
+**Free-tier realities** (documented behavior, not bugs):
+
+- The instance sleeps after ~15 min idle; the first request afterwards takes ~50 s. The frontend shows a warm-up banner while this happens.
+- Neo4j AuraDB Free pauses after days of inactivity — resume it from the Neo4j console. KG queries fall back to RAG in the meantime.
+
+## Repository layout
+
+```
+backend/
+  main.py              # app factory, middleware, CORS, health
+  api/routes/          # one router per concern (chat, threads, kg, share, …)
+  api/schemas.py       # Pydantic models
+  services/            # chat orchestration, follow-up suggestions
+  auth/                # Firebase token verification
+  session/             # Firestore + Neo4j data access
+  rate_limit.py        # in-memory sliding window
+  answer_cache.py      # in-memory TTL cache
+  domain_terms.py      # shared satellite/product keyword lists
+rag_pipeline/          # FAISS index build + retrieval + Gemini synthesis
+kg_pipeline/           # Neo4j population + NL→Cypher querying
+static_pipeline/       # MOSDAC scraping & parsing (offline, not deployed)
+tests/                 # pytest suite (offline, fake Firestore)
+```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).

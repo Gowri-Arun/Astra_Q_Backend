@@ -1,0 +1,22 @@
+# Optional: ping the Render deployment every 10 minutes so the free-tier
+# instance never spins down (~50s cold starts otherwise).
+#
+# To enable: uncomment the `schedule` block and set RENDER_URL below (or as a
+# repository variable). Render free includes 750 instance-hours/month — enough
+# to keep exactly one service always on.
+name: Keep backend awake
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "*/10 * * * *"
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping health endpoint
+        env:
+          RENDER_URL: ${{ vars.RENDER_URL || 'https://YOUR-BACKEND.onrender.com' }}
+        run: |
+          curl -fsS --max-time 90 "$RENDER_URL/health/ready" && echo "awake"
