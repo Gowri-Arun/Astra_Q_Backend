@@ -171,6 +171,7 @@ class FakeFirestore:
 _PATCH_TARGETS = {
     "backend.services.chat_service": [
         "append_message", "get_history", "create_or_update_thread", "save_trace",
+        "get_or_create_preferences",
     ],
     "backend.api.routes.threads": [
         "get_history", "list_threads", "delete_thread", "toggle_favorite", "list_favorites",

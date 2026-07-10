@@ -31,6 +31,7 @@ from backend.session.firebase_session import (
     create_or_update_thread,
     get_history,
     save_trace,
+    get_or_create_preferences,
 )
 
 logger = logging.getLogger(__name__)
@@ -288,7 +289,6 @@ def handle_chat(user_id: str, payload: ChatRequest) -> ChatResponse:
     if mode in (Mode.RAG, Mode.BOTH):
         try:
             from rag_pipeline.retrieve import run_rag_pipeline
-            from backend.session.firebase_session import get_or_create_preferences
 
             prefs = get_or_create_preferences(user_id)
             rag_history = stored_history if is_domain_followup(payload.message, stored_history) else None
