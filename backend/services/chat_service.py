@@ -288,9 +288,11 @@ def handle_chat(user_id: str, payload: ChatRequest) -> ChatResponse:
     if mode in (Mode.RAG, Mode.BOTH):
         try:
             from rag_pipeline.retrieve import run_rag_pipeline
+            from backend.session.firebase_session import get_or_create_preferences
 
+            prefs = get_or_create_preferences(user_id)
             rag_history = stored_history if is_domain_followup(payload.message, stored_history) else None
-            rag_result = run_rag_pipeline(payload.message, history=rag_history)
+            rag_result = run_rag_pipeline(payload.message, history=rag_history, preferences=prefs)
             gemini_used = rag_result.get("error") != "gemini_quota_exhausted"
         except Exception as e:
             logger.error("RAG pipeline failed: %s", e)

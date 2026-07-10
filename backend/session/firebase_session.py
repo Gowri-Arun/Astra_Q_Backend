@@ -310,13 +310,19 @@ def get_or_create_preferences(user_id: str) -> Dict:
     db = get_db()
     doc_ref = db.collection("users").document(user_id)
     snap = doc_ref.get()
-    defaults = {"theme": "dark", "language": "en", "display_name": ""}
+    defaults = {
+        "display_name": "",
+        "voice_responses": False,
+        "system_persona": "standard",
+        "llm_temperature": 0.2,
+    }
     if snap.exists:
         data = snap.to_dict()
         return {
-            "theme": data.get("theme", "dark"),
-            "language": data.get("language", "en"),
             "display_name": data.get("display_name", ""),
+            "voice_responses": bool(data.get("voice_responses", False)),
+            "system_persona": data.get("system_persona", "standard"),
+            "llm_temperature": float(data.get("llm_temperature", 0.2)),
         }
     doc_ref.set(defaults, merge=True)
     return defaults
@@ -325,7 +331,7 @@ def get_or_create_preferences(user_id: str) -> Dict:
 def update_preferences(user_id: str, prefs: Dict) -> Dict:
     db = get_db()
     doc_ref = db.collection("users").document(user_id)
-    allowed = {"theme", "language", "display_name"}
+    allowed = {"display_name", "voice_responses", "system_persona", "llm_temperature"}
     updates = {k: v for k, v in prefs.items() if k in allowed}
     if updates:
         doc_ref.set(updates, merge=True)

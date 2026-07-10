@@ -84,15 +84,17 @@ class ThreadItem(BaseModel):
 
 
 class PreferencesModel(BaseModel):
-    theme: str = "dark"
-    language: str = "en"
     display_name: str = ""
+    voice_responses: bool = False
+    system_persona: str = "standard"
+    llm_temperature: float = 0.2
 
 
 class PreferencesUpdate(BaseModel):
-    theme: Optional[str] = None
-    language: Optional[str] = None
     display_name: Optional[str] = None
+    voice_responses: Optional[bool] = None
+    system_persona: Optional[str] = None
+    llm_temperature: Optional[float] = None
 
 
 class FeedbackRequest(BaseModel):
