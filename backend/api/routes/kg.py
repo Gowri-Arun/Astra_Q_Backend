@@ -3,7 +3,10 @@ backend/api/routes/kg.py
 Knowledge graph exploration endpoints (authenticated + rate limited).
 """
 
+import json
 import logging
+import re
+from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -62,3 +65,24 @@ async def kg_products_endpoint(
     except Exception as e:
         logger.error("KG products fetch failed: %s", e)
         raise HTTPException(status_code=503, detail="Knowledge graph unavailable")
+
+
+_JSON_PAGES_DIR = Path(__file__).resolve().parents[3] / "static_pipeline" / "output" / "json_pages"
+_SAFE_FILENAME = re.compile(r"^[\w\-]+\.json$")
+
+
+@router.get("/kg/doc/{filename}")
+async def kg_doc_content(filename: str, user_id: str = Depends(rate_limited_user)):
+    """Serve parsed MOSDAC page JSON for the document viewer."""
+    if not _SAFE_FILENAME.match(filename):
+        raise HTTPException(status_code=400, detail="Invalid filename")
+    filepath = (_JSON_PAGES_DIR / filename).resolve()
+    if not str(filepath).startswith(str(_JSON_PAGES_DIR.resolve())):
+        raise HTTPException(status_code=400, detail="Invalid path")
+    if not filepath.is_file():
+        raise HTTPException(status_code=404, detail="Document not found")
+    try:
+        return json.loads(filepath.read_text(encoding="utf-8"))
+    except Exception as e:
+        logger.error("Failed to read doc %s: %s", filename, e)
+        raise HTTPException(status_code=500, detail="Failed to read document")
