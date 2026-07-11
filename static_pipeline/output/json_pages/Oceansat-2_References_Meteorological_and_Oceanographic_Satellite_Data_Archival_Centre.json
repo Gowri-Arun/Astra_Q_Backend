@@ -1,0 +1,28 @@
+{
+  "url": "https://www.mosdac.gov.in/oceansat-2-references",
+  "title": "Oceansat-2 References | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "Oceansat-2 References",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "Analysed-Winds  (Size:583 KB Format:PDF Tool:PDFViewer)",
+    "High Spatial density winds  (Size:145 KB Format:PDF Tool:PDFViewer)",
+    "ATBD_SCAT_V1  (Size:1.02 MB Format:PDF Tool:PDFViewer)",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/Analysed-Winds.pdf",
+    "https://www.mosdac.gov.in/docs/High_Spatial_density_winds.pdf",
+    "https://www.mosdac.gov.in/docs/ATBD_SCAT_v1_fuldoc2.pdf",
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": "OCEANSAT-2",
+    "parameter": "ocean",
+    "region": null
+  }
+}

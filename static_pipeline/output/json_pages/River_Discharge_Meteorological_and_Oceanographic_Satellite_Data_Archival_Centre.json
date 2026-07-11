@@ -1,0 +1,36 @@
+{
+  "url": "https://www.mosdac.gov.in/river-discharge",
+  "title": "River Discharge | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "River Discharge",
+    "Data Access",
+    "Data Version",
+    "Data Sources",
+    "Processing Steps",
+    "References",
+    "Derivation Techniques and Algorithm",
+    "Limitations",
+    "Known problems with data",
+    "Related data collections",
+    "File Naming Convention",
+    "Tags",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "1. GDR tracked data of ENVISAT and Jason-2 (PISTACH Hydrology) at Yanam (estuarine side) and Bhadrachalam (riverine side) for the entire period of respective missions were obtained from",
+    "a. ENVISAT website(http://earth.esa.int/)  b.AVISO website(https://www.aviso.altimetry.fr )(Jason-2)2. SARAL/AltiKa data were obtained from MOSDAC website (http://www.mosdac.gov.in)",
+    "Altimetername_derived_water_height_river_discharge_Godavari_stationname_starting_date_ending_dateEnvisat_derived_water_height_river_discharge_Godavari_Bhadrachalam_Oct2002_Sep2010.txt",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": null,
+    "parameter": null,
+    "region": null
+  }
+}

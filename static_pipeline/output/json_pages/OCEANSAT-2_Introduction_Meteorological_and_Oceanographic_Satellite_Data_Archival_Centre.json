@@ -1,0 +1,26 @@
+{
+  "url": "https://www.mosdac.gov.in/oceansat-2-introduction",
+  "title": "OCEANSAT-2 Introduction | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "OCEANSAT-2 Introduction",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "India's Polar Satellite Launch Vehicle, PSLV-C14, in its 16th Mission launched 958 kg Oceansat-2 and six nano-satellites into a 720 km. intended Sun Synchronous Polar Orbit (SSPO) on September 23, 2009.",
+    "OCEANSAT-2 mission is an evolution of the OCEANSAT-1. IRS-P4 (OCEANSAT-I), launched in 1999, is a dedicated satellite for Ocean applications and carries two Payloads: Ocean Color Monitor (OCM) and Multi-frequency Scanning Microwave Radiometer (MSMR). Out of these two, OCM is providing valuable data which is used for various applications both within India and by International users. The most significant application areas are identification of Potential Fishery Zones (PFZ) using OCM data & prediction of Monsoon arrival using MSMR data. Experience from OCM data consisted into algorithms developed for atmospheric correction of the data and retrieval of parameters like Chlorophyll concentration, total suspended matter (TSM), estimation of primary productivity, detection of algal blooms.",
+    "OCEANSAT-2 provides same operational services as OCEANSAT-1 while adding new ones like atmospheric vertical profiles of temperature, pressure and humidity, wind fields over ocean surface, sea state, Ocean dynamics , and bio-physical parameters.",
+    "OCEANSAT-2 is equipped with three payloads: OCM, Scatterometer and ROSA. OCM was also present on OCEANSAT-I, Scatterometer and ROSA are new instruments. The OCEANSAT-2 data is received at the ISRO Ground Segment, located in Hyderabad, and also at the ASI Multimission National Centre (CNM) , located in Matera.",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": "OCEANSAT-2",
+    "parameter": "ocean",
+    "region": null
+  }
+}

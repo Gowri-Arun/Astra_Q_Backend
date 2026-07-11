@@ -1,0 +1,30 @@
+{
+  "url": "https://www.mosdac.gov.in/tools",
+  "title": "Softwares / Tools | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "Softwares / Tools",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "IDV Plugin for INSAT-3D | 3DR Data Products",
+    "Atmospheric Correction Model for Resourcesat-2 AWiFS data (SACRS2)",
+    "Megha Tropiques batch mode HDF5 to Binary/ASCII converter",
+    "Megha Tropiques HDF Viewer",
+    "Megha Tropiques batch mode HDF5 to Binary/ASCII converter",
+    "Megha Tropiques HDF Viewer",
+    "HDF5 TO ASCII converter for Kalpana1-VHRR PR products",
+    "HDF5 TO ASCII converter for Kalpana1-VHRR DP products",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": null,
+    "parameter": null,
+    "region": null
+  }
+}

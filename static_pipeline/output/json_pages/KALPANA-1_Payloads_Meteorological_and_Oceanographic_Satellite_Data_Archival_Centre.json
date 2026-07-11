@@ -1,0 +1,31 @@
+{
+  "url": "https://www.mosdac.gov.in/kalpana-1-payloads",
+  "title": "KALPANA-1 Payloads | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "KALPANA-1 Payloads",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "VHRR",
+    "VHRR/2 is a modified version of the VHRR heritage imagers flown on INSAT-2A, -2B, and -2E. The VHRR observes in VIS, water vapor and TIR bands providing a spatial resolution of 2 km in VIS band and 8 km for the rest. VHRR was developed by SAC (Satellite Application Center), Ahmedabad, India. The instrument operates in three scanning modes:",
+    "The nominal frame repetition rates are: 40, 30 and 20 minutes respectively. VHRR is an opto-mechanical system (whiskbroom type imager). The incoming solar radiation is reflected onto a Ritchey-Chretien telescope of 20 cm aperture by a beryllium scan mirror mounted at 45° to the optical axis. The optical system includes a gold-film dichoric beam-splitter that transmits visible light energy and reflects WV/TIR energy, so that the radiation from the Earth is channelized to the visible and IR focal planes simultaneously.",
+    "The visible band detector configuration consists of two staggered arrays of four silicon photodiodes each; while two sets of mercury-cadmium telluride (MCT) detector elements operating nominally at 100-110 K sense the WV/thermal radiation. The scan mirror is mounted on a two-axis, gimballed scan mechanism system to generate a 2-D image by sweeping the detector instantaneous field of view (FOV) across the Earth's surface in east to west (fast scan) and north to south (slow scan).",
+    "Schematic illustration of the VHRR instrument",
+    "DRT (Data Relay Transponder)",
+    "The DRT (Data Relay Transponder) is part of a DCS (Data Collection System) of ISRO. The objective is to collect data from unattended meteorological platforms in the ground segment. DRT receives receives signals from unattended weather data collection platforms and retransmits them to the central station. The data from these payloads are being used for comprehensive weather status and forecasting.",
+    "RF communication of DRT: Uplink frequency = 402.75 MHz; downlink frequency = 4506.05 MHz; bandwidth =± 100 kHz; EIRP = 21 dBW (min).",
+    "Note: MetSat-1 does not carry SAS&R (Satellite Aided Search and Rescue) system. In the INSAT-2 series, the INSAT-2A and -2B satellites carried SAS&R transponders as well as DRTs (Data Relay Transponders). According to ISRO information, INSAT-3A (launch April 9, 2003) and INSAT-3D (to be launched subsequently), will carry SAS&R and DRT payloads.",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": "KALPANA-1",
+    "parameter": null,
+    "region": null
+  }
+}

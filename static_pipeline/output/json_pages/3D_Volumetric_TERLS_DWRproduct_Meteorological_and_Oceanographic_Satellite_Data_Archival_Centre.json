@@ -1,0 +1,39 @@
+{
+  "url": "https://www.mosdac.gov.in/3d-volumetric-terls-dwrproduct",
+  "title": "3D Volumetric TERLS DWRproduct | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "3D Volumetric TERLS DWRproduct",
+    "Data Access",
+    "Data Version",
+    "Data Sources",
+    "Processing Steps",
+    "Derivation Techniques and Algorithm",
+    "Reference",
+    "File Naming Convention",
+    "Tags",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "These products contain the 3D volumetric gridded de-cluttered radar reflectivity and de-aliased radial velocity generated from the C-Band Thumba Equatorial Rocket Launching Station (TERLS) DWR Volumetric PPI Scan data. The data grid has dimensions of (81x481x481) with a horizontal resolution of (1 km x 1 km) and vertical resolution of (250 m). The maximum altitude considered in while gridding is 20.0 km. This product can be used for various hydrological and numerical weather prediction applications.",
+    "(1) Sambit Kumar Panda, Bipasha Paul Shukla, and Prashant Kumar, Clutter Mitigation and 3D volumetric gridding of TERLS DWR Reflectivity Data (V1.0), SAC Report,",
+    "SAC/EPSA/AOSG/SR/19/2018",
+    "(2) Sambit Kumar Panda, Prashant Kumar and Bipasha Paul Shukla, 2D-Multipass velocity dealiasing of TERLS DWR Data for cyclone Okchi (V1.0), SAC Report,",
+    "SAC/EPSA/AOSG/SR/09/2018",
+    "(3) Bipasha Paul Shukla, Prashant Kumar Saxena and Sambit Kumar Panda, Study of Tropical cyclone Okchi using TERLS DWR, SAC Report, SAC/EPSA/TDP/SR/09/2018",
+    "(4) Gianfranco Vulpiani, and Coauthors, 2012: On the use of dual-polarized c-band radar for operational rainfall retrieval in mountainous areas. J. Appl. Meteor., 51(2):405–425.",
+    "(5) Marco Gabella and Riccardo Notarpietro, 2002: Ground clutter characterization and elimination in mountainous terrain. In Use of radar observations in hydrological and NWP models, Katlenburg-Lindau, Copernicus, 305–311. URL: http://porto.polito.it/1411995/.",
+    "(6) Zhang et al. 2006, An Automated 2D Multipass Doppler Radar Velocity Dealiasing Scheme, J. of Atmos. and Ocean Tech, 23, 1239-1248, 2006",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": null,
+    "parameter": null,
+    "region": null
+  }
+}

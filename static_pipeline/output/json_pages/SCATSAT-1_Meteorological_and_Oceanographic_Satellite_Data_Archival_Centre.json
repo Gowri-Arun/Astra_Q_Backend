@@ -1,0 +1,23 @@
+{
+  "url": "https://www.mosdac.gov.in/scatsat-1",
+  "title": "SCATSAT-1 | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "SCATSAT-1",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "Scatsat-1 was launched by PSLV-C35 from Satish Dhawan Space Centre, Sriharikota on September 26, 2016. It carries the Ku-band Pencil Beam scatterometer (SCAT) payload developed by SAC-ISRO.",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": "SCATSAT-1",
+    "parameter": null,
+    "region": null
+  }
+}

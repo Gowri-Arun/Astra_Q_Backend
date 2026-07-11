@@ -1,0 +1,22 @@
+{
+  "url": "https://www.mosdac.gov.in/data-quality",
+  "title": "Data Quality | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "Data Quality",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": null,
+    "parameter": null,
+    "region": null
+  }
+}

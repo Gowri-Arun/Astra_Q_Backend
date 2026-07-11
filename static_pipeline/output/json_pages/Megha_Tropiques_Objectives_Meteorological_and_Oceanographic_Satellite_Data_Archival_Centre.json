@@ -1,0 +1,25 @@
+{
+  "url": "https://www.mosdac.gov.in/megha-tropiques-objectives",
+  "title": "Megha Tropiques Objectives | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "Megha Tropiques Objectives",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "The main objective of the Megha-Tropiques mission is to study the convective systems that influence the tropical weather and climate. The Megha-Tropiques mission goals are as follows:",
+    "The payloads have swaths of around 1700-200km. It is necessary to measure the above parameters for a minimum duration of 3 years in order to observe the inter-annual variability and getting an opportunity to observe El Nino-type events in the tropics.",
+    "The satellite is launched into a non-sun synchronous orbit, unlike other IRS spacecraft. This Megha-Tropiques satellite carries four payloads namely, MADRAS-a microwave imager, SAPHIR-scanning radiometer instrument, SCARAB-scanner for radiative budget and GPS occultation receiver for atmospheric studies. The major orbit parameters are:",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": "MEGHA-TROPIQUES",
+    "parameter": null,
+    "region": null
+  }
+}

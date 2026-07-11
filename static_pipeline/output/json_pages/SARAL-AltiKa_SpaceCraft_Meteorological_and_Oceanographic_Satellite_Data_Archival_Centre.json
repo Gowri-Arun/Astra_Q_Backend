@@ -1,0 +1,27 @@
+{
+  "url": "https://www.mosdac.gov.in/saral-altika-spacecraft",
+  "title": "SARAL-AltiKa SpaceCraft | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "SARAL-AltiKa SpaceCraft",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "The 450 kg satellite consists of a SSB/ IMS-2 platform and a SARAL/AltiKa specific payload module. The platform provides all housekeeping functions including propulsion, electrical power, command and data handling, telecommunications, and attitude control. The payload module provides mechanical, electrical, thermal, and dynamical support to the SARAL/AltiKa instruments.",
+    "The SARAL satellite is mainly composed of:",
+    "The SARAL payload includes the following components:",
+    "The AltiKa instrument consists of a Ka-band altimeter and an embedded dual frequency radiometer.",
+    "And the ARGOS-3 instrument (and associated components) that has its own mission on-board the SARAL satellite as part of the ARGOS system.",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": "SARAL",
+    "parameter": null,
+    "region": null
+  }
+}

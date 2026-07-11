@@ -1,0 +1,23 @@
+{
+  "url": "https://www.mosdac.gov.in/oceansat-3-objectives",
+  "title": "OCEANSAT-3 Objectives | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "OCEANSAT-3 Objectives",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "To ensure the data continuity of Ocean colour and wind vector data to sustain the operational applications.",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": "OCEANSAT-3",
+    "parameter": "ocean",
+    "region": null
+  }
+}

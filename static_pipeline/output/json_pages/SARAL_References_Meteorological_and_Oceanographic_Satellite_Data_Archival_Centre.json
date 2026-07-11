@@ -1,0 +1,26 @@
+{
+  "url": "https://www.mosdac.gov.in/saral-references",
+  "title": "SARAL References | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "SARAL References",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "SARAL Products Handbook  (Size:5.6 MB Format:PDF Tool:PDFViewer)",
+    "SARAL User Products  (Size:957 KB Format:PDF Tool:PDFViewer)",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+    "https://www.mosdac.gov.in/docs/SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf",
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": "SARAL",
+    "parameter": null,
+    "region": null
+  }
+}

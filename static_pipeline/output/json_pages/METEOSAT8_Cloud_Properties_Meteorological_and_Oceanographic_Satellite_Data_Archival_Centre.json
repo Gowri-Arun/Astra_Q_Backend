@@ -1,0 +1,34 @@
+{
+  "url": "https://www.mosdac.gov.in/meteosat8-cloud-properties",
+  "title": "METEOSAT8 Cloud Properties | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "METEOSAT8 Cloud Properties",
+    "Data Access",
+    "Data Version",
+    "Data Sources",
+    "Processing Steps",
+    "Derivation Techniques and Algorithm",
+    "Limitations",
+    "Known problems with data",
+    "File Naming Convention",
+    "Tags",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "https://satcorps.larc.nasa.gov/CERES_algorithms/",
+    "References",
+    "Minnis, Patrick & Sun-Mack, Szedung & F. Young, David & W. Heck, Patrick & Garber, Donald & Chen, Yan & A Spangenberg, Douglas & Arduini, Robert & Trepte, Qing & Smith Sr, William & Ayers, J & Gibson, Sharon & F. Miller, Walter & Hong, Gang & Chakrapani, Venkatesan & Takano, Yoshihide & Liou, Kuo-Nan & Xie, Yu & Yang, Ping. (2011). CERES edition-2 cloud property retrievals using TRMM VIRS and Terra and Aqua MODIS data-Part I: Algorithms. IEEE TRANSACTIONS ON GEOSCIENCE AND REMOTE SENSING. 49. 10.1109/TGRS.2011.2144601.",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": null,
+    "parameter": "cloud",
+    "region": null
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "url": "https://www.mosdac.gov.in/high-resolution-sea-surface-salinity",
+  "title": "High Resolution Sea Surface Salinity | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "High Resolution Sea Surface Salinity",
+    "Data Access",
+    "Data Version",
+    "Data Sources",
+    "Processing Steps",
+    "References",
+    "Derivation Techniques and Algorithm",
+    "Limitations",
+    "Known problems with data",
+    "File Naming Convention",
+    "Tags",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": null,
+    "parameter": null,
+    "region": null
+  }
+}

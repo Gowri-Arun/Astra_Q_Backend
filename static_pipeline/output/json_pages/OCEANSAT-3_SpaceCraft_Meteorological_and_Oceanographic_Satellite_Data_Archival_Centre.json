@@ -1,0 +1,40 @@
+{
+  "url": "https://www.mosdac.gov.in/oceansat-3-spacecraft",
+  "title": "OCEANSAT-3 SpaceCraft | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "OCEANSAT-3 SpaceCraft",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "Launch date:",
+    "26 November 2022",
+    "Launch site:",
+    "SHAR, Sriharikota",
+    "Launch vehicle;",
+    "PSLV – C54",
+    "Orbit:",
+    "Polar Sun Synchronous",
+    "Altitude:",
+    "740 km",
+    "Inclination:",
+    "Repetitivity:",
+    "2 days",
+    "Payloads:",
+    "OCM, SCAT , SSTM and ARGOS",
+    "Local time of Eq. crossing:",
+    "12 noon",
+    "Mass at lift off:",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": "OCEANSAT-3",
+    "parameter": "ocean",
+    "region": null
+  }
+}

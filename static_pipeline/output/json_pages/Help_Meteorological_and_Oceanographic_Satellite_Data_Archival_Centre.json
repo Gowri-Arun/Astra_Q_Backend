@@ -1,0 +1,43 @@
+{
+  "url": "https://www.mosdac.gov.in/help",
+  "title": "Help | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "Help",
+    "AccessibilityKnow about the accessibility statement, accessibility features, and accessibility options. We are committed to ensure that the SAC website is accessible to all users irrespective of device in use, technology or ability. It has been built, with an aim,to provide maximum accessibility and usability to its visitors.We have put in our best efforts to ensure that all information on this Portal is accessible to people with disabilities. For example, a user with visual disability can access this Portal using assistive technologies, such as screen readers and magnifiers.We also aim to be standards compliant and follow principles of usability and universal design, which should help all visitors of this Portal.This Portal is designed using XHTML 1.0 Transitional and meets priority 1 (level A) of the Web Content Accessibility Guidelines (WCAG) 2.0 laid down by the World Wide Web Consortium (W3C). Part of the information in the Portal is also made available through links to external Web sites. External Web sites are maintained by the respective departments who are responsible for making these sites accessible.",
+    "Viewing different file types",
+    "Screen Reader Access",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "Text Size Icons",
+    "Following different options are provided in the form of icons which are available on the top of each page:",
+    "A+Increase text size:",
+    "Allows to increase the text size up to Two levels",
+    "A-Decrease text size:",
+    "Allows to decrease the text size up to Two levels",
+    "ANormal text size:",
+    "Allows to set default text size",
+    "Changing the Color Scheme",
+    "Changing the color scheme refers to applying a suitable background and text color that ensures clear readability. There are two options provided to change the color scheme. These are:",
+    "A",
+    "Default contrast scheme",
+    "A",
+    "Yellow text on Black background",
+    "Provides information regarding access to different Screen Readers.",
+    "Space Applications Centre fully complies with Guidelines for Indian Government Websites (link is external). Our visitors with visual impairments can access the Portal using Assistive Technologies, such as screen readers.",
+    "The information of the Portal is accessible with different screen readers, such as JAWS, NVDA, SAFA, Supernova and Window-Eyes.",
+    "Following table lists the information about different screen readers:",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": null,
+    "parameter": null,
+    "region": null
+  }
+}

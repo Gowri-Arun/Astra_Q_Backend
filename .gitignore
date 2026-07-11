@@ -117,7 +117,8 @@ __pypackages__/
 # from git and need the index. Rebuild with: python -m rag_pipeline.build_vector_index
 
 # Scraper output & logs
-static_pipeline/output/
+static_pipeline/output/*
+!static_pipeline/output/json_pages/
 mosdac-scraper/data/
 mosdac-scraper/scripts/data
 mosdac-scraper/logs/

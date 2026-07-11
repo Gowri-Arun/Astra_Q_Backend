@@ -1,0 +1,23 @@
+{
+  "url": "https://www.mosdac.gov.in/saral-altika-payloads",
+  "title": "SARAL-AltiKa Payloads | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "SARAL-AltiKa Payloads",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "SARAL carries the following four payloads:",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": "SARAL",
+    "parameter": null,
+    "region": null
+  }
+}

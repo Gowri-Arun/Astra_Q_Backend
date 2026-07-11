@@ -1,0 +1,37 @@
+{
+  "url": "https://www.mosdac.gov.in/global-ocean-surface-current",
+  "title": "Global Ocean Surface Current | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "Global Ocean Surface Current",
+    "Data Access",
+    "Data Version",
+    "Data Sources",
+    "Data Citation",
+    "Processing Steps",
+    "References",
+    "Derivation Techniques and Algorithm",
+    "Limitations",
+    "Known problems with data",
+    "Related data collections",
+    "File Naming Convention",
+    "MetaData",
+    "Tags",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "The methodology follows the work of Bonjean and Lagerloef (2002). The basic equations are those of quasi linear and steady flow in a surface layer where the horizontal velocity U = (u,v) is allowed to vary with vertical coordinate z, and where vertical turbulent mixing is characterized by an eddy viscosity A uniform with depth. The vertical shear Uz reaches zero at a constant scaling depth z = - H. Using complex notations U(x,y,z,t) = u + iv and ∇ = ∂/∂x + i ∂/∂y , the basic equations are",
+    "with - H ≤ z ≤ 0, and subject to the following boundary conditions",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": null,
+    "parameter": "ocean",
+    "region": null
+  }
+}

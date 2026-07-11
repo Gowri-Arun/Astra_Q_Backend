@@ -1,0 +1,26 @@
+{
+  "url": "https://www.mosdac.gov.in/saral-altika-objectives",
+  "title": "SARAL-AltiKa Objectives | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "SARAL-AltiKa Objectives",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "SARAL/AltiKa main scientific objective is to provide data products to oceanographic research user community in studies leading to improve our knowledge of the ocean meso-scale variability, thanks to the improvement in spatial and vertical resolution brought by SARAL/AltiKa.",
+    "Ocean meso-scale variability is defined as a class of high-energy processes, with wave lengths within a 50km to 500km range, and with periods of a few days to one year. Kinetic energy of mesoscale variability is one order of magnitude more than mean circulation's one. Description of mesoscale is thus essential for understanding ocean dynamics, including mean circulation and its climatic effects (through interactions of meso-scale turbulence with the mean flow).",
+    "SARAL/AltiKa main scientific objective is divided in sub-themes including:",
+    "SARAL/AltiKa secondary objectives are notably the monitoring of the main continental waters level (lakes, rivers, closed seas), the monitoring of mean sea level variations, the observation of polar oceans, the analysis and forecast of wave and wind fields, the study of continental ices (thanks to improved performances of Ka-band) and sea ices, the access to low rains climatology (enabled in counterpart to the sensitivity of Ka-band to clouds and low rains) and the marine biogeochemistry (notably through the role of the meso and sub-meso-scale physics).",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": "SARAL",
+    "parameter": null,
+    "region": null
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "url": "https://www.mosdac.gov.in/megha-tropiques-payloads",
+  "title": "Megha Tropiques Payloads | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "Megha Tropiques Payloads",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "Megha-Tropiques carries the following four payloads:",
+    "MADRAS (Microwave Analysis and Detection of Rain and Atmospheric Structures)",
+    "MADRAS system is a five channel, self calibrating, microwave radiometer system. The radiometer is designed to estimate atmospheric water parameters and wind speed in the equatorial belt. The choice of the channels has been driven by their potential contribution to the measurement of the parameters defined above.",
+    "Geophysical Parameters",
+    "SAPHIR microwave humidity sounder and radiometer",
+    "The mission specifications call for determination of humidity with an accuracy of 10 to 20 percent in 5 to 7 layers of the troposphere, over 10 km pixels. For realizing that performance, it is necessary to choose channels for which the atmospheric contribution to the radiance comes from different levels of the troposphere. This can be obtained by sampling an absorption line of water vapour by channels more or less close to the centre of the line. A candidate line, already chosen for other instruments, is the line at 183.3 GHz. It is possible to get contribution functions peaking from heights of 2 km.up to 10 to 12 km in tropical redundant to use more than 5 channels. A sixth complimentary channel in a window regions has to be used to correct for the surface effects in the lowest channels; the 150 channel of MADRAS can be used for that. This is the principle of SAPHIR instrument, which has been studied in the frame of micro satellites.",
+    "Geophysical Parameters",
+    "ScaRaB- Broadband radiation measurement instrument",
+    "SCARAB is a four channel instrument mainly measuring in Visible (Sc1), InfraRed (Sc4) along with Solar Radiation (Sc2) and Total Radiation (Sc3). The long-wave irradiance is deduced from the difference between Sc3 and Sc2 measurements. Channels in Visible and IR window, Sc1 and Sc4 are used for scene identification (surface, clouds, partially covered) and for assuring compatibility and comparisons with the images from operational satellites.",
+    "Geophysical Parameters",
+    "ROSA Radio Occultation Sensor",
+    "GPS Radio Occultation sensor enables measurement of water vapour and temperature profiles in the tropics. GPS ROS payload is there to supplement / complement the mission for the atmospheric studies. A GPS ROS payload, ROSA (GPS-ROS) provided by the Italian Space Agency (ASI), is configured as the fourth payload.",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": "MEGHA-TROPIQUES",
+    "parameter": null,
+    "region": null
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "url": "https://www.mosdac.gov.in/sea-ice-occurrence-probability",
+  "title": "Sea Ice Occurrence Probability | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "Sea Ice Occurrence Probability",
+    "Data Version",
+    "Data Sources",
+    "Processing Steps",
+    "Data Citation",
+    "References",
+    "Derivation Techniques and Algorithm",
+    "Limitations",
+    "Known problems with data",
+    "Related data collections",
+    "File Naming Convention",
+    "MetaData",
+    "Tags",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "Data Access",
+    "References",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": null,
+    "parameter": null,
+    "region": null
+  }
+}

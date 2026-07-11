@@ -1,0 +1,34 @@
+{
+  "url": "https://www.mosdac.gov.in/wave-based-renewable-energy",
+  "title": "Wave based Renewable Energy | Meteorological & Oceanographic Satellite Data Archival Centre",
+  "headings": [
+    "User-Login-Menu",
+    "Breadcrumb",
+    "Wave based Renewable Energy",
+    "Data Access",
+    "Data Version",
+    "Data Sources",
+    "Processing Steps",
+    "References",
+    "Derivation Techniques and Algorithm",
+    "Limitations",
+    "Known problems with data",
+    "File Naming Convention",
+    "MetaData",
+    "Tags",
+    "Follow Us"
+  ],
+  "paragraphs": [
+    "Skip to main Content",
+    "n",
+    "Website owned and maintained by MOSDAC, Space Applications Centre, Indian Space Research Organisation, Govt. of INDIA."
+  ],
+  "pdf_links": [
+    "https://www.mosdac.gov.in/docs/STQC.pdf"
+  ],
+  "metadata": {
+    "satellite": null,
+    "parameter": null,
+    "region": null
+  }
+}
