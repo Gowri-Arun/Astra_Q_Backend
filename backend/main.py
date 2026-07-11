@@ -8,6 +8,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import BaseHTTPMiddleware
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
@@ -77,7 +78,6 @@ app.include_router(share_router, prefix="/api")
 app.include_router(suggestions_router, prefix="/api")
 
 # Serve raw PDFs statically
-from fastapi.staticfiles import StaticFiles
 pdf_dir = ROOT_DIR / "static_pipeline" / "output" / "docs_raw"
 if pdf_dir.exists():
     app.mount("/api/pdfs", StaticFiles(directory=str(pdf_dir)), name="pdfs")
