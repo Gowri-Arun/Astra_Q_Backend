@@ -13,6 +13,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ backend/
 COPY rag_pipeline/ rag_pipeline/
 COPY kg_pipeline/ kg_pipeline/
+COPY static_pipeline/ static_pipeline/
 
 EXPOSE 8000
 

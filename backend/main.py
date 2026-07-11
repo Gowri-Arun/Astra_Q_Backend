@@ -5,10 +5,12 @@ import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+from functools import lru_cache
+import json
 from dotenv import load_dotenv
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, RedirectResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
@@ -77,10 +79,37 @@ app.include_router(upload_router, prefix="/api")
 app.include_router(share_router, prefix="/api")
 app.include_router(suggestions_router, prefix="/api")
 
-# Serve raw PDFs statically
-pdf_dir = ROOT_DIR / "static_pipeline" / "output" / "docs_raw"
-if pdf_dir.exists():
-    app.mount("/api/pdfs", StaticFiles(directory=str(pdf_dir)), name="pdfs")
+@lru_cache(maxsize=1)
+def load_pdf_mapping() -> dict[str, str]:
+    mapping = {}
+    json_dir = ROOT_DIR / "static_pipeline" / "output" / "json_pages"
+    if json_dir.exists():
+        for file in json_dir.glob("*.json"):
+            try:
+                with open(file, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    links = data.get("pdf_links", [])
+                    for link in links:
+                        fname = link.split("/")[-1]
+                        mapping[fname] = link
+            except Exception:
+                pass
+    return mapping
+
+
+@app.get("/api/pdfs/{filename}")
+def get_pdf(filename: str):
+    pdf_dir = ROOT_DIR / "static_pipeline" / "output" / "docs_raw"
+    local_file = pdf_dir / filename
+    if local_file.exists():
+        return FileResponse(local_file)
+
+    mapping = load_pdf_mapping()
+    url = mapping.get(filename)
+    if url:
+        return RedirectResponse(url)
+
+    raise HTTPException(status_code=404, detail="PDF not found")
 
 
 _SECURITY_HEADERS = {
