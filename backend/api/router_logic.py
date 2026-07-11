@@ -132,8 +132,23 @@ def strip_leading_greeting(question: str) -> str:
     return result if result else question
 
 
-def handle_greeting(message: str) -> str:
+def handle_greeting(message: str, locale: str = "en") -> str:
     q = _normalize_repeated_letters(message.lower().strip())
+    if locale == "hi":
+        if any(w in q for w in ("bye", "goodbye", "see you")):
+            return "अलविदा! किसी भी समय वापस आने के लिए स्वतंत्र महसूस करें।"
+        if any(w in q for w in ("thanks", "thank you", "thx")):
+            return "आपका स्वागत है! यदि आपके पास MOSDAC डेटा के बारे में कोई प्रश्न हैं तो मुझे बताएं।"
+        if any(w in q for w in ("good morning", "good afternoon", "good evening")):
+            return "नमस्कार! आज मैं आपकी क्या मदद कर सकता हूँ? मैं MOSDAC उपग्रह डेटा उत्पादों के बारे में सवालों के जवाब दे सकता हूँ।"
+        if any(w in q for w in ("how are you", "how's it going", "what's up")):
+            return "मैं ठीक हूँ, धन्यवाद! मैं यहाँ MOSDAC उपग्रह डेटा के बारे में किसी भी प्रश्न में मदद करने के लिए हूँ।"
+        if "who are you" in q or "who r u" in q or "what are you" in q:
+            return "मैं Astra-Q हूँ, आपका उपग्रह डेटा सहायक। मैं MOSDAC डेटा उत्पादों, INSAT-3D, SST, वर्षा और बहुत कुछ में मदद कर सकता हूँ।"
+        if "what can you help" in q or "how can you help" in q or "what do you do" in q:
+            return "मैं MOSDAC उपग्रह डेटा से जुड़े प्रश्नों में मदद कर सकता हूँ। मुझसे INSAT-3D, SST, वर्षा, महासागर डेटा, UTH, AMV या किसी उपग्रह उत्पाद के बारे में पूछें।"
+        return "नमस्ते! मैं Astra-Q हूँ। मुझसे MOSDAC उपग्रह उत्पादों, INSAT-3D, SST, वर्षा, UTH, AMV या आपकी वर्तमान बातचीत से कुछ भी पूछें।"
+
     if any(w in q for w in ("bye", "goodbye", "see you")):
         return "Goodbye! Feel free to come back anytime."
     if any(w in q for w in ("thanks", "thank you", "thx")):
@@ -164,9 +179,13 @@ def is_memory_write(message: str) -> bool:
     return bool(_MEMORY_WRITE_RE.match(message.strip()))
 
 
-def handle_memory_write(message: str) -> str:
+def handle_memory_write(message: str, locale: str = "en") -> str:
     # Extract what the user wants remembered
     content = _MEMORY_WRITE_RE.sub("", message, count=1).strip().rstrip(".")
+    if locale == "hi":
+        if content:
+            return f"समझ गया! मैं इसे याद रखूँगा: {content}।"
+        return "समझ गया! मैंने इसे नोट कर लिया है।"
     if content:
         return f"Got it! I'll remember that: {content}."
     return "Got it! I've noted that down."
@@ -229,7 +248,7 @@ def _extract_remembered_value(message: str) -> Optional[str]:
     return None
 
 
-def handle_memory_recall(message: str, history: List[Dict]) -> Optional[str]:
+def handle_memory_recall(message: str, history: List[Dict], locale: str = "en") -> Optional[str]:
     """Scan recent history for the most recent memory-WRITE message and return its value."""
     if not history:
         return None
@@ -274,11 +293,17 @@ def handle_memory_recall(message: str, history: List[Dict]) -> Optional[str]:
             continue
         # Format a clear, user-friendly response
         if msg_label:
+            if locale == "hi":
+                return f'आपने मुझसे {msg_label} "{value}" याद रखने के लिए कहा था।'
             return f'You asked me to remember the {msg_label} "{value}".'
+        if locale == "hi":
+            return f'आपने मुझसे "{value}" याद रखने के लिए कहा था।'
         return f'You asked me to remember "{value}".'
 
     # No stored memory found
     if re.search(r"(?:what|which)\s+(?:is|was)\s+my\s+(?:test\s+)?keyword", message, re.IGNORECASE):
+        if locale == "hi":
+            return "हमारी बातचीत से मेरे पास कोई सहेजा गया कीवर्ड नहीं है। आप मुझसे कह सकते हैं 'याद रखें कि मेरा कीवर्ड ... है'।"
         return "I don't have any stored keyword from our conversation. You can tell me to remember something by saying 'remember that my keyword is ...'."
 
     return None

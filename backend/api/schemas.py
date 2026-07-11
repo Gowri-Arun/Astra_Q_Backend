@@ -22,6 +22,7 @@ class ChatRequest(BaseModel):
     thread_id: Optional[str] = None
     message: str
     history: List[ChatMessage] = []
+    locale: Optional[str] = "en"
 
     @field_validator("message")
     @classmethod

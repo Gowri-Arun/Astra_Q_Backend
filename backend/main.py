@@ -76,6 +76,12 @@ app.include_router(upload_router, prefix="/api")
 app.include_router(share_router, prefix="/api")
 app.include_router(suggestions_router, prefix="/api")
 
+# Serve raw PDFs statically
+from fastapi.staticfiles import StaticFiles
+pdf_dir = ROOT_DIR / "static_pipeline" / "output" / "docs_raw"
+if pdf_dir.exists():
+    app.mount("/api/pdfs", StaticFiles(directory=str(pdf_dir)), name="pdfs")
+
 
 _SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",

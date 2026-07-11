@@ -207,6 +207,7 @@ def rag_qa(
     use_fallback: bool = False,
     fallback_keyword: str = None,
     preferences: Optional[dict] = None,
+    locale: str = "en",
 ) -> str:
     """Query the RAG pipeline using a specific Gemini model.
 
@@ -273,6 +274,9 @@ def rag_qa(
         style_prompt = "You are a rigorous, academic, and technical spacecraft payload scientist. Use scientific formulas, precise instrument specs, and a formal tone."
     else:
         style_prompt = "You are an expert on MOSDAC (Meteorological and Oceanographic Satellite Data Archival Centre) and Indian satellite data products. Answer the user's question in a helpful, informative style."
+
+    if locale == "hi":
+        style_prompt += " You MUST write your entire response in Hindi (हिन्दी) only, using Devanagari script. Keep terminology like 'satellite', 'sensor', 'resolution', 'wavelength' readable and clear (transliterated to Devanagari like सैटेलाइट, सेंसर, रिज़ॉल्यूशन, वेवलेंथ is preferred over obscure translations, but keep the overall sentence structure in natural Hindi)."
 
     prompt = f"""{style_prompt}
 
@@ -441,6 +445,7 @@ def run_rag_pipeline(
     fallback_keyword: str = None,
     kg_facts: str = "",
     preferences: Optional[dict] = None,
+    locale: str = "en",
 ) -> dict:
     """
     Run the full RAG pipeline with query expansion and improved prompting.
@@ -499,6 +504,7 @@ def run_rag_pipeline(
                 use_fallback=use_fallback,
                 fallback_keyword=fallback_keyword,
                 preferences=preferences,
+                locale=locale,
             )
             return {
                 "answer": answer,
@@ -519,16 +525,27 @@ def run_rag_pipeline(
     if sources:
         snippets = [s.get("content_preview", "") for s in sources[:3] if s.get("content_preview")]
         if snippets:
+            if locale == "hi":
+                fallback_answer = (
+                    "जेनरेटिव मॉडल कोटा अस्थायी रूप से समाप्त हो गया है। मुझे मिली सबसे प्रासंगिक जानकारी यहाँ है:\n\n"
+                    + "\n\n".join(f"- {snip}" for snip in snippets)
+                )
+            else:
+                fallback_answer = (
+                    "The generative model quota is temporarily exhausted. "
+                    "Here is the most relevant information I found:\n\n"
+                    + "\n\n".join(f"- {snip}" for snip in snippets)
+                )
+    if not fallback_answer:
+        if locale == "hi":
+            fallback_answer = (
+                "जेनरेटिव मॉडल कोटा अस्थायी रूप से समाप्त हो गया है। कृपया बाद में पुनः प्रयास करें।"
+            )
+        else:
             fallback_answer = (
                 "The generative model quota is temporarily exhausted. "
-                "Here is the most relevant information I found:\n\n"
-                + "\n\n".join(f"- {snip}" for snip in snippets)
+                "Please try again later."
             )
-    if not fallback_answer:
-        fallback_answer = (
-            "The generative model quota is temporarily exhausted. "
-            "Please try again later."
-        )
     return {
         "answer": fallback_answer,
         "sources": sources if sources else [],

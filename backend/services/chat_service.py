@@ -37,6 +37,26 @@ from backend.session.firebase_session import (
 logger = logging.getLogger(__name__)
 
 
+_CHAT_TRANSLATIONS = {
+    "en": {
+        "no_memory_info": "I don't have any relevant information from our conversation. You can ask me about MOSDAC satellite data, or tell me to remember something.",
+        "unknown_chat": "I'm not sure how to respond to that. I can help with MOSDAC satellite data questions, or you can ask me to remember something.",
+        "kg_no_results": "I couldn't find relevant information for your question in the knowledge graph. Please try rephrasing or ask about a specific satellite or product.",
+        "no_results": "I couldn't find relevant information. Please try rephrasing.",
+        "unexpected_error": "An unexpected error occurred. Please try again later.",
+        "kg_no_info": "I found related information but could not form a clear answer."
+    },
+    "hi": {
+        "no_memory_info": "हमारी बातचीत से मेरे पास कोई प्रासंगिक जानकारी नहीं है। आप मुझसे MOSDAC उपग्रह डेटा के बारे में पूछ सकते हैं, या मुझे कुछ याद रखने के लिए कह सकते हैं।",
+        "unknown_chat": "मुझे यकीन नहीं है कि इसका क्या जवाब दूँ। मैं MOSDAC उपग्रह डेटा प्रश्नों में मदद कर सकता हूँ, या आप मुझे कुछ याद रखने के लिए कह सकते हैं।",
+        "kg_no_results": "मुझे ज्ञान ग्राफ़ (Knowledge Graph) में आपके प्रश्न के लिए प्रासंगिक जानकारी नहीं मिली। कृपया दूसरे शब्दों में प्रयास करें या किसी विशिष्ट उपग्रह या उत्पाद के बारे में पूछें।",
+        "no_results": "मुझे प्रासंगिक जानकारी नहीं मिल सकी। कृपया किसी अन्य तरीके से पूछने का प्रयास करें।",
+        "unexpected_error": "एक अप्रत्याशित त्रुटि हुई। कृपया बाद में पुनः प्रयास करें।",
+        "kg_no_info": "मुझे संबंधित जानकारी मिली लेकिन स्पष्ट उत्तर नहीं बन सका।"
+    }
+}
+
+
 def _sources_json(sources: List[Source]) -> str:
     try:
         return json.dumps([s.model_dump() for s in sources])
@@ -108,9 +128,11 @@ def fuse_results(
     kg_records_count,
     kg_filtered_count,
     gemini_used,
+    locale: str = "en",
 ) -> ChatResponse:
+    t = _CHAT_TRANSLATIONS.get(locale, _CHAT_TRANSLATIONS["en"])
     if mode == Mode.KG and kg_result and kg_records_count > 0:
-        answer = kg_result.get("answer") or "I found related information but could not form a clear answer."
+        answer = kg_result.get("answer") or t["kg_no_info"]
         return ChatResponse(
             answer=answer,
             sources=[Source(source="Knowledge Graph", content_preview=f"Filtered results: {kg_filtered_count} records.", cypher=kg_result.get("cypher"), rows=kg_filtered_count)],
@@ -123,7 +145,7 @@ def fuse_results(
             answer = rag_result["answer"]
             sources = [Source(source=s.get("source", ""), content_preview=s.get("content_preview", ""), page=s.get("page")) for s in rag_result.get("sources", [])]
             return ChatResponse(answer=answer, sources=sources, mode=Mode.RAG, error=kg_error or rag_result.get("error"), gemini_used=gemini_used, cache_hit=False, kg_status=kg_status, kg_records_count=0, kg_filtered_count=0)
-        answer = "I couldn't find relevant information. Please try rephrasing."
+        answer = t["no_results"]
         return ChatResponse(answer=answer, sources=[], mode=mode, error=kg_error or "no_results", gemini_used=False, cache_hit=False, kg_status=kg_status, kg_records_count=0, kg_filtered_count=0)
 
     if mode == Mode.RAG and rag_result:
@@ -157,7 +179,7 @@ def fuse_results(
     elif kg_answer:
         final_answer = kg_answer
     else:
-        final_answer = "I couldn't find relevant information. Please try rephrasing."
+        final_answer = t["no_results"]
         kg_error = kg_error or "no_results"
 
     final_mode = Mode.BOTH if (kg_records_count > 0 and rag_result) else (Mode.KG if kg_records_count > 0 else (Mode.RAG if rag_result else mode))
@@ -173,6 +195,8 @@ def fuse_results(
 def handle_chat(user_id: str, payload: ChatRequest) -> ChatResponse:
     """Full chat flow. Always returns a ChatResponse carrying the thread_id."""
     start_time = time.time()
+    locale = payload.locale if payload.locale in ("en", "hi") else "en"
+    t = _CHAT_TRANSLATIONS.get(locale, _CHAT_TRANSLATIONS["en"])
 
     thread_id = payload.thread_id or f"thread_{uuid.uuid4().hex[:12]}"
     mode = decide_mode(payload.message)
@@ -181,17 +205,14 @@ def handle_chat(user_id: str, payload: ChatRequest) -> ChatResponse:
         append_message(user_id, thread_id, "user", payload.message)
 
         if is_greeting(payload.message):
-            answer = handle_greeting(payload.message)
+            answer = handle_greeting(payload.message, locale=locale)
         elif is_memory_write(payload.message):
-            answer = handle_memory_write(payload.message)
+            answer = handle_memory_write(payload.message, locale=locale)
         elif is_memory_recall(payload.message):
             stored_history = get_history(user_id, thread_id)
-            answer = handle_memory_recall(payload.message, stored_history) or (
-                "I don't have any relevant information from our conversation. "
-                "You can ask me about MOSDAC satellite data, or tell me to remember something."
-            )
+            answer = handle_memory_recall(payload.message, stored_history, locale=locale) or t["no_memory_info"]
         else:
-            answer = "I'm not sure how to respond to that. I can help with MOSDAC satellite data questions, or you can ask me to remember something."
+            answer = t["unknown_chat"]
 
         response = ChatResponse(
             answer=answer, sources=[], mode=mode, thread_id=thread_id,
@@ -246,7 +267,7 @@ def handle_chat(user_id: str, payload: ChatRequest) -> ChatResponse:
 
         if not needs_gemini(payload.message):
             response = ChatResponse(
-                answer="I couldn't find relevant information for your question in the knowledge graph. Please try rephrasing or ask about a specific satellite or product.",
+                answer=t["kg_no_results"],
                 sources=[], mode=Mode.KG, thread_id=thread_id,
                 error=kg_error or "no_results", gemini_used=False, cache_hit=False,
                 kg_status=kg_status, kg_records_count=0, kg_filtered_count=0,
@@ -292,13 +313,13 @@ def handle_chat(user_id: str, payload: ChatRequest) -> ChatResponse:
 
             prefs = get_or_create_preferences(user_id)
             rag_history = stored_history if is_domain_followup(payload.message, stored_history) else None
-            rag_result = run_rag_pipeline(payload.message, history=rag_history, preferences=prefs)
+            rag_result = run_rag_pipeline(payload.message, history=rag_history, preferences=prefs, locale=locale)
             gemini_used = rag_result.get("error") != "gemini_quota_exhausted"
         except Exception as e:
             logger.error("RAG pipeline failed: %s", e)
-            rag_result = {"answer": "An unexpected error occurred. Please try again later.", "sources": [], "error": "rag_pipeline_error"}
+            rag_result = {"answer": t["unexpected_error"], "sources": [], "error": "rag_pipeline_error"}
 
-    response = fuse_results(mode, kg_result, rag_result, kg_status, kg_error, kg_records_count, kg_filtered_count, gemini_used)
+    response = fuse_results(mode, kg_result, rag_result, kg_status, kg_error, kg_records_count, kg_filtered_count, gemini_used, locale=locale)
     response.thread_id = thread_id
 
     _persist_exchange(user_id, thread_id, payload.message, response)
