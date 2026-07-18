@@ -1,0 +1,64 @@
+{
+  "mode": "offline",
+  "total_questions": 60,
+  "deterministic_queries": 13,
+  "llm_required_queries": 47,
+  "deterministic_percentage": 21.7,
+  "routing": {
+    "accuracy": 0.6333,
+    "correct": 38,
+    "total": 60,
+    "per_mode": {
+      "kg": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "support": 12
+      },
+      "both": {
+        "precision": 0.2143,
+        "recall": 1.0,
+        "f1": 0.3529,
+        "support": 6
+      },
+      "chat": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 14
+      },
+      "rag": {
+        "precision": 1.0,
+        "recall": 0.4286,
+        "f1": 0.6,
+        "support": 28
+      }
+    },
+    "confusion_matrix": {
+      "chat": {
+        "chat": 14
+      },
+      "kg": {
+        "kg": 6,
+        "both": 6
+      },
+      "rag": {
+        "both": 16,
+        "rag": 12
+      },
+      "both": {
+        "both": 6
+      }
+    }
+  },
+  "retrieval": {
+    "source_hit_rate": 0.1667,
+    "source_hit_count": 8,
+    "total_with_expected_sources": 48
+  },
+  "answer_quality": {
+    "grounded_answer_rate": 0.2167,
+    "no_answer_accuracy": 0.0,
+    "total_evaluated": 60
+  }
+}
