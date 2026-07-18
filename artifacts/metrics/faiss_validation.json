@@ -1,0 +1,13 @@
+{
+  "status": "valid",
+  "index_vectors": 6347,
+  "docstore_documents": 6347,
+  "dimension": 384,
+  "documents_with_source": 6347,
+  "missing_metadata": 0,
+  "duplicate_ids": 0,
+  "embedding_dimension_match": true,
+  "sample_search_success": true,
+  "errors": [],
+  "sample_search_latency_ms": 39.75
+}

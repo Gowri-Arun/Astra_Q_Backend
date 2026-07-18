@@ -2,62 +2,115 @@
 
 ## Overview
 
-This evaluation suite benchmarks AstraQ's routing accuracy, retrieval quality, answer grounding, and deterministic path coverage across 60 test questions derived from the indexed MOSDAC corpus.
+This evaluation suite benchmarks AstraQ's routing accuracy, retrieval quality, and deterministic path coverage across 60 test questions derived from the indexed MOSDAC corpus.
 
-## Categories
+## Setup
 
-| Category | Count | Description |
-|----------|-------|-------------|
-| direct_factual | 8 | Simple factual questions with clear answers |
-| satellite | 6 | Questions about specific satellites |
-| payload | 4 | Questions about satellite payloads/instruments |
-| product | 6 | Questions about data products |
-| parameter | 5 | Questions about measured parameters |
-| algorithm | 4 | Questions about retrieval/processing algorithms |
-| acronym | 5 | Questions testing acronym expansion |
-| cross_document | 4 | Questions requiring information from multiple sources |
-| multi_hop | 3 | Questions requiring reasoning across KG + RAG |
-| typo | 3 | Questions with intentional misspellings |
-| irrelevant | 3 | Out-of-scope questions |
-| no_answer | 3 | Questions with no answer in the corpus |
-| conversational | 3 | Follow-up questions requiring context |
-| memory | 3 | Memory write/recall operations |
-| greeting | 3 | Greeting/small-talk queries |
+### Prerequisites
 
-## Running
+- Python 3.13+
+- FAISS index built at `rag_pipeline/faiss_store/`
 
-### Offline mode (no services required):
+### Install dependencies
+
 ```bash
-python evaluation/run_evaluation.py --mode offline
+# Runtime dependencies (includes faiss-cpu and fastembed)
+pip install -r requirements.txt
+
+# Dev/test dependencies
+pip install -r requirements-dev.txt
 ```
 
-### Live mode (requires running server):
+The FAISS index was built using `FastEmbedEmbeddings` (ONNX-based, via `langchain_community`) with the `sentence-transformers/all-MiniLM-L6-v2` model (384 dimensions). The `fastembed` package is required for the embedding model at retrieval time.
+
+### Verify FAISS index
+
 ```bash
-python evaluation/run_evaluation.py --mode live --base-url http://localhost:8000
+python scripts/metrics/validate_faiss_index.py
+```
+
+This validates index integrity, dimension compatibility, and metadata completeness.
+
+## Running evaluations
+
+### Static mode (routing evaluation, no services required)
+
+```bash
+python evaluation/run_evaluation.py --mode static
+```
+
+### Retrieval mode (real FAISS search, no Gemini/Neo4j required)
+
+```bash
+python evaluation/run_evaluation.py --mode retrieval
+```
+
+### All modes
+
+```bash
+python evaluation/run_evaluation.py --mode all
+```
+
+### Validate dataset against FAISS corpus
+
+```bash
+python evaluation/validate_dataset.py
 ```
 
 ## Output
 
 Results are written to `evaluation/results/`:
-- `summary.json` — Machine-readable summary
-- `report.md` — Human-readable report with tables
 
-## Metrics Calculated
+| File | Description |
+|------|-------------|
+| `summary.json` | Machine-readable summary of all evaluation modes |
+| `report.md` | Human-readable report with routing and retrieval tables |
+| `retrieval_traces.jsonl` | Per-query retrieval diagnostics (rank, source, score) |
+| `retrieval_failures.md` | Failure analysis for queries with no relevant source in top 10 |
+| `retrieval_baselines.md` | Comparison of query configurations (raw, expanded, entity-appended) |
 
-### Routing
-- Exact routing accuracy
-- Per-mode precision, recall, F1
-- Confusion matrix
+FAISS validation output: `artifacts/metrics/faiss_validation.json`
 
-### Retrieval
-- Recall@1, Recall@3, Recall@5
+## Evaluation modes
+
+### Routing evaluation
+
+- 60 total questions across 14 categories
+- Routing accuracy, per-mode precision/recall/F1
+- Deterministic execution rate (glossary, greeting, memory, listing paths)
+
+### Retrieval evaluation
+
+- Real FAISS semantic search without Gemini LLM
+- Recall@1, Recall@3, Recall@5, Recall@10
 - MRR (Mean Reciprocal Rank)
-- Source-hit rate
-- Document-hit rate
+- Source-hit rate and document-hit rate
+- Retrieval latency (cold load, warm mean/median/p90/p95/p99)
+- Baseline comparison: raw vs expanded vs entity-appended queries
 
-### Answer Quality
-- Answer completeness (deterministic checks)
-- Citation precision and recall
-- Grounded-answer rate
-- Unsupported-claim rate
-- No-answer accuracy
+### Benchmark leakage audit
+
+Checks whether evaluation questions appear in routing rules, glossary entries, test fixtures, or hardcoded query maps.
+
+## Source normalization
+
+Expected sources and FAISS metadata may use different representations. The `evaluation/source_normalization.py` module provides canonical normalization:
+
+- Lowercase
+- URL decoding
+- Path separator normalization
+- Basename extraction
+- Query string and fragment removal
+- PDF-derived artifact mapping (.json/.txt -> .pdf)
+
+## Reproduction
+
+Full evaluation reproduction:
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt
+python scripts/metrics/validate_faiss_index.py
+python evaluation/validate_dataset.py
+python evaluation/run_evaluation.py --mode all
+python -m pytest tests/ -v
+```

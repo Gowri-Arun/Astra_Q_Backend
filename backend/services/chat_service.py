@@ -204,6 +204,30 @@ def handle_chat(user_id: str, payload: ChatRequest) -> ChatResponse:
     if mode == Mode.CHAT:
         append_message(user_id, thread_id, "user", payload.message)
 
+        glossary_match = lookup_glossary(payload.message)
+        if glossary_match:
+            term, glossary_answer = glossary_match
+            cache_key_msg = f"glossary:{term}"
+            cached = get_cached_answer(cache_key_msg, "glossary")
+            if cached:
+                response = ChatResponse(
+                    answer=cached["answer"], sources=[], mode=Mode.CHAT, thread_id=thread_id,
+                    gemini_used=False, cache_hit=True,
+                    kg_status="disabled", kg_records_count=0, kg_filtered_count=0,
+                )
+                _persist_exchange(user_id, thread_id, payload.message, response)
+                save_trace_best_effort(start_time, user_id, payload.message, "glossary", True)
+                return response
+            response = ChatResponse(
+                answer=glossary_answer, sources=[], mode=Mode.CHAT, thread_id=thread_id,
+                gemini_used=False, cache_hit=False,
+                kg_status="disabled", kg_records_count=0, kg_filtered_count=0,
+            )
+            _persist_exchange(user_id, thread_id, payload.message, response)
+            set_cached_answer(cache_key_msg, "glossary", {"answer": glossary_answer})
+            save_trace_best_effort(start_time, user_id, payload.message, "glossary", False)
+            return response
+
         if is_greeting(payload.message):
             answer = handle_greeting(payload.message, locale=locale)
         elif is_memory_write(payload.message):

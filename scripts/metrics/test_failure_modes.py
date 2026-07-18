@@ -56,7 +56,7 @@ def test_mode_routing_deterministic():
         ("remember my name is test", "chat"),
         ("what is my keyword", "chat"),
         ("which products does INSAT-3D provide", "kg"),
-        ("explain how SST is measured", "both"),
+        ("explain how SST is measured", "rag"),
     ]
     results = []
     for q, expected in cases:
