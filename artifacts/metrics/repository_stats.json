@@ -1,0 +1,35 @@
+{
+  "python_source_files": 62,
+  "total_python_loc": 8769,
+  "backend_loc": 2853,
+  "test_files": 6,
+  "test_functions": 65,
+  "api_routes": 25,
+  "authenticated_routes": 20,
+  "query_modes": 4,
+  "fallback_files": 29,
+  "external_services_integrated": 6,
+  "ci_workflows": 2,
+  "faiss_index_size": {
+    "value": 13420480,
+    "unit": "bytes"
+  },
+  "docker_image_info": {
+    "base_image": "python:3.11-slim",
+    "dockerfile_exists": true
+  },
+  "repo_size_excluding_git": {
+    "value": 106714401,
+    "unit": "bytes"
+  },
+  "loc_by_directory": {
+    "backend": 2853,
+    "evaluation": 338,
+    "kg_pipeline": 1597,
+    "rag_pipeline": 709,
+    "scripts": 1824,
+    "tests": 658,
+    "static_pipeline": 432,
+    "mosdac-scraper": 358
+  }
+}
