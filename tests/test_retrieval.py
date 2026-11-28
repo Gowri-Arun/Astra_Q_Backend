@@ -4,7 +4,6 @@ Tests for retrieval improvements: query normalization, BM25, hybrid fusion,
 split determinism, and leakage prevention.
 """
 import json
-import os
 import sys
 from pathlib import Path
 

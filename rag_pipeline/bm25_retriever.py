@@ -10,7 +10,7 @@ import os
 import pickle
 import threading
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 
 import numpy as np
 from rank_bm25 import BM25Okapi
@@ -89,8 +89,6 @@ def _load_faiss_chunks() -> List[Dict]:
     import sys
     sys.path.insert(0, str(ROOT_DIR))
 
-    from langchain_community.vectorstores import FAISS as LC_FAISS
-
     # Load the FAISS index to get chunk metadata
     faiss_path = Path(FAISS_FOLDER)
     index_file = faiss_path / "index.pkl"
@@ -100,7 +98,7 @@ def _load_faiss_chunks() -> List[Dict]:
 
     # Load the pickle file which contains (docstore, index_to_docstore_id)
     with open(index_file, "rb") as f:
-        docstore, index_to_docstore_id = pickle.load(f)
+        docstore, _ = pickle.load(f)
 
     chunks = []
     for doc_id, doc in docstore._dict.items():

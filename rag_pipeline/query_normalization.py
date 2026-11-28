@@ -15,7 +15,7 @@ Normalizes:
 """
 import re
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Dict, List, Set, Tuple
 
 
 @dataclass
@@ -189,8 +189,6 @@ def _correct_spelling(text: str) -> Tuple[str, List[str]]:
 def _find_entities(text: str) -> List[str]:
     """Find known satellite, payload, and product entities in text."""
     entities = []
-    text_upper = text.upper()
-
     for name in SATELLITE_NAMES:
         # Case-insensitive search
         if re.search(re.escape(name), text, re.IGNORECASE):

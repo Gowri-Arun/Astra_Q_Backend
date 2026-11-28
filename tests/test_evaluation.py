@@ -409,7 +409,6 @@ class TestRetrievalTraceSerialization:
 class TestBenchmarkLeakage:
     def test_no_critical_leakage(self):
         """The audit should find zero critical findings."""
-        import subprocess
         from evaluation.run_evaluation import audit_benchmark_leakage, load_dataset
 
         leakage = audit_benchmark_leakage(load_dataset())
