@@ -785,6 +785,40 @@ def generate_retrieval_baselines_md(baselines):
     return "\n".join(lines)
 
 
+def write_reports(results_dir, static_summary, routing_results, retrieval_summary, baselines, leakage_audit, traces, failures):
+    """Write evaluation outputs to an explicit directory."""
+    results_dir.mkdir(parents=True, exist_ok=True)
+
+    report = generate_report(static_summary, routing_results, retrieval_summary, baselines, leakage_audit)
+    (results_dir / "report.md").write_text(report, encoding="utf-8")
+
+    if failures:
+        (results_dir / "retrieval_failures.md").write_text(
+            generate_retrieval_failures(failures), encoding="utf-8"
+        )
+
+    if baselines and isinstance(baselines, dict) and baselines.get("status") != "unavailable":
+        (results_dir / "retrieval_baselines.md").write_text(
+            generate_retrieval_baselines_md(baselines), encoding="utf-8"
+        )
+
+    if traces:
+        with open(results_dir / "retrieval_traces.jsonl", "w", encoding="utf-8") as f:
+            for trace in traces:
+                f.write(json.dumps(trace, default=str) + "\n")
+
+    summary = {
+        "static": static_summary,
+        "retrieval": retrieval_summary if retrieval_summary else {"status": "not_evaluated"},
+        "baselines": baselines if baselines else {"status": "not_evaluated"},
+        "leakage_audit": leakage_audit,
+        "live": {"status": "not_evaluated", "reason": "Services unavailable"},
+    }
+    (results_dir / "evaluation_summary.json").write_text(
+        json.dumps(summary, indent=2, default=str), encoding="utf-8"
+    )
+
+
 # ─── MAIN ──────────────────────────────────────────────────
 
 def main():
@@ -823,32 +857,10 @@ def main():
     leakage_audit = audit_benchmark_leakage(questions)
     print(f"Findings: {leakage_audit['total_findings']} (critical: {leakage_audit['severity_counts'].get('critical', 0)})")
 
-    # Generate reports
-    report = generate_report(static_summary, routing_results, retrieval_summary, baselines, leakage_audit)
-    (RESULTS_DIR / "report.md").write_text(report, encoding="utf-8")
-
-    if failures:
-        retrieval_failures_md = generate_retrieval_failures(failures)
-        (RESULTS_DIR / "retrieval_failures.md").write_text(retrieval_failures_md, encoding="utf-8")
-
-    if baselines and isinstance(baselines, dict) and baselines.get("status") != "unavailable":
-        baselines_md = generate_retrieval_baselines_md(baselines)
-        (RESULTS_DIR / "retrieval_baselines.md").write_text(baselines_md, encoding="utf-8")
-
-    if traces:
-        with open(RESULTS_DIR / "retrieval_traces.jsonl", "w", encoding="utf-8") as f:
-            for t in traces:
-                f.write(json.dumps(t, default=str) + "\n")
-
-    # Summary JSON
-    summary = {
-        "static": static_summary,
-        "retrieval": retrieval_summary if retrieval_summary else {"status": "not_evaluated"},
-        "baselines": baselines if baselines else {"status": "not_evaluated"},
-        "leakage_audit": leakage_audit,
-        "live": {"status": "not_evaluated", "reason": "Services unavailable"},
-    }
-    (RESULTS_DIR / "summary.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
+    write_reports(
+        RESULTS_DIR, static_summary, routing_results, retrieval_summary,
+        baselines, leakage_audit, traces, failures,
+    )
 
     print(f"\n{'='*60}")
     print(f"Reports written to {RESULTS_DIR}")

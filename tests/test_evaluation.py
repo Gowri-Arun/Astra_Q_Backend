@@ -492,48 +492,63 @@ class TestDatasetIntegrity:
 # ─── EVALUATION REPORT INTEGRITY ───────────────────────────
 
 class TestReportIntegrity:
-    def test_summary_json_exists(self):
-        path = ROOT / "evaluation" / "results" / "evaluation_summary.json"
-        assert path.exists()
+    @staticmethod
+    def _write_reports(tmp_path, retrieval_summary=None):
+        from evaluation.run_evaluation import write_reports
 
-    def test_summary_json_valid(self):
-        path = ROOT / "evaluation" / "results" / "evaluation_summary.json"
+        static_summary = {
+            "total_questions": 1,
+            "routing_accuracy": 1.0,
+            "correct": 1,
+            "per_mode": {"chat": {"precision": 1.0, "recall": 1.0, "f1": 1.0, "support": 1}},
+            "category_accuracy": {"greeting": {"accuracy": 1.0, "correct": 1, "total": 1}},
+            "deterministic_path": {"count": 1, "percentage": 100.0, "breakdown": {"greeting": 1}},
+        }
+        routing_results = [{"id": "q001", "question": "hello", "expected_mode": "chat", "predicted_mode": "chat", "correct": True}]
+        leakage_audit = {"passed": True, "total_findings": 0, "severity_counts": {}, "findings": []}
+        traces = [{"id": "q001", "retrieved": [], "first_relevant_rank": None}]
+        write_reports(
+            tmp_path, static_summary, routing_results, retrieval_summary or {}, {},
+            leakage_audit, traces, [],
+        )
+        return tmp_path
+
+    def test_summary_json_valid(self, tmp_path):
+        path = self._write_reports(tmp_path) / "evaluation_summary.json"
+        assert path.exists()
         data = json.loads(path.read_text())
         assert "static" in data
         assert "retrieval" in data
         assert data["static"]["routing_accuracy"] == 1.0
 
-    def test_report_md_exists(self):
-        path = ROOT / "evaluation" / "results" / "report.md"
+    def test_report_contains_required_sections(self, tmp_path):
+        path = self._write_reports(tmp_path) / "report.md"
         assert path.exists()
-
-    def test_report_contains_routing(self):
-        path = ROOT / "evaluation" / "results" / "report.md"
         content = path.read_text()
         assert "Routing Evaluation" in content
         assert "Benchmark Leakage Audit" in content
 
-    def test_report_contains_retrieval_when_run(self):
-        """Retrieval section appears only when retrieval mode was executed."""
-        path = ROOT / "evaluation" / "results" / "report.md"
-        content = path.read_text()
-        summary_path = ROOT / "evaluation" / "results" / "evaluation_summary.json"
-        if summary_path.exists():
-            summary = json.loads(summary_path.read_text())
-            retrieval = summary.get("retrieval", {})
-            actually_evaluated = (
-                isinstance(retrieval, dict)
-                and retrieval.get("status") not in ("unavailable", "not_evaluated", None)
-            )
-            if actually_evaluated:
-                assert "Retrieval Evaluation" in content
+    def test_report_contains_retrieval_metrics_when_evaluated(self, tmp_path):
+        retrieval_summary = {
+            "total_questions": 1,
+            "eligible_questions": 1,
+            "non_eligible_questions": 0,
+            "recall_at_k": {"recall@1": 1.0, "recall@5": 1.0},
+            "mrr": 1.0,
+            "source_hit_rate": 1.0,
+            "document_hit_rate": 1.0,
+            "queries_no_relevant_in_top10": 0,
+            "latency": {"cold_load_ms": 1.0, "mean_search_ms": 2.0, "median_search_ms": 2.0, "p90_search_ms": 3.0, "p95_search_ms": 3.0, "p99_search_ms": 3.0},
+        }
+        report = (self._write_reports(tmp_path, retrieval_summary) / "report.md").read_text()
 
-    def test_traces_jsonl_exists(self):
-        path = ROOT / "evaluation" / "results" / "retrieval_traces.jsonl"
+        assert "Retrieval Evaluation" in report
+        assert "| recall@5 | 100.0% |" in report
+        assert "**MRR:** 1.0000" in report
+
+    def test_traces_jsonl_valid(self, tmp_path):
+        path = self._write_reports(tmp_path) / "retrieval_traces.jsonl"
         assert path.exists()
-
-    def test_traces_jsonl_valid(self):
-        path = ROOT / "evaluation" / "results" / "retrieval_traces.jsonl"
         lines = path.read_text().strip().split("\n")
         assert len(lines) > 0
         for line in lines:
