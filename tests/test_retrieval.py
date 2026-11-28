@@ -297,11 +297,11 @@ class TestDevTestSplit:
     """Tests for evaluation/create_split.py"""
 
     def test_split_file_exists(self):
-        split_path = ROOT / "evaluation" / "results" / "retrieval_split.json"
+        split_path = ROOT / "evaluation" / "config" / "benchmark_split.json"
         assert split_path.exists()
 
     def test_split_sizes(self):
-        split_path = ROOT / "evaluation" / "results" / "retrieval_split.json"
+        split_path = ROOT / "evaluation" / "config" / "benchmark_split.json"
         with open(split_path, "r") as f:
             data = json.load(f)
 
@@ -313,7 +313,7 @@ class TestDevTestSplit:
         assert 0.6 <= dev_pct <= 0.8, f"Dev percentage {dev_pct:.1%} not in 60-80% range"
 
     def test_split_deterministic(self):
-        split_path = ROOT / "evaluation" / "results" / "retrieval_split.json"
+        split_path = ROOT / "evaluation" / "config" / "benchmark_split.json"
         with open(split_path, "r") as f:
             data1 = json.load(f)
         with open(split_path, "r") as f:
@@ -323,7 +323,7 @@ class TestDevTestSplit:
         assert data1["test_ids"] == data2["test_ids"]
 
     def test_split_no_overlap(self):
-        split_path = ROOT / "evaluation" / "results" / "retrieval_split.json"
+        split_path = ROOT / "evaluation" / "config" / "benchmark_split.json"
         with open(split_path, "r") as f:
             data = json.load(f)
 
@@ -332,7 +332,7 @@ class TestDevTestSplit:
         assert len(dev_set & test_set) == 0, "Dev and test sets overlap"
 
     def test_split_covers_all_questions(self):
-        split_path = ROOT / "evaluation" / "results" / "retrieval_split.json"
+        split_path = ROOT / "evaluation" / "config" / "benchmark_split.json"
         with open(split_path, "r") as f:
             data = json.load(f)
 
@@ -340,7 +340,7 @@ class TestDevTestSplit:
         assert len(all_ids) == 39
 
     def test_split_seed_recorded(self):
-        split_path = ROOT / "evaluation" / "results" / "retrieval_split.json"
+        split_path = ROOT / "evaluation" / "config" / "benchmark_split.json"
         with open(split_path, "r") as f:
             data = json.load(f)
 
@@ -361,7 +361,7 @@ class TestMetadataEnrichment:
         assert len(retriever.chunks) > 0
 
     def test_metadata_extraction(self):
-        from evaluation.evaluate_metadata import extract_metadata_from_text
+        from evaluation.analysis.analyze_metadata_enrichment import extract_metadata_from_text
 
         text = """
         1. Introduction
@@ -421,7 +421,7 @@ class TestLatencySerialization:
     """Tests for latency result serialization."""
 
     def test_strategy_results_serializable(self):
-        results_path = ROOT / "evaluation" / "results" / "strategy_results.json"
+        results_path = ROOT / "evaluation" / "results" / "strategy_metrics.json"
         if results_path.exists():
             with open(results_path, "r") as f:
                 data = json.load(f)

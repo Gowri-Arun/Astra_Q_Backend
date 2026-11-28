@@ -18,13 +18,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from evaluation.source_normalization import any_source_matches
+from evaluation.core.source_matching import any_source_matches
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 EVAL_DIR = ROOT / "evaluation"
 RESULTS_DIR = EVAL_DIR / "results"
-SPLIT_PATH = RESULTS_DIR / "retrieval_split.json"
+SPLIT_PATH = EVAL_DIR / "config" / "benchmark_split.json"
 JSON_FOLDER = ROOT / "static_pipeline" / "output" / "docs_parsed"
 FAISS_FOLDER = ROOT / "rag_pipeline" / "faiss_store"
 EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"

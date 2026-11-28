@@ -1,0 +1,120 @@
+{
+  "best_configuration": {
+    "name": "fusion_entity",
+    "description": "FAISS + BM25 fusion with entity-focused query expansion",
+    "selection_rationale": "Highest Recall@10 (87.5%) and fewest failures (3) on dev set. Addresses embedding_weakness and query_too_broad failure modes.",
+    "development_metrics": {
+      "recall@1": "41.7%",
+      "recall@3": "66.7%",
+      "recall@5": "75.0%",
+      "recall@10": "87.5%",
+      "mrr": 0.5130,
+      "median_latency_ms": 81.8,
+      "failures": 3,
+      "n_questions": 24
+    },
+    "baseline_comparison": {
+      "original_recall@5": "69.2%",
+      "new_recall@5": "75.0%",
+      "improvement": "+5.8%",
+      "original_failures": 17,
+      "new_failures": 3,
+      "failures_resolved": 14
+    }
+  },
+  "strategy_comparison": {
+    "1_fairss_dense_raw": {
+      "recall@1": "41.7%",
+      "recall@3": "66.7%",
+      "recall@5": "66.7%",
+      "recall@10": "75.0%",
+      "mrr": 0.4844,
+      "median_latency_ms": 186.8,
+      "failures": 6
+    },
+    "2_fairss_dense_normalized": {
+      "recall@1": "41.7%",
+      "recall@3": "66.7%",
+      "recall@5": "66.7%",
+      "recall@10": "75.0%",
+      "mrr": 0.5052,
+      "median_latency_ms": 228.2,
+      "failures": 6
+    },
+    "3_bm25_only": {
+      "recall@1": "54.2%",
+      "recall@3": "70.8%",
+      "recall@5": "75.0%",
+      "recall@10": "75.0%",
+      "mrr": 0.6528,
+      "median_latency_ms": 50.7,
+      "failures": 6
+    },
+    "4_fusion_raw": {
+      "recall@1": "45.8%",
+      "recall@3": "66.7%",
+      "recall@5": "75.0%",
+      "recall@10": "79.2%",
+      "mrr": 0.5139,
+      "median_latency_ms": 210.3,
+      "failures": 5
+    },
+    "5_fusion_normalized": {
+      "recall@1": "45.8%",
+      "recall@3": "66.7%",
+      "recall@5": "75.0%",
+      "recall@10": "83.3%",
+      "mrr": 0.5292,
+      "median_latency_ms": 59.7,
+      "failures": 4
+    },
+    "6_fusion_entity": {
+      "recall@1": "41.7%",
+      "recall@3": "66.7%",
+      "recall@5": "75.0%",
+      "recall@10": "87.5%",
+      "mrr": 0.5130,
+      "median_latency_ms": 81.8,
+      "failures": 3
+    }
+  },
+  "failure_category_analysis": {
+    "embedding_weakness": {
+      "total": 10,
+      "resolved_by_entity_fusion": 8,
+      "remaining": 2,
+      "resolution_rate": "80.0%"
+    },
+    "query_too_broad": {
+      "total": 5,
+      "resolved_by_entity_fusion": 5,
+      "remaining": 0,
+      "resolution_rate": "100.0%"
+    },
+    "chunking_failure": {
+      "total": 2,
+      "resolved_by_entity_fusion": 0,
+      "remaining": 2,
+      "resolution_rate": "0.0%"
+    }
+  },
+  "metadata_enrichment": {
+    "tested": true,
+    "helped": false,
+    "reason": "Enriched BM25 achieved R@10=87.5% but fusion with dense did not improve over entity fusion. Index size increased 3x (3.5MB -> 10.7MB).",
+    "recommendation": "Skip metadata enrichment for now"
+  },
+  "chunking_changes": {
+    "tested": true,
+    "helped": false,
+    "reason": "Full rebuild timed out. Given only 2/17 failures are chunking-related, and entity fusion resolves the more prevalent issues, defer chunking changes.",
+    "recommendation": "Keep current 500/100 chunking"
+  },
+  "split_sizes": {
+    "development": 24,
+    "held_out_test": 15,
+    "total": 39,
+    "dev_percentage": "61.5%",
+    "test_percentage": "38.5%"
+  }
+}

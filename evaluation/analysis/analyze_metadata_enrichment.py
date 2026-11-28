@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from evaluation.source_normalization import any_source_matches, normalize_source_full
+from evaluation.core.source_matching import any_source_matches, normalize_source_full
 from rag_pipeline.query_normalization import normalize_for_bm25, normalize_for_dense
 from rag_pipeline.bm25_retriever import BM25Retriever
 from rag_pipeline.hybrid_retriever import reciprocal_rank_fusion
@@ -33,7 +33,7 @@ from rag_pipeline.retrieve import _get_vectorstore, _expand_query, EMBEDDING_MOD
 
 EVAL_DIR = ROOT / "evaluation"
 RESULTS_DIR = EVAL_DIR / "results"
-SPLIT_PATH = RESULTS_DIR / "retrieval_split.json"
+SPLIT_PATH = EVAL_DIR / "config" / "benchmark_split.json"
 FAISS_FOLDER = ROOT / "rag_pipeline" / "faiss_store"
 
 

@@ -21,7 +21,7 @@ DATASET_PATH = EVAL_DIR / "dataset.jsonl"
 
 sys.path.insert(0, str(ROOT))
 
-from evaluation.source_normalization import (  # noqa: E402
+from evaluation.core.source_matching import (  # noqa: E402
     normalize_source,
     any_source_matches,
 )

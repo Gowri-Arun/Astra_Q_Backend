@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from evaluation.source_normalization import (  # noqa: E402
+from evaluation.core.source_matching import (  # noqa: E402
     normalize_source,
     normalize_source_full,
     sources_match,
@@ -410,16 +410,9 @@ class TestBenchmarkLeakage:
     def test_no_critical_leakage(self):
         """The audit should find zero critical findings."""
         import subprocess
-        # Run evaluation in static mode to trigger leakage audit
-        result = subprocess.run(
-            [sys.executable, str(ROOT / "evaluation" / "run_evaluation.py"), "--mode", "static"],
-            capture_output=True, text=True, cwd=str(ROOT), timeout=60
-        )
-        assert result.returncode == 0
+        from evaluation.run_evaluation import audit_benchmark_leakage, load_dataset
 
-        summary_path = ROOT / "evaluation" / "results" / "summary.json"
-        summary = json.loads(summary_path.read_text())
-        leakage = summary.get("leakage_audit", {})
+        leakage = audit_benchmark_leakage(load_dataset())
         assert leakage.get("passed") is True
         severity = leakage.get("severity_counts", {})
         assert severity.get("critical", 0) == 0
@@ -461,12 +454,12 @@ class TestBenchmarkLeakage:
 
 class TestDatasetIntegrity:
     def test_dataset_loads(self):
-        from evaluation.run_evaluation import load_dataset
+        from evaluation.core.dataset import load_dataset
         questions = load_dataset()
         assert len(questions) == 60
 
     def test_all_questions_have_required_fields(self):
-        from evaluation.run_evaluation import load_dataset
+        from evaluation.core.dataset import load_dataset
         questions = load_dataset()
         for q in questions:
             assert "id" in q
@@ -476,21 +469,22 @@ class TestDatasetIntegrity:
             assert "expected_sources" in q
 
     def test_expected_modes_are_valid(self):
-        from evaluation.run_evaluation import load_dataset
+        from evaluation.core.dataset import load_dataset
         valid_modes = {"chat", "rag", "kg", "both"}
         questions = load_dataset()
         for q in questions:
             assert q["expected_mode"] in valid_modes, f"{q['id']}: invalid mode {q['expected_mode']}"
 
     def test_chat_questions_have_no_sources(self):
-        from evaluation.run_evaluation import load_dataset
+        from evaluation.core.dataset import load_dataset
         questions = load_dataset()
         chat_q = [q for q in questions if q["expected_mode"] == "chat"]
         for q in chat_q:
             assert q["expected_sources"] == [], f"{q['id']}: chat mode with sources"
 
     def test_eligible_count_matches(self):
-        from evaluation.run_evaluation import load_dataset, _eligible_for_retrieval
+        from evaluation.core.dataset import load_dataset
+        from evaluation.run_evaluation import _eligible_for_retrieval
         questions = load_dataset()
         eligible = [q for q in questions if _eligible_for_retrieval(q)]
         assert len(eligible) >= 20, f"Too few eligible questions: {len(eligible)}"
@@ -500,11 +494,11 @@ class TestDatasetIntegrity:
 
 class TestReportIntegrity:
     def test_summary_json_exists(self):
-        path = ROOT / "evaluation" / "results" / "summary.json"
+        path = ROOT / "evaluation" / "results" / "evaluation_summary.json"
         assert path.exists()
 
     def test_summary_json_valid(self):
-        path = ROOT / "evaluation" / "results" / "summary.json"
+        path = ROOT / "evaluation" / "results" / "evaluation_summary.json"
         data = json.loads(path.read_text())
         assert "static" in data
         assert "retrieval" in data
@@ -524,7 +518,7 @@ class TestReportIntegrity:
         """Retrieval section appears only when retrieval mode was executed."""
         path = ROOT / "evaluation" / "results" / "report.md"
         content = path.read_text()
-        summary_path = ROOT / "evaluation" / "results" / "summary.json"
+        summary_path = ROOT / "evaluation" / "results" / "evaluation_summary.json"
         if summary_path.exists():
             summary = json.loads(summary_path.read_text())
             retrieval = summary.get("retrieval", {})

@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from evaluation.source_normalization import any_source_matches, normalize_source_full
+from evaluation.core.source_matching import any_source_matches, normalize_source_full
 from rag_pipeline.query_normalization import normalize_query, normalize_for_bm25, normalize_for_dense
 from rag_pipeline.bm25_retriever import get_bm25_retriever, bm25_search
 from rag_pipeline.hybrid_retriever import reciprocal_rank_fusion
@@ -29,7 +29,7 @@ from rag_pipeline.retrieve import _get_vectorstore, _expand_query
 
 EVAL_DIR = ROOT / "evaluation"
 RESULTS_DIR = EVAL_DIR / "results"
-SPLIT_PATH = RESULTS_DIR / "retrieval_split.json"
+SPLIT_PATH = EVAL_DIR / "config" / "benchmark_split.json"
 
 
 def load_dev_questions():
@@ -194,7 +194,7 @@ def main():
     generate_comparison_md(all_results)
 
     # Save results
-    results_path = RESULTS_DIR / "strategy_results.json"
+    results_path = RESULTS_DIR / "strategy_metrics.json"
     with open(results_path, "w", encoding="utf-8") as f:
         json.dump(all_results, f, indent=2)
     print(f"\nResults saved to {results_path}")
