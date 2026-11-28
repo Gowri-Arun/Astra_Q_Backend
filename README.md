@@ -96,6 +96,20 @@ flowchart LR
 | **Lazy loading** | FAISS index and Gemini clients initialize on first use, not at import time. Boot succeeds with missing credentials. |
 | **Offline testable** | All 61 tests run without network access, credentials, or external services. |
 
+## Performance Benchmarks
+
+| Metric | Baseline | Optimized | Improvement |
+|--------|----------|-----------|-------------|
+| Retrieval orchestration latency | 121.49 ms | 79.78 ms | **34.3% reduction (1.52× speedup)** |
+| Source Hit@5 | 53.3% | 66.7% | **+13.3 percentage points** |
+| Mean Reciprocal Rank (MRR) | 0.3856 | 0.4056 | **+5.2%** |
+| Retrieval failures | 7 | 5 | **28.6% reduction** |
+
+- **Vector index:** 6,347 vectors with 384-dimensional embeddings.
+- **Latency benchmark:** 150 timed runs per configuration across five representative workloads.
+- **Retrieval evaluation:** 24 development and 15 held-out questions.
+- **Testing:** 188 passing offline tests and successful experimental branch CI.
+
 ## Tech Stack
 
 | Concern | Technology |
