@@ -208,6 +208,8 @@ def rag_qa(
     fallback_keyword: str = None,
     preferences: Optional[dict] = None,
     locale: str = "en",
+    retrieved_docs: Optional[list] = None,
+    used_docs_out: Optional[list] = None,
 ) -> str:
     """Query the RAG pipeline using a specific Gemini model.
 
@@ -224,11 +226,11 @@ def rag_qa(
         persona = preferences.get("system_persona", "standard")
 
     model = _create_model(model_name, temperature=temp)
-    retriever = _get_retriever()
     vectorstore = _get_vectorstore()
 
-    # Main retrieval call
-    retrieved_docs = retriever.invoke(query)
+    # Reuse the request's retrieval so displayed sources and model context align.
+    if retrieved_docs is None:
+        retrieved_docs = _get_retriever().invoke(query)
 
     # Fallback keyword logic
     if use_fallback and fallback_keyword:
@@ -263,6 +265,9 @@ def rag_qa(
         ordered_docs = contains_keyword + others
     else:
         ordered_docs = retrieved_docs
+
+    if used_docs_out is not None:
+        used_docs_out[:] = ordered_docs
 
     # Build context
     context = "\n\n".join(doc.page_content for doc in ordered_docs)
@@ -436,6 +441,18 @@ def _rerank_sources(sources: List[Dict], query: str) -> List[Dict]:
     return [s for _, s in scored]
 
 
+def _sources_from_docs(documents: list, query: str) -> List[Dict]:
+    """Build displayed citations from the exact documents sent to Gemini."""
+    raw_sources = [
+        {
+            "source": doc.metadata.get("source", "Unknown"),
+            "content_preview": doc.page_content[:RAG_SOURCE_PREVIEW_CHARS] + "..." if len(doc.page_content) > RAG_SOURCE_PREVIEW_CHARS else doc.page_content,
+        }
+        for doc in documents[:RAG_TOP_K]
+    ]
+    return _rerank_sources(_deduplicate_sources(raw_sources), query)[:5]
+
+
 # ---------------- RAG PIPELINE WRAPPER ----------------
 
 def run_rag_pipeline(
@@ -467,48 +484,36 @@ def run_rag_pipeline(
             lines.append(f"{prefix} {msg['content']}")
         history_prefix = "\n".join(lines) + "\n\n"
 
-    # Expand query for better retrieval of short acronym queries
-    expanded_query = _expand_query(query)
-
-    # Use expanded query for retrieval, but keep original for the LLM prompt
-    history_aware_query = history_prefix + f"User's current question: {query}"
+    # Retrieve once with the history-aware prompt while retaining query expansion.
+    retrieval_query = history_prefix + f"User's current question: {_expand_query(query)}"
 
     # If we have KG facts, add them to the context for the LLM
     if kg_facts:
-        history_aware_query = f"Additional knowledge graph information:\n{kg_facts}\n\n{history_aware_query}"
+        retrieval_query = f"Additional knowledge graph information:\n{kg_facts}\n\n{retrieval_query}"
 
     # Auto-extract fallback keyword if not provided
     if not fallback_keyword:
         fallback_keyword = extract_fallback_keyword(query)
 
-    # Retrieve docs using expanded query for better recall
-    retrieved_docs = _get_retriever().invoke(expanded_query)
-
-    # Extract sources with deduplication
-    raw_sources = [
-        {
-            "source": doc.metadata.get("source", "Unknown"),
-            "content_preview": doc.page_content[:RAG_SOURCE_PREVIEW_CHARS] + "..." if len(doc.page_content) > RAG_SOURCE_PREVIEW_CHARS else doc.page_content,
-        }
-        for doc in retrieved_docs[:RAG_TOP_K]
-    ]
-    sources = _deduplicate_sources(raw_sources)
-    sources = _rerank_sources(sources, query)[:5]
+    retrieved_docs = _get_retriever().invoke(retrieval_query)
+    used_docs = []
 
     # Try each model in order; return on first success
     for model_name in _get_gemini_models():
         try:
             answer = rag_qa(
-                history_aware_query,
+                retrieval_query,
                 model_name=model_name,
                 use_fallback=use_fallback,
                 fallback_keyword=fallback_keyword,
                 preferences=preferences,
                 locale=locale,
+                retrieved_docs=retrieved_docs,
+                used_docs_out=used_docs,
             )
             return {
                 "answer": answer,
-                "sources": sources,
+                "sources": _sources_from_docs(used_docs, query),
             }
         except GeminiQuotaError:
             logger.warning("Model %s exhausted, trying next...", model_name)
@@ -516,11 +521,12 @@ def run_rag_pipeline(
         except RuntimeError as e:
             return {
                 "answer": str(e),
-                "sources": sources if sources else [],
+                "sources": _sources_from_docs(used_docs, query),
                 "error": "gemini_error",
             }
 
     # All models exhausted — return sources with a deterministic fallback
+    sources = _sources_from_docs(used_docs, query)
     fallback_answer = ""
     if sources:
         snippets = [s.get("content_preview", "") for s in sources[:3] if s.get("content_preview")]

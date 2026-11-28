@@ -1,0 +1,99 @@
+{
+  "total_tests": 12,
+  "passed": 12,
+  "failed": 0,
+  "all_pass": true,
+  "results": [
+    {
+      "test": "greeting_without_services",
+      "pass": true,
+      "detail": "Deterministic greeting works offline"
+    },
+    {
+      "test": "memory_write_without_services",
+      "pass": true,
+      "detail": "Memory write works offline"
+    },
+    {
+      "test": "glossary_without_services",
+      "pass": true,
+      "detail": "Glossary lookup works offline"
+    },
+    {
+      "test": "mode_routing_deterministic",
+      "pass": true,
+      "detail": [
+        {
+          "query": "hello",
+          "expected": "chat",
+          "got": "chat",
+          "pass": true
+        },
+        {
+          "query": "remember my name is test",
+          "expected": "chat",
+          "got": "chat",
+          "pass": true
+        },
+        {
+          "query": "what is my keyword",
+          "expected": "chat",
+          "got": "chat",
+          "pass": true
+        },
+        {
+          "query": "which products does INSAT-3D provide",
+          "expected": "kg",
+          "got": "kg",
+          "pass": true
+        },
+        {
+          "query": "explain how SST is measured",
+          "expected": "both",
+          "got": "both",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "test": "rate_limiter_isolation",
+      "pass": true,
+      "detail": "Rate limiter works correctly at limit"
+    },
+    {
+      "test": "answer_cache_isolation",
+      "pass": true,
+      "detail": "Answer cache works correctly"
+    },
+    {
+      "test": "faiss_status_check",
+      "pass": true,
+      "detail": "FAISS status: available"
+    },
+    {
+      "test": "neo4j_unavailable_graceful",
+      "pass": true,
+      "detail": "KG handles missing Neo4j gracefully"
+    },
+    {
+      "test": "gemini_unavailable_graceful",
+      "pass": true,
+      "detail": "Missing Gemini key raises RuntimeError"
+    },
+    {
+      "test": "domain_terms_robustness",
+      "pass": true,
+      "detail": "Domain terms handle edge cases"
+    },
+    {
+      "test": "schemas_validation",
+      "pass": true,
+      "detail": "Empty message rejected, invalid ratings rejected"
+    },
+    {
+      "test": "firebase_graceful_degradation",
+      "pass": true,
+      "detail": "Missing credentials raise: RuntimeError"
+    }
+  ]
+}

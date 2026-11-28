@@ -1,0 +1,41 @@
+{
+  "deterministic_path_analysis": {
+    "total_test_queries": 38,
+    "deterministic_count": 28,
+    "llm_required_count": 10,
+    "deterministic_percentage": 73.7,
+    "breakdown": {
+      "greeting": 9,
+      "memory": 6,
+      "glossary": 10,
+      "kg_listing": 3,
+      "rag": 4,
+      "both": 6,
+      "other": 0
+    }
+  },
+  "cost_estimate_per_1000_queries": {
+    "queries_per_1000": 1000,
+    "deterministic_queries": 737,
+    "llm_queries": 263,
+    "deterministic_percentage": 73.7,
+    "avg_input_tokens_per_llm_query": 800,
+    "avg_output_tokens_per_llm_query": 300,
+    "total_input_tokens": 210400,
+    "total_output_tokens": 78900,
+    "note": "Cost estimates depend on Gemini model pricing. Configure via GEMINI_MODEL_COST env vars.",
+    "cache_savings": "Additional reduction possible through answer cache (24h TTL, up to 500 entries)"
+  },
+  "gemini_model_cascade": {
+    "models": [
+      "gemini-2.5-flash-lite",
+      "gemini-2.5-flash"
+    ],
+    "count": 2
+  },
+  "llm_usage_config": {
+    "max_output_tokens": 700,
+    "rag_top_k": 3,
+    "rag_history_messages": 4
+  }
+}
