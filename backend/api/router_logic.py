@@ -32,7 +32,7 @@ _EXPLANATION_PATTERNS = re.compile(
 # Combined: queries that have BOTH listing intent AND explanation intent
 # e.g., "what products are connected to INSAT-3D and how is SST generated?"
 _LISTING_AND_EXPLANATION_RE = re.compile(
-    r"\b(which|what)\s+(products?|data|satellites?).*\b(how|why|explain|generated|retrieved|process|algorithm)\b",
+    r"\b(which|what)\s+(products?|data|satellites?).*\b(how|why|explain|generated|retrieved|process)\b",
     re.IGNORECASE,
 )
 
@@ -78,6 +78,7 @@ def _normalize_repeated_letters(text: str) -> str:
     _KNOWN_GREETINGS = {
         "hi", "hey", "yo", "sup", "hola", "bye", "ok", "cool", "great",
         "nice", "awesome", "perfect", "sure", "hello", "howdy", "namaste",
+        "helo", "hllo", "helllo",
     }
     collapsed = re.sub(r"(.)\1+$", r"\1", text)
     if collapsed in _KNOWN_GREETINGS:
@@ -363,37 +364,30 @@ def decide_mode(question: str) -> Mode:
     if is_memory_recall(q):
         return Mode.CHAT
 
-    # 5) Combined listing + explanation -> BOTH (KG for products + RAG for explanation)
+    # 5) Glossary lookups -> chat (deterministic, no Gemini)
+    from backend.api.glossary import lookup_glossary
+    if lookup_glossary(question):
+        return Mode.CHAT
+
+    # 6) Combined listing + explanation -> BOTH (KG for products + RAG for explanation)
     if _LISTING_AND_EXPLANATION_RE.search(q):
         desired = Mode.BOTH
 
-    # 6) Pure listing/retrieval -> KG (deterministic, no Gemini if clean answer)
+    # 7) Pure listing/retrieval -> KG (deterministic, no Gemini if clean answer)
     elif _LISTING_PATTERNS.search(q):
         desired = Mode.KG
 
-    # 7) Explanation/synthesis about specific entity -> BOTH (KG + RAG + Gemini)
+    # 8) Explanation/synthesis -> RAG (document-level evidence)
     elif _EXPLANATION_PATTERNS.search(q):
-        # "explain" / "describe" / "tell me about" need both KG relationships + RAG details
-        # "how does" / "why" are pure explanation -> RAG only
-        if any(phrase in q for phrase in ["explain", "describe", "tell me about"]):
-            if _mentions_entity(q):
-                desired = Mode.BOTH
-            else:
-                desired = Mode.RAG
-        else:
-            # "how does", "why", "compare", etc. -> RAG for synthesis
-            desired = Mode.RAG
+        desired = Mode.RAG
 
-    # 8) "what is / how does / why" -> entity-specific = BOTH, else RAG
+    # 9) "what is / how does / why" -> RAG (explanation, not entity-lookup)
     elif any(phrase in q for phrase in ["what is", "how does", "why"]):
-        if _mentions_entity(q):
-            desired = Mode.BOTH
-        else:
-            desired = Mode.RAG
+        desired = Mode.RAG
 
-    # 9) Default: BOTH for anything else domain-related
+    # 10) Default: RAG for domain questions (not BOTH as fallback)
     else:
-        desired = Mode.BOTH
+        desired = Mode.RAG
 
     # When KG is disabled, fall back to RAG for any mode that would use KG
     if not _is_kg_enabled() and desired in (Mode.KG, Mode.BOTH):

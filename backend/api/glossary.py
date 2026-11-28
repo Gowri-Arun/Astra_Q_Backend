@@ -67,7 +67,11 @@ _GLOSSARY = {
 }
 
 _PATTERN = re.compile(
-    r"^(?:what\s+(?:is|are)|whats|what's|define)\s+",
+    r"^(?:helo+|hello+|hi+|hey+|hllo+|helllo+|sup|yo+|howdy|namaste|"
+    r"good\s*(?:morning|afternoon|evening|day)|"
+    r"what'?s\s*up|how\s+(?:are\s+you|it\s+going)|"
+    r"(?:what\s+(?:is|are)|whats|what's|define)\s+)"
+    r"[,;!.\s]*",
     re.IGNORECASE,
 )
 
@@ -79,7 +83,8 @@ def lookup_glossary(question: str) -> Optional[Tuple[str, str]]:
     Only matches "what is X", "what are X", "whats X", "define X" patterns.
     """
     q = question.strip().rstrip("?.!")
-    # Strip leading question phrase
+    # Strip leading greeting if present, then strip question phrase
+    q = _PATTERN.sub("", q).strip().lower()
     q = _PATTERN.sub("", q).strip().lower()
 
     if not q:
@@ -88,6 +93,13 @@ def lookup_glossary(question: str) -> Optional[Tuple[str, str]]:
     # Direct match
     if q in _GLOSSARY:
         return q, _GLOSSARY[q]
+
+    # Normalized match (remove hyphens/spaces for comparison)
+    q_norm = q.replace("-", "").replace(" ", "")
+    for term, answer in _GLOSSARY.items():
+        term_norm = term.replace("-", "").replace(" ", "")
+        if q_norm == term_norm:
+            return term, answer
 
     # Partial match — only if the stripped question is short and starts with the term
     # e.g., "insat 3d data" -> "insat-3d" (term is at the start)

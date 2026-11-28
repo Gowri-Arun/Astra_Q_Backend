@@ -25,9 +25,9 @@ from backend.api.router_logic import (
         ("list all satellites", Mode.KG),
         ("how does rainfall estimation work?", Mode.RAG),
         ("compare INSAT-3D and Oceansat-2", Mode.RAG),
-        ("explain SST", Mode.BOTH),
-        ("tell me about INSAT-3D", Mode.BOTH),
-        ("what is sea surface temperature", Mode.BOTH),
+        ("explain SST", Mode.RAG),
+        ("tell me about INSAT-3D", Mode.RAG),
+        ("what is sea surface temperature", Mode.RAG),
     ],
 )
 def test_decide_mode(message, expected):

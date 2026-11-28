@@ -14,6 +14,7 @@ from typing import Optional, Dict, Any
 logger = logging.getLogger(__name__)
 
 _DEFAULT_TTL = 86400  # 24 hours
+_SAFE_SHARED_CACHE_MODES = {"glossary", "suggestions"}
 
 
 def _get_ttl() -> int:
@@ -30,6 +31,11 @@ def _is_enabled() -> bool:
     return val in ("true", "1", "yes", "on")
 
 
+def _is_shared_cache_eligible(mode: str) -> bool:
+    """Only cache responses that do not depend on a user or conversation."""
+    return mode in _SAFE_SHARED_CACHE_MODES
+
+
 def _make_key(question: str, mode: str) -> str:
     normalized = question.strip().lower()
     raw = f"{normalized}|{mode}"
@@ -41,7 +47,7 @@ class AnswerCache:
         self._store: Dict[str, Dict[str, Any]] = {}
 
     def get(self, question: str, mode: str) -> Optional[Dict[str, Any]]:
-        if not _is_enabled():
+        if not _is_enabled() or not _is_shared_cache_eligible(mode):
             return None
 
         key = _make_key(question, mode)
@@ -56,7 +62,7 @@ class AnswerCache:
         return entry["value"]
 
     def set(self, question: str, mode: str, value: Dict[str, Any]) -> None:
-        if not _is_enabled():
+        if not _is_enabled() or not _is_shared_cache_eligible(mode):
             return
 
         key = _make_key(question, mode)

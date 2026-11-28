@@ -1,0 +1,482 @@
+{
+  "static": {
+    "mode": "static",
+    "description": "Dataset validation, route classification, corpus checks",
+    "total_questions": 60,
+    "routing_accuracy": 1.0,
+    "correct": 60,
+    "per_mode": {
+      "chat": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 15
+      },
+      "rag": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 37
+      },
+      "both": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "kg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+      }
+    },
+    "category_accuracy": {
+      "acronym": {
+        "accuracy": 1.0,
+        "correct": 8,
+        "total": 8
+      },
+      "satellite": {
+        "accuracy": 1.0,
+        "correct": 8,
+        "total": 8
+      },
+      "parameter": {
+        "accuracy": 1.0,
+        "correct": 6,
+        "total": 6
+      },
+      "algorithm": {
+        "accuracy": 1.0,
+        "correct": 8,
+        "total": 8
+      },
+      "product": {
+        "accuracy": 1.0,
+        "correct": 5,
+        "total": 5
+      },
+      "payload": {
+        "accuracy": 1.0,
+        "correct": 2,
+        "total": 2
+      },
+      "typo": {
+        "accuracy": 1.0,
+        "correct": 3,
+        "total": 3
+      },
+      "irrelevant": {
+        "accuracy": 1.0,
+        "correct": 3,
+        "total": 3
+      },
+      "no_answer": {
+        "accuracy": 1.0,
+        "correct": 3,
+        "total": 3
+      },
+      "multi_hop": {
+        "accuracy": 1.0,
+        "correct": 2,
+        "total": 2
+      },
+      "cross_document": {
+        "accuracy": 1.0,
+        "correct": 5,
+        "total": 5
+      },
+      "greeting": {
+        "accuracy": 1.0,
+        "correct": 3,
+        "total": 3
+      },
+      "memory": {
+        "accuracy": 1.0,
+        "correct": 3,
+        "total": 3
+      },
+      "direct_factual": {
+        "accuracy": 1.0,
+        "correct": 1,
+        "total": 1
+      }
+    },
+    "deterministic_path": {
+      "count": 22,
+      "percentage": 36.7,
+      "breakdown": {
+        "glossary": 9,
+        "other_deterministic": 7,
+        "requires_llm": 38,
+        "greeting": 3,
+        "memory": 3
+      }
+    },
+    "dataset_validity": {
+      "faiss_index_available": true,
+      "mode_distribution": {
+        "chat": 15,
+        "kg": 7,
+        "rag": 37,
+        "both": 1
+      },
+      "category_distribution": {
+        "acronym": 8,
+        "satellite": 8,
+        "parameter": 6,
+        "algorithm": 8,
+        "product": 5,
+        "payload": 2,
+        "typo": 3,
+        "irrelevant": 3,
+        "no_answer": 3,
+        "multi_hop": 2,
+        "cross_document": 5,
+        "greeting": 3,
+        "memory": 3,
+        "direct_factual": 1
+      }
+    }
+  },
+  "retrieval": {
+    "status": "not_evaluated"
+  },
+  "baselines": {
+    "status": "not_evaluated"
+  },
+  "leakage_audit": {
+    "total_findings": 46,
+    "severity_counts": {
+      "info": 43,
+      "warning": 3
+    },
+    "findings": [
+      {
+        "source": "glossary",
+        "term": "insat",
+        "question_match": "what is insat?",
+        "severity": "info",
+        "note": "Glossary term 'insat' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat",
+        "question_match": "define insat-3d.",
+        "severity": "info",
+        "note": "Glossary term 'insat' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat",
+        "question_match": "which products does insat-3d provide?",
+        "severity": "info",
+        "note": "Glossary term 'insat' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat",
+        "question_match": "what is the spatial resolution of insat-3d products?",
+        "severity": "info",
+        "note": "Glossary term 'insat' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat",
+        "question_match": "what parameters does the insat-3d sounder measure?",
+        "severity": "info",
+        "note": "Glossary term 'insat' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat",
+        "question_match": "what regions does insat-3d cover?",
+        "severity": "info",
+        "note": "Glossary term 'insat' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat",
+        "question_match": "compare insat-3d and insat-3dr capabilities.",
+        "severity": "info",
+        "note": "Glossary term 'insat' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat",
+        "question_match": "helo, what is insat3d",
+        "severity": "info",
+        "note": "Glossary term 'insat' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat",
+        "question_match": "tell me abot sst from insat-3d",
+        "severity": "info",
+        "note": "Glossary term 'insat' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat",
+        "question_match": "what is the exact pixel-level accuracy of the insat-3d rainfall product at coordinates 28.6n 77.2e?",
+        "severity": "info",
+        "note": "Glossary term 'insat' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat",
+        "question_match": "what products does insat-3d provide and how is sst generated?",
+        "severity": "info",
+        "note": "Glossary term 'insat' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat",
+        "question_match": "explain cloud motion vectors from insat-3d and their applications.",
+        "severity": "info",
+        "note": "Glossary term 'insat' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat",
+        "question_match": "what is the relationship between insat-3d and weather forecasting?",
+        "severity": "info",
+        "note": "Glossary term 'insat' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat",
+        "question_match": "how many products does the knowledge graph contain for insat-3d?",
+        "severity": "info",
+        "note": "Glossary term 'insat' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat-3d",
+        "question_match": "define insat-3d.",
+        "severity": "info",
+        "note": "Glossary term 'insat-3d' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat-3d",
+        "question_match": "which products does insat-3d provide?",
+        "severity": "info",
+        "note": "Glossary term 'insat-3d' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat-3d",
+        "question_match": "what is the spatial resolution of insat-3d products?",
+        "severity": "info",
+        "note": "Glossary term 'insat-3d' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat-3d",
+        "question_match": "what parameters does the insat-3d sounder measure?",
+        "severity": "info",
+        "note": "Glossary term 'insat-3d' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat-3d",
+        "question_match": "what regions does insat-3d cover?",
+        "severity": "info",
+        "note": "Glossary term 'insat-3d' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat-3d",
+        "question_match": "compare insat-3d and insat-3dr capabilities.",
+        "severity": "info",
+        "note": "Glossary term 'insat-3d' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat-3d",
+        "question_match": "tell me abot sst from insat-3d",
+        "severity": "info",
+        "note": "Glossary term 'insat-3d' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat-3d",
+        "question_match": "what is the exact pixel-level accuracy of the insat-3d rainfall product at coordinates 28.6n 77.2e?",
+        "severity": "info",
+        "note": "Glossary term 'insat-3d' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat-3d",
+        "question_match": "what products does insat-3d provide and how is sst generated?",
+        "severity": "info",
+        "note": "Glossary term 'insat-3d' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat-3d",
+        "question_match": "explain cloud motion vectors from insat-3d and their applications.",
+        "severity": "info",
+        "note": "Glossary term 'insat-3d' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat-3d",
+        "question_match": "what is the relationship between insat-3d and weather forecasting?",
+        "severity": "info",
+        "note": "Glossary term 'insat-3d' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat-3d",
+        "question_match": "how many products does the knowledge graph contain for insat-3d?",
+        "severity": "info",
+        "note": "Glossary term 'insat-3d' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "insat-3dr",
+        "question_match": "compare insat-3d and insat-3dr capabilities.",
+        "severity": "info",
+        "note": "Glossary term 'insat-3dr' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "mosdac",
+        "question_match": "what is mosdac?",
+        "severity": "info",
+        "note": "Glossary term 'mosdac' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "mosdac",
+        "question_match": "tell me about ocean color products from mosdac.",
+        "severity": "info",
+        "note": "Glossary term 'mosdac' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "mosdac",
+        "question_match": "what is the maintenance schedule for the mosdac servers?",
+        "severity": "info",
+        "note": "Glossary term 'mosdac' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "mosdac",
+        "question_match": "how many users are currently logged into mosdac?",
+        "severity": "info",
+        "note": "Glossary term 'mosdac' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "sst",
+        "question_match": "what is sst?",
+        "severity": "info",
+        "note": "Glossary term 'sst' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "sst",
+        "question_match": "explain how sst is measured from satellites.",
+        "severity": "info",
+        "note": "Glossary term 'sst' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "sst",
+        "question_match": "what is the temporal resolution of sst products?",
+        "severity": "info",
+        "note": "Glossary term 'sst' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "sst",
+        "question_match": "tell me abot sst from insat-3d",
+        "severity": "info",
+        "note": "Glossary term 'sst' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "sst",
+        "question_match": "what products does insat-3d provide and how is sst generated?",
+        "severity": "info",
+        "note": "Glossary term 'sst' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "uth",
+        "question_match": "what is uth?",
+        "severity": "info",
+        "note": "Glossary term 'uth' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "amv",
+        "question_match": "what is amv?",
+        "severity": "info",
+        "note": "Glossary term 'amv' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "olr",
+        "question_match": "what is olr?",
+        "severity": "info",
+        "note": "Glossary term 'olr' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "tir",
+        "question_match": "what is tir?",
+        "severity": "info",
+        "note": "Glossary term 'tir' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "tir",
+        "question_match": "explain the difference between tir and wv channels.",
+        "severity": "info",
+        "note": "Glossary term 'tir' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "wv",
+        "question_match": "explain the difference between tir and wv channels.",
+        "severity": "info",
+        "note": "Glossary term 'wv' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "glossary",
+        "term": "wv",
+        "question_match": "what is wv channel and how is it used?",
+        "severity": "info",
+        "note": "Glossary term 'wv' appears in question (expected for acronym questions)"
+      },
+      {
+        "source": "tests/test_chat_endpoint.py",
+        "question": "hello",
+        "severity": "warning",
+        "note": "Exact question text found in test file"
+      },
+      {
+        "source": "tests/test_evaluation.py",
+        "question": "What is SST?",
+        "severity": "warning",
+        "note": "Exact question text found in test file"
+      },
+      {
+        "source": "tests/test_router_logic.py",
+        "question": "who are you",
+        "severity": "warning",
+        "note": "Exact question text found in test file"
+      }
+    ],
+    "passed": true
+  },
+  "live": {
+    "status": "not_evaluated",
+    "reason": "Services unavailable"
+  }
+}

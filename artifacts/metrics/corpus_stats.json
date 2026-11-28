@@ -1,0 +1,70 @@
+{
+  "source_documents": {
+    "value": 32,
+    "unit": "documents"
+  },
+  "pdf_documents": {
+    "value": 32,
+    "unit": "PDFs"
+  },
+  "scraped_pages": {
+    "value": 94,
+    "unit": "files"
+  },
+  "scraper_data_files": {
+    "value": 3,
+    "unit": "files"
+  },
+  "faiss_index": {
+    "index_size_bytes": 13420480,
+    "total_chunks": 6347,
+    "embedding_dimensions": 384,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "unique_sources": 31,
+    "avg_chunk_length": 461.7,
+    "median_chunk_length": 468,
+    "min_chunk_length": 50,
+    "max_chunk_length": 500,
+    "status": "measured"
+  },
+  "unique_source_urls": {
+    "value": 94
+  },
+  "document_categories": {
+    "value": 0,
+    "categories": []
+  },
+  "graph_entity_types": {
+    "value": 6,
+    "types": [
+      "Algorithm",
+      "Parameter",
+      "Payload",
+      "Product",
+      "Region",
+      "Satellite"
+    ]
+  },
+  "graph_relationship_types": {
+    "value": 5,
+    "types": [
+      "CARRIES",
+      "COVERS",
+      "OBSERVES",
+      "PRODUCES",
+      "USES_ALGORITHM"
+    ]
+  },
+  "cypher_query_templates": {
+    "value": 8
+  },
+  "satellites_and_products": {
+    "satellites": {
+      "value": 0,
+      "names": []
+    },
+    "products": {
+      "value": 0
+    }
+  }
+}

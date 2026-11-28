@@ -1,6 +1,9 @@
 import kg_pipeline.kg_nl_demo as kg_module
 import rag_pipeline.retrieve as rag_module
 
+from backend.answer_cache import get_cached_answer
+from backend.api.schemas import ChatRequest
+from backend.services.chat_service import handle_chat
 from tests.conftest import TEST_USER
 
 
@@ -104,3 +107,64 @@ def test_rate_limit_headers_present(client):
     assert res.status_code == 200
     assert "X-RateLimit-Limit" in res.headers
     assert "X-RateLimit-Remaining" in res.headers
+
+
+def test_rag_answers_are_not_shared_between_users_with_different_history(fake_store, monkeypatch):
+    monkeypatch.setenv("ENABLE_ANSWER_CACHE", "true")
+    calls = []
+
+    def fake_rag(query, history=None, **kwargs):
+        calls.append((history, kwargs))
+        return {"answer": history[-2]["content"], "sources": []}
+
+    monkeypatch.setattr(rag_module, "run_rag_pipeline", fake_rag)
+    fake_store.append_message("user-a", "thread-a", "user", "INSAT-3D context")
+    fake_store.append_message("user-b", "thread-b", "user", "Oceansat context")
+    question = "explain rainfall retrieval"
+
+    first = handle_chat("user-a", ChatRequest(message=question, thread_id="thread-a"))
+    second = handle_chat("user-b", ChatRequest(message=question, thread_id="thread-b"))
+
+    assert first.answer == "INSAT-3D context"
+    assert second.answer == "Oceansat context"
+    assert first.cache_hit is False
+    assert second.cache_hit is False
+    assert len(calls) == 2
+    assert get_cached_answer(question, "rag") is None
+
+
+def test_rag_answers_are_not_shared_across_locale_or_persona_changes(fake_store, monkeypatch):
+    monkeypatch.setenv("ENABLE_ANSWER_CACHE", "true")
+    calls = []
+
+    def fake_rag(query, history=None, preferences=None, locale="en", **kwargs):
+        calls.append((preferences["system_persona"], locale))
+        return {"answer": f"{preferences['system_persona']}:{locale}", "sources": []}
+
+    monkeypatch.setattr(rag_module, "run_rag_pipeline", fake_rag)
+    user_id = "user-preferences"
+    fake_store.prefs[user_id] = {"system_persona": "standard", "llm_temperature": 0.2}
+    question = "explain rainfall retrieval"
+
+    english = handle_chat(user_id, ChatRequest(message=question, thread_id="prefs-en", locale="en"))
+    fake_store.prefs[user_id] = {"system_persona": "expert", "llm_temperature": 0.8}
+    hindi = handle_chat(user_id, ChatRequest(message=question, thread_id="prefs-hi", locale="hi"))
+
+    assert english.answer == "standard:en"
+    assert hindi.answer == "expert:hi"
+    assert english.cache_hit is False
+    assert hindi.cache_hit is False
+    assert calls == [("standard", "en"), ("expert", "hi")]
+    assert get_cached_answer(question, "rag") is None
+
+
+def test_stateless_glossary_responses_remain_shared_cacheable(client, monkeypatch):
+    monkeypatch.setenv("ENABLE_ANSWER_CACHE", "true")
+
+    first = client.post("/api/chat", json={"message": "what is AMV?"})
+    second = client.post("/api/chat", json={"message": "what is AMV?"})
+
+    assert first.status_code == 200
+    assert second.status_code == 200
+    assert first.json()["cache_hit"] is False
+    assert second.json()["cache_hit"] is True

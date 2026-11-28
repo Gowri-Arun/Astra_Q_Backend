@@ -204,6 +204,30 @@ def handle_chat(user_id: str, payload: ChatRequest) -> ChatResponse:
     if mode == Mode.CHAT:
         append_message(user_id, thread_id, "user", payload.message)
 
+        glossary_match = lookup_glossary(payload.message)
+        if glossary_match:
+            term, glossary_answer = glossary_match
+            cache_key_msg = f"glossary:{term}"
+            cached = get_cached_answer(cache_key_msg, "glossary")
+            if cached:
+                response = ChatResponse(
+                    answer=cached["answer"], sources=[], mode=Mode.CHAT, thread_id=thread_id,
+                    gemini_used=False, cache_hit=True,
+                    kg_status="disabled", kg_records_count=0, kg_filtered_count=0,
+                )
+                _persist_exchange(user_id, thread_id, payload.message, response)
+                save_trace_best_effort(start_time, user_id, payload.message, "glossary", True)
+                return response
+            response = ChatResponse(
+                answer=glossary_answer, sources=[], mode=Mode.CHAT, thread_id=thread_id,
+                gemini_used=False, cache_hit=False,
+                kg_status="disabled", kg_records_count=0, kg_filtered_count=0,
+            )
+            _persist_exchange(user_id, thread_id, payload.message, response)
+            set_cached_answer(cache_key_msg, "glossary", {"answer": glossary_answer})
+            save_trace_best_effort(start_time, user_id, payload.message, "glossary", False)
+            return response
+
         if is_greeting(payload.message):
             answer = handle_greeting(payload.message, locale=locale)
         elif is_memory_write(payload.message):
@@ -276,22 +300,6 @@ def handle_chat(user_id: str, payload: ChatRequest) -> ChatResponse:
             save_trace_best_effort(start_time, user_id, payload.message, mode.value, False)
             return response
 
-    cached = get_cached_answer(payload.message, mode.value)
-    if cached:
-        append_message(user_id, thread_id, "user", payload.message)
-        response = ChatResponse(
-            answer=cached["answer"],
-            sources=[Source(**s) if isinstance(s, dict) else s for s in cached.get("sources", [])],
-            mode=Mode(cached.get("mode", mode.value)), thread_id=thread_id,
-            error=cached.get("error"), gemini_used=True, cache_hit=True,
-            kg_status=cached.get("kg_status"),
-            kg_records_count=cached.get("kg_records_count"),
-            kg_filtered_count=cached.get("kg_filtered_count"),
-        )
-        _persist_exchange(user_id, thread_id, payload.message, response)
-        save_trace_best_effort(start_time, user_id, payload.message, mode.value, True)
-        return response
-
     if mode != Mode.KG:
         append_message(user_id, thread_id, "user", payload.message)
     stored_history = get_history(user_id, thread_id)
@@ -323,14 +331,6 @@ def handle_chat(user_id: str, payload: ChatRequest) -> ChatResponse:
     response.thread_id = thread_id
 
     _persist_exchange(user_id, thread_id, payload.message, response)
-
-    all_sources = [s.model_dump() for s in response.sources]
-    set_cached_answer(payload.message, mode.value, {
-        "answer": response.answer, "sources": all_sources,
-        "mode": response.mode.value, "error": response.error,
-        "kg_status": response.kg_status, "kg_records_count": response.kg_records_count,
-        "kg_filtered_count": response.kg_filtered_count,
-    })
 
     save_trace_best_effort(start_time, user_id, payload.message, response.mode.value, False)
     return response

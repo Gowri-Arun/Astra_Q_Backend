@@ -1,0 +1,344 @@
+{
+  "1_fairss_dense_raw": {
+    "recall@1": 0.3333333333333333,
+    "recall@3": 0.6666666666666666,
+    "recall@5": 0.6666666666666666,
+    "recall@10": 0.75,
+    "mrr": 0.484375,
+    "median_latency_ms": 186.79694999809726,
+    "p95_latency_ms": 265.0902999994287,
+    "failures": 6,
+    "n_questions": 24,
+    "by_cause": {
+      "embedding_weakness": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.3333333333333333,
+        "mrr": 0.048611111111111105,
+        "median_latency_ms": 40.37645000244083,
+        "p95_latency_ms": 71.66080000024522,
+        "failures": 4,
+        "n_questions": 6
+      },
+      "other": {
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.7083333333333334,
+        "median_latency_ms": 28.5047500001383,
+        "p95_latency_ms": 48.50599999917904,
+        "failures": 0,
+        "n_questions": 16
+      },
+      "chunking_failure": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "median_latency_ms": 17.61869999972987,
+        "p95_latency_ms": 0,
+        "failures": 1,
+        "n_questions": 1
+      },
+      "query_too_broad": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "median_latency_ms": 23.16910000081407,
+        "p95_latency_ms": 0,
+        "failures": 1,
+        "n_questions": 1
+      }
+    }
+  },
+  "2_fairss_dense_normalized": {
+    "recall@1": 0.375,
+    "recall@3": 0.6666666666666666,
+    "recall@5": 0.6666666666666666,
+    "recall@10": 0.75,
+    "mrr": 0.5052083333333334,
+    "median_latency_ms": 228.22180000002845,
+    "p95_latency_ms": 281.58329999860143,
+    "failures": 6,
+    "n_questions": 24,
+    "by_cause": {
+      "embedding_weakness": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.3333333333333333,
+        "mrr": 0.048611111111111105,
+        "median_latency_ms": 25.013400001625996,
+        "p95_latency_ms": 32.9658999980893,
+        "failures": 4,
+        "n_questions": 6
+      },
+      "other": {
+        "recall@1": 0.5625,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.7395833333333334,
+        "median_latency_ms": 26.949399998557055,
+        "p95_latency_ms": 46.501599998009624,
+        "failures": 0,
+        "n_questions": 16
+      },
+      "chunking_failure": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "median_latency_ms": 28.34419999999227,
+        "p95_latency_ms": 0,
+        "failures": 1,
+        "n_questions": 1
+      },
+      "query_too_broad": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "median_latency_ms": 20.0741000007838,
+        "p95_latency_ms": 0,
+        "failures": 1,
+        "n_questions": 1
+      }
+    }
+  },
+  "3_bm25_only": {
+    "recall@1": 0.5833333333333334,
+    "recall@3": 0.75,
+    "recall@5": 0.75,
+    "recall@10": 0.75,
+    "mrr": 0.6527777777777778,
+    "median_latency_ms": 50.73944999821833,
+    "p95_latency_ms": 117.1083000008366,
+    "failures": 6,
+    "n_questions": 24,
+    "by_cause": {
+      "embedding_weakness": {
+        "recall@1": 0.16666666666666666,
+        "recall@3": 0.5,
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr": 0.3055555555555555,
+        "median_latency_ms": 14.68419999764592,
+        "p95_latency_ms": 24.547199998778524,
+        "failures": 3,
+        "n_questions": 6
+      },
+      "other": {
+        "recall@1": 0.8125,
+        "recall@3": 0.9375,
+        "recall@5": 0.9375,
+        "recall@10": 0.9375,
+        "mrr": 0.8645833333333333,
+        "median_latency_ms": 24.32070000031672,
+        "p95_latency_ms": 38.62049999952433,
+        "failures": 1,
+        "n_questions": 16
+      },
+      "chunking_failure": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "median_latency_ms": 24.993700000777608,
+        "p95_latency_ms": 0,
+        "failures": 1,
+        "n_questions": 1
+      },
+      "query_too_broad": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "median_latency_ms": 20.033600001625018,
+        "p95_latency_ms": 0,
+        "failures": 1,
+        "n_questions": 1
+      }
+    }
+  },
+  "4_fusion_raw": {
+    "recall@1": 0.3333333333333333,
+    "recall@3": 0.6666666666666666,
+    "recall@5": 0.75,
+    "recall@10": 0.7916666666666666,
+    "mrr": 0.513888888888889,
+    "median_latency_ms": 210.32774999912363,
+    "p95_latency_ms": 254.742900000565,
+    "failures": 5,
+    "n_questions": 24,
+    "by_cause": {
+      "embedding_weakness": {
+        "recall@1": 0.0,
+        "recall@3": 0.16666666666666666,
+        "recall@5": 0.3333333333333333,
+        "recall@10": 0.5,
+        "mrr": 0.15277777777777776,
+        "median_latency_ms": 49.301650000415975,
+        "p95_latency_ms": 63.80720000015572,
+        "failures": 3,
+        "n_questions": 6
+      },
+      "other": {
+        "recall@1": 0.5,
+        "recall@3": 0.9375,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.7135416666666666,
+        "median_latency_ms": 49.144450000312645,
+        "p95_latency_ms": 73.46010000037495,
+        "failures": 0,
+        "n_questions": 16
+      },
+      "chunking_failure": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "median_latency_ms": 55.417100000340724,
+        "p95_latency_ms": 0,
+        "failures": 1,
+        "n_questions": 1
+      },
+      "query_too_broad": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "median_latency_ms": 30.102699998678872,
+        "p95_latency_ms": 0,
+        "failures": 1,
+        "n_questions": 1
+      }
+    }
+  },
+  "5_fusion_normalized": {
+    "recall@1": 0.375,
+    "recall@3": 0.625,
+    "recall@5": 0.75,
+    "recall@10": 0.8333333333333334,
+    "mrr": 0.5291666666666667,
+    "median_latency_ms": 59.658300002411124,
+    "p95_latency_ms": 199.06660000197007,
+    "failures": 4,
+    "n_questions": 24,
+    "by_cause": {
+      "embedding_weakness": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.16666666666666666,
+        "recall@10": 0.5,
+        "mrr": 0.09722222222222221,
+        "median_latency_ms": 37.214050000329735,
+        "p95_latency_ms": 48.89770000227145,
+        "failures": 3,
+        "n_questions": 6
+      },
+      "other": {
+        "recall@1": 0.5625,
+        "recall@3": 0.875,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.7260416666666667,
+        "median_latency_ms": 40.48079999847687,
+        "p95_latency_ms": 56.791200000589015,
+        "failures": 0,
+        "n_questions": 16
+      },
+      "chunking_failure": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "median_latency_ms": 46.90219999974943,
+        "p95_latency_ms": 0,
+        "failures": 1,
+        "n_questions": 1
+      },
+      "query_too_broad": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.5,
+        "median_latency_ms": 55.45020000135992,
+        "p95_latency_ms": 0,
+        "failures": 0,
+        "n_questions": 1
+      }
+    }
+  },
+  "6_fusion_entity": {
+    "recall@1": 0.3333333333333333,
+    "recall@3": 0.625,
+    "recall@5": 0.75,
+    "recall@10": 0.875,
+    "mrr": 0.512962962962963,
+    "median_latency_ms": 81.84335000260035,
+    "p95_latency_ms": 139.28260000102455,
+    "failures": 3,
+    "n_questions": 24,
+    "by_cause": {
+      "embedding_weakness": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.16666666666666666,
+        "recall@10": 0.6666666666666666,
+        "mrr": 0.11574074074074074,
+        "median_latency_ms": 91.17114999935438,
+        "p95_latency_ms": 126.53350000255159,
+        "failures": 2,
+        "n_questions": 6
+      },
+      "other": {
+        "recall@1": 0.5,
+        "recall@3": 0.875,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.6947916666666667,
+        "median_latency_ms": 55.92905000048631,
+        "p95_latency_ms": 89.87359999809996,
+        "failures": 0,
+        "n_questions": 16
+      },
+      "chunking_failure": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "median_latency_ms": 37.033500000688946,
+        "p95_latency_ms": 0,
+        "failures": 1,
+        "n_questions": 1
+      },
+      "query_too_broad": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.5,
+        "median_latency_ms": 48.53890000231331,
+        "p95_latency_ms": 0,
+        "failures": 0,
+        "n_questions": 1
+      }
+    }
+  }
+}

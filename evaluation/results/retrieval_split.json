@@ -1,0 +1,550 @@
+{
+  "seed": 42,
+  "total_eligible": 39,
+  "dev_count": 24,
+  "test_count": 15,
+  "dev_ids": [
+    "q017",
+    "q039",
+    "q055",
+    "q014",
+    "q035",
+    "q020",
+    "q021",
+    "q059",
+    "q028",
+    "q015",
+    "q047",
+    "q056",
+    "q050",
+    "q023",
+    "q009",
+    "q053",
+    "q036",
+    "q011",
+    "q060",
+    "q012",
+    "q024",
+    "q018",
+    "q058",
+    "q019"
+  ],
+  "test_ids": [
+    "q040",
+    "q038",
+    "q013",
+    "q010",
+    "q049",
+    "q037",
+    "q052",
+    "q051",
+    "q054",
+    "q027",
+    "q022",
+    "q057",
+    "q025",
+    "q048",
+    "q016"
+  ],
+  "dev_questions": [
+    {
+      "id": "q017",
+      "question": "What parameters does the INSAT-3D sounder measure?",
+      "expected_answer": "The INSAT-3D sounder measures temperature and humidity profiles.",
+      "expected_sources": [
+        "INSAT3D_Products.pdf",
+        "INSAT-3DS_Operational_Products_V1.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "parameter",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q039",
+      "question": "What is the relationship between SARAL-AltiKa and ocean topography measurements?",
+      "expected_answer": "SARAL-AltiKa measures ocean surface topography using radar altimetry.",
+      "expected_sources": [
+        "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+        "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "should_answer": true
+    },
+    {
+      "id": "q055",
+      "question": "How does atmospheric correction work for ocean color?",
+      "expected_answer": "Atmospheric correction removes atmospheric effects from satellite radiance measurements.",
+      "expected_sources": [
+        "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+        "ATBD_AnalysedCHL_GlobalOcean.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "algorithm",
+      "difficulty": "hard",
+      "should_answer": true
+    },
+    {
+      "id": "q014",
+      "question": "How does cloud detection work in satellite imagery?",
+      "expected_answer": "Cloud detection uses thermal infrared and visible channels to identify cloud features.",
+      "expected_sources": [
+        "INSAT_3D_ATBD_MAY_2015.pdf",
+        "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "algorithm",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q035",
+      "question": "What products does INSAT-3D provide and how is SST generated?",
+      "expected_answer": "INSAT-3D provides multiple products. SST is generated using thermal infrared channels.",
+      "expected_sources": [
+        "INSAT3D_Products.pdf",
+        "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+      ],
+      "expected_mode": "both",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "should_answer": true
+    },
+    {
+      "id": "q020",
+      "question": "Explain the difference between TIR and WV channels.",
+      "expected_answer": "TIR channels measure surface and cloud-top temperatures, while WV channels observe moisture in the upper atmosphere.",
+      "expected_sources": [
+        "INSAT_3D_ATBD_MAY_2015.pdf",
+        "INSAT3D_Products.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "parameter",
+      "difficulty": "hard",
+      "should_answer": true
+    },
+    {
+      "id": "q021",
+      "question": "What is the swath width of Oceansat-2 OCM?",
+      "expected_answer": "The Oceansat-2 Ocean Colour Monitor has a specific swath width for global ocean observations.",
+      "expected_sources": [
+        "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "product",
+      "difficulty": "hard",
+      "should_answer": true
+    },
+    {
+      "id": "q059",
+      "question": "How many products does the knowledge graph contain for INSAT-3D?",
+      "expected_answer": "The knowledge graph contains multiple products for INSAT-3D.",
+      "expected_sources": [
+        "INSAT3D_Products.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "direct_factual",
+      "difficulty": "easy",
+      "should_answer": true
+    },
+    {
+      "id": "q028",
+      "question": "tell me abot SST from INSAT-3D",
+      "expected_answer": "INSAT-3D provides SST products using thermal infrared channels.",
+      "expected_sources": [
+        "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+        "INSAT_3D_ATBD_MAY_2015.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "typo",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q015",
+      "question": "What is the spatial resolution of INSAT-3D products?",
+      "expected_answer": "INSAT-3D products have varying spatial resolutions depending on the sensor and product type.",
+      "expected_sources": [
+        "INSAT3D_Products.pdf",
+        "INSAT_3D_ATBD_MAY_2015.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "product",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q047",
+      "question": "What instruments does ScatSat-1 carry?",
+      "expected_answer": "ScatSat-1 carries a scatterometer for ocean surface wind measurements.",
+      "expected_sources": [
+        "scatsat_level4_dataproducts.pdf",
+        "ATBD_SCAT_v1_fuldoc2.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "payload",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q056",
+      "question": "What is the relationship between INSAT-3D and weather forecasting?",
+      "expected_answer": "INSAT-3D provides data products used in numerical weather prediction.",
+      "expected_sources": [
+        "INSAT3D_Products.pdf",
+        "INSAT_3D_ATBD_MAY_2015.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "cross_document",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q050",
+      "question": "Which algorithms are used for NDVI computation?",
+      "expected_answer": "NDVI is computed using red and near-infrared reflectance measurements.",
+      "expected_sources": [
+        "OCM_Vegetation_Indices_ATBD.pdf",
+        "Incremental-ATBD-12Feb2020.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "algorithm",
+      "difficulty": "hard",
+      "should_answer": true
+    },
+    {
+      "id": "q023",
+      "question": "Compare INSAT-3D and INSAT-3DR capabilities.",
+      "expected_answer": "INSAT-3DR is a follow-on to INSAT-3D with similar but improved capabilities.",
+      "expected_sources": [
+        "INSAT3D_Products.pdf",
+        "INSAT-3DS_Operational_Products_V1.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "satellite",
+      "difficulty": "hard",
+      "should_answer": true
+    },
+    {
+      "id": "q009",
+      "question": "Which products does INSAT-3D provide?",
+      "expected_answer": "INSAT-3D provides SST, cloud motion vectors, water vapour, and other meteorological data products.",
+      "expected_sources": [
+        "INSAT3D_Products.pdf",
+        "INSAT-3DS_Operational_Products_V1.pdf"
+      ],
+      "expected_mode": "kg",
+      "category": "satellite",
+      "difficulty": "easy",
+      "should_answer": true
+    },
+    {
+      "id": "q053",
+      "question": "Which satellites observe chlorophyll concentration?",
+      "expected_answer": "Oceansat-2 and similar ocean-observing satellites measure chlorophyll.",
+      "expected_sources": [
+        "ATBD_AnalysedCHL_GlobalOcean.pdf",
+        "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+      ],
+      "expected_mode": "kg",
+      "category": "parameter",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q036",
+      "question": "Tell me about Oceansat-3 and its rainfall products.",
+      "expected_answer": "Oceansat-3 provides ocean color and related products.",
+      "expected_sources": [
+        "ATBD_AnalysedCHL_GlobalOcean.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "should_answer": true
+    },
+    {
+      "id": "q011",
+      "question": "What products are available for Oceansat-2?",
+      "expected_answer": "Oceansat-2 provides ocean color, SST, and other oceanographic data products.",
+      "expected_sources": [
+        "ATBD_AnalysedCHL_GlobalOcean.pdf",
+        "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+      ],
+      "expected_mode": "kg",
+      "category": "satellite",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q060",
+      "question": "What is WV channel and how is it used?",
+      "expected_answer": "WV (Water Vapour) channels observe moisture in the upper atmosphere.",
+      "expected_sources": [
+        "INSAT_3D_ATBD_MAY_2015.pdf",
+        "INSAT3D_Products.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "parameter",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q012",
+      "question": "Explain how SST is measured from satellites.",
+      "expected_answer": "SST is measured using thermal infrared channels on satellite sensors.",
+      "expected_sources": [
+        "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+        "INSAT_3D_ATBD_MAY_2015.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "algorithm",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q024",
+      "question": "What is the temporal resolution of SST products?",
+      "expected_answer": "SST products are available at daily or sub-daily temporal resolution depending on the satellite.",
+      "expected_sources": [
+        "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "product",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q018",
+      "question": "How is rainfall retrieval performed?",
+      "expected_answer": "Rainfall retrieval uses microwave and infrared techniques from satellite observations.",
+      "expected_sources": [
+        "HEM_rain-revised-atbd.pdf",
+        "ATBD-for-saphir-rain-ver2.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "algorithm",
+      "difficulty": "hard",
+      "should_answer": true
+    },
+    {
+      "id": "q058",
+      "question": "What regions does ScatSat-1 cover for wind measurements?",
+      "expected_answer": "ScatSat-1 provides global ocean surface wind measurements.",
+      "expected_sources": [
+        "scatsat_level4_dataproducts.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "satellite",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q019",
+      "question": "What regions does INSAT-3D cover?",
+      "expected_answer": "INSAT-3D covers the Indian subcontinent and surrounding regions.",
+      "expected_sources": [
+        "INSAT3D_Products.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "satellite",
+      "difficulty": "easy",
+      "should_answer": true
+    }
+  ],
+  "test_questions": [
+    {
+      "id": "q040",
+      "question": "How do Cartosat products relate to land surface monitoring?",
+      "expected_answer": "Cartosat products provide high-resolution imagery for land surface monitoring.",
+      "expected_sources": [
+        "OCM_AOD_ATBD V1_1.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "should_answer": true
+    },
+    {
+      "id": "q038",
+      "question": "Explain cloud motion vectors from INSAT-3D and their applications.",
+      "expected_answer": "Cloud motion vectors from INSAT-3D are used for wind estimation.",
+      "expected_sources": [
+        "INSAT3D_Products.pdf",
+        "INSAT_3D_ATBD_MAY_2015.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "should_answer": true
+    },
+    {
+      "id": "q013",
+      "question": "Tell me about ocean color products from MOSDAC.",
+      "expected_answer": "MOSDAC provides ocean color products including chlorophyll concentration.",
+      "expected_sources": [
+        "ATBD_AnalysedCHL_GlobalOcean.pdf",
+        "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "product",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q010",
+      "question": "Which satellites observe rainfall?",
+      "expected_answer": "Multiple satellites observe rainfall including INSAT-3D, Megha-Tropiques, and others.",
+      "expected_sources": [
+        "HEM_rain-revised-atbd.pdf",
+        "ATBD-for-saphir-rain-ver2.pdf"
+      ],
+      "expected_mode": "kg",
+      "category": "parameter",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q049",
+      "question": "What are the products related to ocean temperature?",
+      "expected_answer": "Ocean temperature products include SST from various satellites.",
+      "expected_sources": [
+        "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+        "ATBD_SCAT_v1_fuldoc2.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "product",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q037",
+      "question": "Which parameters does Megha-Tropiques observe and how are they measured?",
+      "expected_answer": "Megha-Tropiques observes atmospheric parameters using microwave instruments.",
+      "expected_sources": [
+        "MT_ATBD_ver3_Final2.pdf",
+        "SAPHIR_L1.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "should_answer": true
+    },
+    {
+      "id": "q052",
+      "question": "List all products from ScatSat-1",
+      "expected_answer": "ScatSat-1 provides scatterometer-based wind products.",
+      "expected_sources": [
+        "scatsat_level4_dataproducts.pdf"
+      ],
+      "expected_mode": "kg",
+      "category": "satellite",
+      "difficulty": "easy",
+      "should_answer": true
+    },
+    {
+      "id": "q051",
+      "question": "What is the difference between Rainfall and Precipitation products?",
+      "expected_answer": "Rainfall and precipitation products are related but may differ in measurement technique.",
+      "expected_sources": [
+        "HEM_rain-revised-atbd.pdf",
+        "ATBD-for-saphir-rain-ver2.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "parameter",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q054",
+      "question": "What is the role of GSAT-31 in data relay?",
+      "expected_answer": "GSAT-31 is a communication satellite.",
+      "expected_sources": [
+        "INSAT_3D_ATBD_MAY_2015.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "satellite",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q027",
+      "question": "whihc sattelites observ rain",
+      "expected_answer": "Multiple satellites observe rainfall.",
+      "expected_sources": [
+        "HEM_rain-revised-atbd.pdf",
+        "ATBD-for-saphir-rain-ver2.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "typo",
+      "difficulty": "medium",
+      "should_answer": true,
+      "note": "Severe typo prevents listing pattern match; RAG is correct fallback"
+    },
+    {
+      "id": "q022",
+      "question": "Which products use the ATBD algorithm?",
+      "expected_answer": "Multiple MOSDAC products are described in ATBD (Algorithm Theoretical Basis Document) format.",
+      "expected_sources": [
+        "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+        "HEM_rain-revised-atbd.pdf"
+      ],
+      "expected_mode": "kg",
+      "category": "algorithm",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q057",
+      "question": "Describe the cloud detection algorithm used in Oceansat-2.",
+      "expected_answer": "Oceansat-2 uses visible and infrared channels for cloud detection.",
+      "expected_sources": [
+        "ATBD_AnalysedCHL_GlobalOcean.pdf",
+        "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "algorithm",
+      "difficulty": "hard",
+      "should_answer": true
+    },
+    {
+      "id": "q025",
+      "question": "How does water vapour estimation work?",
+      "expected_answer": "Water vapour estimation uses infrared channel measurements from meteorological satellites.",
+      "expected_sources": [
+        "INSAT_3D_ATBD_MAY_2015.pdf",
+        "INSAT3D_Products.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "algorithm",
+      "difficulty": "hard",
+      "should_answer": true
+    },
+    {
+      "id": "q048",
+      "question": "Describe the Kalpana-1 mission objectives.",
+      "expected_answer": "Kalpana-1 was a meteorological satellite for weather observation.",
+      "expected_sources": [
+        "INSAT_3D_ATBD_MAY_2015.pdf"
+      ],
+      "expected_mode": "rag",
+      "category": "satellite",
+      "difficulty": "medium",
+      "should_answer": true
+    },
+    {
+      "id": "q016",
+      "question": "Which satellites carry imaging radiometers?",
+      "expected_answer": "INSAT-3D and INSAT-3DR carry imaging radiometers.",
+      "expected_sources": [
+        "INSAT_3D_ATBD_MAY_2015.pdf"
+      ],
+      "expected_mode": "kg",
+      "category": "payload",
+      "difficulty": "medium",
+      "should_answer": true
+    }
+  ]
+}
