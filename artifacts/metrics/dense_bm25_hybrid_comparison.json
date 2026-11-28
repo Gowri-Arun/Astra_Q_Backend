@@ -1,0 +1,3372 @@
+{
+  "protocol": {
+    "metric": "source-level Hit@K (any expected source in top K), not multi-label Recall@K",
+    "k": 5,
+    "warmups_per_strategy": 2,
+    "selection": "highest dev source_hit@5, then dev MRR"
+  },
+  "split": {
+    "seed": 42,
+    "total_eligible": 39,
+    "dev_count": 24,
+    "test_count": 15,
+    "validation_errors": []
+  },
+  "leakage_audit": {
+    "questions": 60,
+    "findings": [
+      {
+        "file": "rag_pipeline\\query_normalization.py",
+        "type": "evaluation_conditional",
+        "match": "evaluation/test/dev conditional",
+        "severity": "warning"
+      }
+    ],
+    "critical_count": 0,
+    "passed": true
+  },
+  "initialization_ms": {
+    "faiss": 2100.7,
+    "bm25": 249.566
+  },
+  "index": {
+    "vectors": 6347,
+    "dimensions": 384,
+    "index_faiss_sha256": "c0e0a3ea09e74ac34766b8f5bad4e37b9bcd44484e29a54a74ed1edd1e8a0c52",
+    "index_pkl_sha256": "86456fa65d2a61a60a2400a736cd218dc4c2f75e3bbaf6709adf9b10155bb23b",
+    "bm25_chunks": 6347
+  },
+  "development": {
+    "dense": {
+      "strategy": "dense",
+      "metrics": {
+        "n_queries": 24,
+        "failed_queries": 8,
+        "source_hit@1": 0.3333,
+        "source_hit@3": 0.6667,
+        "source_hit@5": 0.6667,
+        "mrr": 0.4722,
+        "mean_latency_ms": 14.421,
+        "median_latency_ms": 9.144,
+        "p95_latency_ms": 37.048
+      },
+      "per_query": [
+        {
+          "id": "q017",
+          "question": "What parameters does the INSAT-3D sounder measure?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 8.7763
+        },
+        {
+          "id": "q039",
+          "question": "What is the relationship between SARAL-AltiKa and ocean topography measurements?",
+          "expected_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf"
+          ],
+          "retrieved_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 42.5968
+        },
+        {
+          "id": "q055",
+          "question": "How does atmospheric correction work for ocean color?",
+          "expected_sources": [
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_POC_ATBD.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "OCM_IOPS_ATBD.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 5.5601
+        },
+        {
+          "id": "q014",
+          "question": "How does cloud detection work in satellite imagery?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_AOD_ATBD_revised.doc.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_AOD_ATBD_revised.doc.pdf"
+          ],
+          "first_relevant_rank": 2,
+          "latency_ms": 9.0526
+        },
+        {
+          "id": "q035",
+          "question": "What products does INSAT-3D provide and how is SST generated?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "first_relevant_rank": 2,
+          "latency_ms": 9.1132
+        },
+        {
+          "id": "q020",
+          "question": "Explain the difference between TIR and WV channels.",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 44.8131
+        },
+        {
+          "id": "q021",
+          "question": "What is the swath width of Oceansat-2 OCM?",
+          "expected_sources": [
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_FLH_ATBD.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_FLH_ATBD.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_FLH_ATBD.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 9.5202
+        },
+        {
+          "id": "q059",
+          "question": "How many products does the knowledge graph contain for INSAT-3D?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 13.4948
+        },
+        {
+          "id": "q028",
+          "question": "tell me abot SST from INSAT-3D",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 2,
+          "latency_ms": 8.8583
+        },
+        {
+          "id": "q015",
+          "question": "What is the spatial resolution of INSAT-3D products?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 18.083
+        },
+        {
+          "id": "q047",
+          "question": "What instruments does ScatSat-1 carry?",
+          "expected_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf"
+          ],
+          "retrieved_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "scatsat_level4_dataproducts.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 20.2958
+        },
+        {
+          "id": "q056",
+          "question": "What is the relationship between INSAT-3D and weather forecasting?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 7.9964
+        },
+        {
+          "id": "q050",
+          "question": "Which algorithms are used for NDVI computation?",
+          "expected_sources": [
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 5.3253
+        },
+        {
+          "id": "q023",
+          "question": "Compare INSAT-3D and INSAT-3DR capabilities.",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 37.0485
+        },
+        {
+          "id": "q009",
+          "question": "Which products does INSAT-3D provide?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 17.707
+        },
+        {
+          "id": "q053",
+          "question": "Which satellites observe chlorophyll concentration?",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 8.0723
+        },
+        {
+          "id": "q036",
+          "question": "Tell me about Oceansat-3 and its rainfall products.",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf"
+          ],
+          "retrieved_sources": [
+            "SCAT_Upwelling_Index_ATBD.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "HEM_rain-revised-atbd.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 14.3897
+        },
+        {
+          "id": "q011",
+          "question": "What products are available for Oceansat-2?",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "SCAT_Upwelling_Index_ATBD.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_FLH_ATBD.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 5.8322
+        },
+        {
+          "id": "q060",
+          "question": "What is WV channel and how is it used?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 9.3467
+        },
+        {
+          "id": "q012",
+          "question": "Explain how SST is measured from satellites.",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 9.1753
+        },
+        {
+          "id": "q024",
+          "question": "What is the temporal resolution of SST products?",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 21.3749
+        },
+        {
+          "id": "q018",
+          "question": "How is rainfall retrieval performed?",
+          "expected_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "retrieved_sources": [
+            "MT_ATBD_ver3_Final2.pdf",
+            "HEM_rain-revised-atbd.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf"
+          ],
+          "first_relevant_rank": 2,
+          "latency_ms": 8.3092
+        },
+        {
+          "id": "q058",
+          "question": "What regions does ScatSat-1 cover for wind measurements?",
+          "expected_sources": [
+            "scatsat_level4_dataproducts.pdf"
+          ],
+          "retrieved_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 4.771
+        },
+        {
+          "id": "q019",
+          "question": "What regions does INSAT-3D cover?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 6.5952
+        }
+      ]
+    },
+    "bm25": {
+      "strategy": "bm25",
+      "metrics": {
+        "n_queries": 24,
+        "failed_queries": 6,
+        "source_hit@1": 0.5833,
+        "source_hit@3": 0.75,
+        "source_hit@5": 0.75,
+        "mrr": 0.6528,
+        "mean_latency_ms": 16.191,
+        "median_latency_ms": 15.29,
+        "p95_latency_ms": 24.259
+      },
+      "per_query": [
+        {
+          "id": "q017",
+          "question": "What parameters does the INSAT-3D sounder measure?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf"
+          ],
+          "first_relevant_rank": 2,
+          "latency_ms": 21.2781
+        },
+        {
+          "id": "q039",
+          "question": "What is the relationship between SARAL-AltiKa and ocean topography measurements?",
+          "expected_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf"
+          ],
+          "retrieved_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 20.7822
+        },
+        {
+          "id": "q055",
+          "question": "How does atmospheric correction work for ocean color?",
+          "expected_sources": [
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf"
+          ],
+          "retrieved_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 11.0118
+        },
+        {
+          "id": "q014",
+          "question": "How does cloud detection work in satellite imagery?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 20.6815
+        },
+        {
+          "id": "q035",
+          "question": "What products does INSAT-3D provide and how is SST generated?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 17.1982
+        },
+        {
+          "id": "q020",
+          "question": "Explain the difference between TIR and WV channels.",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 11.2319
+        },
+        {
+          "id": "q021",
+          "question": "What is the swath width of Oceansat-2 OCM?",
+          "expected_sources": [
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 22.0728
+        },
+        {
+          "id": "q059",
+          "question": "How many products does the knowledge graph contain for INSAT-3D?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "MT_ATBD_ver3_Final2.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 12.9724
+        },
+        {
+          "id": "q028",
+          "question": "tell me abot SST from INSAT-3D",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 8.7479
+        },
+        {
+          "id": "q015",
+          "question": "What is the spatial resolution of INSAT-3D products?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 2,
+          "latency_ms": 17.8346
+        },
+        {
+          "id": "q047",
+          "question": "What instruments does ScatSat-1 carry?",
+          "expected_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf"
+          ],
+          "retrieved_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 8.6976
+        },
+        {
+          "id": "q056",
+          "question": "What is the relationship between INSAT-3D and weather forecasting?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 14.324
+        },
+        {
+          "id": "q050",
+          "question": "Which algorithms are used for NDVI computation?",
+          "expected_sources": [
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 8.8286
+        },
+        {
+          "id": "q023",
+          "question": "Compare INSAT-3D and INSAT-3DR capabilities.",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 10.8516
+        },
+        {
+          "id": "q009",
+          "question": "Which products does INSAT-3D provide?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "retrieved_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "INSAT3D_Products.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 13.4898
+        },
+        {
+          "id": "q053",
+          "question": "Which satellites observe chlorophyll concentration?",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 16.2555
+        },
+        {
+          "id": "q036",
+          "question": "Tell me about Oceansat-3 and its rainfall products.",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 29.606
+        },
+        {
+          "id": "q011",
+          "question": "What products are available for Oceansat-2?",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 19.1146
+        },
+        {
+          "id": "q060",
+          "question": "What is WV channel and how is it used?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 31.9559
+        },
+        {
+          "id": "q012",
+          "question": "Explain how SST is measured from satellites.",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 21.7369
+        },
+        {
+          "id": "q024",
+          "question": "What is the temporal resolution of SST products?",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 24.2588
+        },
+        {
+          "id": "q018",
+          "question": "How is rainfall retrieval performed?",
+          "expected_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "retrieved_sources": [
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 7.3434
+        },
+        {
+          "id": "q058",
+          "question": "What regions does ScatSat-1 cover for wind measurements?",
+          "expected_sources": [
+            "scatsat_level4_dataproducts.pdf"
+          ],
+          "retrieved_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "HEM_rain-revised-atbd.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 11.0697
+        },
+        {
+          "id": "q019",
+          "question": "What regions does INSAT-3D cover?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT3D_Products.pdf",
+            "HEM_rain-revised-atbd.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 7.2446
+        }
+      ]
+    },
+    "hybrid_equal": {
+      "strategy": "hybrid_equal",
+      "metrics": {
+        "n_queries": 24,
+        "failed_queries": 5,
+        "source_hit@1": 0.5,
+        "source_hit@3": 0.625,
+        "source_hit@5": 0.75,
+        "mrr": 0.5816,
+        "mean_latency_ms": 24.854,
+        "median_latency_ms": 23.121,
+        "p95_latency_ms": 40.516
+      },
+      "per_query": [
+        {
+          "id": "q017",
+          "question": "What parameters does the INSAT-3D sounder measure?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT3D_Products.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf"
+          ],
+          "first_relevant_rank": 5,
+          "latency_ms": 17.3834
+        },
+        {
+          "id": "q039",
+          "question": "What is the relationship between SARAL-AltiKa and ocean topography measurements?",
+          "expected_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf"
+          ],
+          "retrieved_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 25.3855
+        },
+        {
+          "id": "q055",
+          "question": "How does atmospheric correction work for ocean color?",
+          "expected_sources": [
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_POC_ATBD.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 43.3437
+        },
+        {
+          "id": "q014",
+          "question": "How does cloud detection work in satellite imagery?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_AOD_ATBD_revised.doc.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_AOD_ATBD_revised.doc.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 30.7625
+        },
+        {
+          "id": "q035",
+          "question": "What products does INSAT-3D provide and how is SST generated?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 51.2181
+        },
+        {
+          "id": "q020",
+          "question": "Explain the difference between TIR and WV channels.",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 15.2874
+        },
+        {
+          "id": "q021",
+          "question": "What is the swath width of Oceansat-2 OCM?",
+          "expected_sources": [
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_FLH_ATBD.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "OCM_FLH_ATBD.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "OCM_FLH_ATBD.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 23.1678
+        },
+        {
+          "id": "q059",
+          "question": "How many products does the knowledge graph contain for INSAT-3D?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 19.9914
+        },
+        {
+          "id": "q028",
+          "question": "tell me abot SST from INSAT-3D",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 22.194
+        },
+        {
+          "id": "q015",
+          "question": "What is the spatial resolution of INSAT-3D products?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 4,
+          "latency_ms": 31.8531
+        },
+        {
+          "id": "q047",
+          "question": "What instruments does ScatSat-1 carry?",
+          "expected_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf"
+          ],
+          "retrieved_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "INSAT3D_Products.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 12.8382
+        },
+        {
+          "id": "q056",
+          "question": "What is the relationship between INSAT-3D and weather forecasting?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 2,
+          "latency_ms": 40.5158
+        },
+        {
+          "id": "q050",
+          "question": "Which algorithms are used for NDVI computation?",
+          "expected_sources": [
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 19.1044
+        },
+        {
+          "id": "q023",
+          "question": "Compare INSAT-3D and INSAT-3DR capabilities.",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 12.9469
+        },
+        {
+          "id": "q009",
+          "question": "Which products does INSAT-3D provide?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 7,
+          "latency_ms": 23.0736
+        },
+        {
+          "id": "q053",
+          "question": "Which satellites observe chlorophyll concentration?",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 18.1435
+        },
+        {
+          "id": "q036",
+          "question": "Tell me about Oceansat-3 and its rainfall products.",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf"
+          ],
+          "retrieved_sources": [
+            "SCAT_Upwelling_Index_ATBD.pdf",
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "HEM_rain-revised-atbd.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 31.5058
+        },
+        {
+          "id": "q011",
+          "question": "What products are available for Oceansat-2?",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "SCAT_Upwelling_Index_ATBD.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "OCM_FLH_ATBD.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "OCM_FLH_ATBD.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 26.782
+        },
+        {
+          "id": "q060",
+          "question": "What is WV channel and how is it used?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 27.7928
+        },
+        {
+          "id": "q012",
+          "question": "Explain how SST is measured from satellites.",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 16.7412
+        },
+        {
+          "id": "q024",
+          "question": "What is the temporal resolution of SST products?",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 26.4754
+        },
+        {
+          "id": "q018",
+          "question": "How is rainfall retrieval performed?",
+          "expected_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "retrieved_sources": [
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "HEM_rain-revised-atbd.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 5,
+          "latency_ms": 18.8875
+        },
+        {
+          "id": "q058",
+          "question": "What regions does ScatSat-1 cover for wind measurements?",
+          "expected_sources": [
+            "scatsat_level4_dataproducts.pdf"
+          ],
+          "retrieved_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "HEM_rain-revised-atbd.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 24.438
+        },
+        {
+          "id": "q019",
+          "question": "What regions does INSAT-3D cover?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT3D_Products.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "HEM_rain-revised-atbd.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 16.6576
+        }
+      ]
+    },
+    "hybrid_dense_weighted": {
+      "strategy": "hybrid_dense_weighted",
+      "metrics": {
+        "n_queries": 24,
+        "failed_queries": 6,
+        "source_hit@1": 0.5,
+        "source_hit@3": 0.625,
+        "source_hit@5": 0.6667,
+        "mrr": 0.5712,
+        "mean_latency_ms": 26.264,
+        "median_latency_ms": 24.415,
+        "p95_latency_ms": 39.85
+      },
+      "per_query": [
+        {
+          "id": "q017",
+          "question": "What parameters does the INSAT-3D sounder measure?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 23.8752
+        },
+        {
+          "id": "q039",
+          "question": "What is the relationship between SARAL-AltiKa and ocean topography measurements?",
+          "expected_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf"
+          ],
+          "retrieved_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 41.2903
+        },
+        {
+          "id": "q055",
+          "question": "How does atmospheric correction work for ocean color?",
+          "expected_sources": [
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_POC_ATBD.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "OCM_POC_ATBD.pdf",
+            "OCM_IOPS_ATBD.pdf"
+          ],
+          "first_relevant_rank": 6,
+          "latency_ms": 29.8682
+        },
+        {
+          "id": "q014",
+          "question": "How does cloud detection work in satellite imagery?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_AOD_ATBD_revised.doc.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_AOD_ATBD_revised.doc.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 2,
+          "latency_ms": 17.3541
+        },
+        {
+          "id": "q035",
+          "question": "What products does INSAT-3D provide and how is SST generated?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 24.9538
+        },
+        {
+          "id": "q020",
+          "question": "Explain the difference between TIR and WV channels.",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 37.6554
+        },
+        {
+          "id": "q021",
+          "question": "What is the swath width of Oceansat-2 OCM?",
+          "expected_sources": [
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_FLH_ATBD.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_FLH_ATBD.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_FLH_ATBD.pdf",
+            "SCAT_Upwelling_Index_ATBD.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_AOD_ATBD V1_1.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 19.4988
+        },
+        {
+          "id": "q059",
+          "question": "How many products does the knowledge graph contain for INSAT-3D?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 8,
+          "latency_ms": 40.5504
+        },
+        {
+          "id": "q028",
+          "question": "tell me abot SST from INSAT-3D",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 26.8973
+        },
+        {
+          "id": "q015",
+          "question": "What is the spatial resolution of INSAT-3D products?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 33.9962
+        },
+        {
+          "id": "q047",
+          "question": "What instruments does ScatSat-1 carry?",
+          "expected_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf"
+          ],
+          "retrieved_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SAPHIR_L1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 20.5068
+        },
+        {
+          "id": "q056",
+          "question": "What is the relationship between INSAT-3D and weather forecasting?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 39.8502
+        },
+        {
+          "id": "q050",
+          "question": "Which algorithms are used for NDVI computation?",
+          "expected_sources": [
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 29.0614
+        },
+        {
+          "id": "q023",
+          "question": "Compare INSAT-3D and INSAT-3DR capabilities.",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 18.711
+        },
+        {
+          "id": "q009",
+          "question": "Which products does INSAT-3D provide?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 18.6617
+        },
+        {
+          "id": "q053",
+          "question": "Which satellites observe chlorophyll concentration?",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 20.9296
+        },
+        {
+          "id": "q036",
+          "question": "Tell me about Oceansat-3 and its rainfall products.",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf"
+          ],
+          "retrieved_sources": [
+            "SCAT_Upwelling_Index_ATBD.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "HEM_rain-revised-atbd.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "HEM_rain-revised-atbd.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 26.033
+        },
+        {
+          "id": "q011",
+          "question": "What products are available for Oceansat-2?",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "SCAT_Upwelling_Index_ATBD.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_FLH_ATBD.pdf",
+            "OCM_FLH_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_IOPS_ATBD.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 17.2342
+        },
+        {
+          "id": "q060",
+          "question": "What is WV channel and how is it used?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 17.2705
+        },
+        {
+          "id": "q012",
+          "question": "Explain how SST is measured from satellites.",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 18.5358
+        },
+        {
+          "id": "q024",
+          "question": "What is the temporal resolution of SST products?",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 36.7033
+        },
+        {
+          "id": "q018",
+          "question": "How is rainfall retrieval performed?",
+          "expected_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "retrieved_sources": [
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "HEM_rain-revised-atbd.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf"
+          ],
+          "first_relevant_rank": 4,
+          "latency_ms": 21.9577
+        },
+        {
+          "id": "q058",
+          "question": "What regions does ScatSat-1 cover for wind measurements?",
+          "expected_sources": [
+            "scatsat_level4_dataproducts.pdf"
+          ],
+          "retrieved_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Analysed-Winds.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 19.4287
+        },
+        {
+          "id": "q019",
+          "question": "What regions does INSAT-3D cover?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 29.507
+        }
+      ]
+    },
+    "hybrid_bm25_weighted": {
+      "strategy": "hybrid_bm25_weighted",
+      "metrics": {
+        "n_queries": 24,
+        "failed_queries": 6,
+        "source_hit@1": 0.5417,
+        "source_hit@3": 0.6667,
+        "source_hit@5": 0.75,
+        "mrr": 0.6181,
+        "mean_latency_ms": 29.372,
+        "median_latency_ms": 24.886,
+        "p95_latency_ms": 53.86
+      },
+      "per_query": [
+        {
+          "id": "q017",
+          "question": "What parameters does the INSAT-3D sounder measure?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "MT_ATBD_ver3_Final2.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 21.319
+        },
+        {
+          "id": "q039",
+          "question": "What is the relationship between SARAL-AltiKa and ocean topography measurements?",
+          "expected_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf"
+          ],
+          "retrieved_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 40.7211
+        },
+        {
+          "id": "q055",
+          "question": "How does atmospheric correction work for ocean color?",
+          "expected_sources": [
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf"
+          ],
+          "retrieved_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 22.1228
+        },
+        {
+          "id": "q014",
+          "question": "How does cloud detection work in satellite imagery?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 4,
+          "latency_ms": 31.8428
+        },
+        {
+          "id": "q035",
+          "question": "What products does INSAT-3D provide and how is SST generated?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 34.6625
+        },
+        {
+          "id": "q020",
+          "question": "Explain the difference between TIR and WV channels.",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 17.4443
+        },
+        {
+          "id": "q021",
+          "question": "What is the swath width of Oceansat-2 OCM?",
+          "expected_sources": [
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 29.352
+        },
+        {
+          "id": "q059",
+          "question": "How many products does the knowledge graph contain for INSAT-3D?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "MT_ATBD_ver3_Final2.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 53.8602
+        },
+        {
+          "id": "q028",
+          "question": "tell me abot SST from INSAT-3D",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 68.1106
+        },
+        {
+          "id": "q015",
+          "question": "What is the spatial resolution of INSAT-3D products?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 2,
+          "latency_ms": 60.1564
+        },
+        {
+          "id": "q047",
+          "question": "What instruments does ScatSat-1 carry?",
+          "expected_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf"
+          ],
+          "retrieved_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "OCM_AOD_ATBD V1_1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 16.7101
+        },
+        {
+          "id": "q056",
+          "question": "What is the relationship between INSAT-3D and weather forecasting?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "HEM_rain-revised-atbd.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 25.7262
+        },
+        {
+          "id": "q050",
+          "question": "Which algorithms are used for NDVI computation?",
+          "expected_sources": [
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "OCM_POC_ATBD.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 25.4697
+        },
+        {
+          "id": "q023",
+          "question": "Compare INSAT-3D and INSAT-3DR capabilities.",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "MT_ATBD_ver3_Final2.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 24.3365
+        },
+        {
+          "id": "q009",
+          "question": "Which products does INSAT-3D provide?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "INSAT3D_Products.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 4,
+          "latency_ms": 15.7533
+        },
+        {
+          "id": "q053",
+          "question": "Which satellites observe chlorophyll concentration?",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 16.8755
+        },
+        {
+          "id": "q036",
+          "question": "Tell me about Oceansat-3 and its rainfall products.",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf"
+          ],
+          "retrieved_sources": [
+            "SCAT_Upwelling_Index_ATBD.pdf",
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "mosdac-data-guidelines_english.pdf",
+            "MT_ATBD_ver3_Final2.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 21.6231
+        },
+        {
+          "id": "q011",
+          "question": "What products are available for Oceansat-2?",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "Analysed-Winds.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 18.1159
+        },
+        {
+          "id": "q060",
+          "question": "What is WV channel and how is it used?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SCAT_Upwelling_Index_ATBD.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 23.9567
+        },
+        {
+          "id": "q012",
+          "question": "Explain how SST is measured from satellites.",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 18.6676
+        },
+        {
+          "id": "q024",
+          "question": "What is the temporal resolution of SST products?",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 35.0976
+        },
+        {
+          "id": "q018",
+          "question": "How is rainfall retrieval performed?",
+          "expected_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "retrieved_sources": [
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 21.3808
+        },
+        {
+          "id": "q058",
+          "question": "What regions does ScatSat-1 cover for wind measurements?",
+          "expected_sources": [
+            "scatsat_level4_dataproducts.pdf"
+          ],
+          "retrieved_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "HEM_rain-revised-atbd.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "INSAT3D_Products.pdf",
+            "Analysed-Winds.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 36.1863
+        },
+        {
+          "id": "q019",
+          "question": "What regions does INSAT-3D cover?",
+          "expected_sources": [
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT3D_Products.pdf",
+            "HEM_rain-revised-atbd.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 2,
+          "latency_ms": 25.4349
+        }
+      ]
+    }
+  },
+  "selected_hybrid": {
+    "name": "hybrid_bm25_weighted",
+    "dense_weight": 0.25,
+    "bm25_weight": 0.75,
+    "frozen_before_held_out": true
+  },
+  "held_out": {
+    "dense": {
+      "strategy": "dense",
+      "metrics": {
+        "n_queries": 15,
+        "failed_queries": 7,
+        "source_hit@1": 0.3333,
+        "source_hit@3": 0.4,
+        "source_hit@5": 0.5333,
+        "mrr": 0.3856,
+        "mean_latency_ms": 6.009,
+        "median_latency_ms": 5.585,
+        "p95_latency_ms": 8.083
+      },
+      "per_query": [
+        {
+          "id": "q040",
+          "question": "How do Cartosat products relate to land surface monitoring?",
+          "expected_sources": [
+            "OCM_AOD_ATBD V1_1.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_AOD_ATBD V1_1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "OCM_Vegetation_Indices_ATBD.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 4.8098
+        },
+        {
+          "id": "q038",
+          "question": "Explain cloud motion vectors from INSAT-3D and their applications.",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 8.0827
+        },
+        {
+          "id": "q013",
+          "question": "Tell me about ocean color products from MOSDAC.",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "mosdac-data-guidelines_english.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "OCM_POC_ATBD.pdf",
+            "mosdac-data-guidelines_english.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 11.4227
+        },
+        {
+          "id": "q010",
+          "question": "Which satellites observe rainfall?",
+          "expected_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "MT_ATBD_ver3_Final2.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 5.5462
+        },
+        {
+          "id": "q049",
+          "question": "What are the products related to ocean temperature?",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_IOPS_ATBD.pdf",
+            "OCM_POC_ATBD.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "OCM_POC_ATBD.pdf",
+            "OCM_IOPS_ATBD.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 5.1515
+        },
+        {
+          "id": "q037",
+          "question": "Which parameters does Megha-Tropiques observe and how are they measured?",
+          "expected_sources": [
+            "MT_ATBD_ver3_Final2.pdf",
+            "SAPHIR_L1.pdf"
+          ],
+          "retrieved_sources": [
+            "MT_ATBD_ver3_Final2.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "MT_ATBD_ver3_Final2.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 5.9895
+        },
+        {
+          "id": "q052",
+          "question": "List all products from ScatSat-1",
+          "expected_sources": [
+            "scatsat_level4_dataproducts.pdf"
+          ],
+          "retrieved_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf",
+            "scatsat_level4_dataproducts.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 4.1368
+        },
+        {
+          "id": "q051",
+          "question": "What is the difference between Rainfall and Precipitation products?",
+          "expected_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "first_relevant_rank": 4,
+          "latency_ms": 5.8025
+        },
+        {
+          "id": "q054",
+          "question": "What is the role of GSAT-31 in data relay?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 5,
+          "latency_ms": 5.827
+        },
+        {
+          "id": "q027",
+          "question": "whihc sattelites observ rain",
+          "expected_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "retrieved_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 5.5855
+        },
+        {
+          "id": "q022",
+          "question": "Which products use the ATBD algorithm?",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "HEM_rain-revised-atbd.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 5.0228
+        },
+        {
+          "id": "q057",
+          "question": "Describe the cloud detection algorithm used in Oceansat-2.",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 6.7834
+        },
+        {
+          "id": "q025",
+          "question": "How does water vapour estimation work?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "MT_ATBD_ver3_Final2.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 5.1129
+        },
+        {
+          "id": "q048",
+          "question": "Describe the Kalpana-1 mission objectives.",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "INSAT3D_Products.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 5.0446
+        },
+        {
+          "id": "q016",
+          "question": "Which satellites carry imaging radiometers?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 5.8192
+        }
+      ]
+    },
+    "bm25": {
+      "strategy": "bm25",
+      "metrics": {
+        "n_queries": 15,
+        "failed_queries": 6,
+        "source_hit@1": 0.1333,
+        "source_hit@3": 0.4667,
+        "source_hit@5": 0.6,
+        "mrr": 0.3,
+        "mean_latency_ms": 14.211,
+        "median_latency_ms": 14.287,
+        "p95_latency_ms": 20.893
+      },
+      "per_query": [
+        {
+          "id": "q040",
+          "question": "How do Cartosat products relate to land surface monitoring?",
+          "expected_sources": [
+            "OCM_AOD_ATBD V1_1.pdf"
+          ],
+          "retrieved_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "mosdac-data-guidelines_english.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 28.0986
+        },
+        {
+          "id": "q038",
+          "question": "Explain cloud motion vectors from INSAT-3D and their applications.",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 15.4039
+        },
+        {
+          "id": "q013",
+          "question": "Tell me about ocean color products from MOSDAC.",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "mosdac-data-guidelines_english.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "OCM_FLH_ATBD.pdf",
+            "OCM_POC_ATBD.pdf",
+            "mosdac-data-guidelines_english.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 11.6101
+        },
+        {
+          "id": "q010",
+          "question": "Which satellites observe rainfall?",
+          "expected_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "OCM_AOD_ATBD V1_1.pdf"
+          ],
+          "first_relevant_rank": 4,
+          "latency_ms": 5.2625
+        },
+        {
+          "id": "q049",
+          "question": "What are the products related to ocean temperature?",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 20.8933
+        },
+        {
+          "id": "q037",
+          "question": "Which parameters does Megha-Tropiques observe and how are they measured?",
+          "expected_sources": [
+            "MT_ATBD_ver3_Final2.pdf",
+            "SAPHIR_L1.pdf"
+          ],
+          "retrieved_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 18.858
+        },
+        {
+          "id": "q052",
+          "question": "List all products from ScatSat-1",
+          "expected_sources": [
+            "scatsat_level4_dataproducts.pdf"
+          ],
+          "retrieved_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 10.3485
+        },
+        {
+          "id": "q051",
+          "question": "What is the difference between Rainfall and Precipitation products?",
+          "expected_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 18.2616
+        },
+        {
+          "id": "q054",
+          "question": "What is the role of GSAT-31 in data relay?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf"
+          ],
+          "first_relevant_rank": 2,
+          "latency_ms": 17.6604
+        },
+        {
+          "id": "q027",
+          "question": "whihc sattelites observ rain",
+          "expected_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "first_relevant_rank": 2,
+          "latency_ms": 8.3219
+        },
+        {
+          "id": "q022",
+          "question": "Which products use the ATBD algorithm?",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "HEM_rain-revised-atbd.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 8.4468
+        },
+        {
+          "id": "q057",
+          "question": "Describe the cloud detection algorithm used in Oceansat-2.",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 12.4021
+        },
+        {
+          "id": "q025",
+          "question": "How does water vapour estimation work?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_FLH_ATBD.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 4,
+          "latency_ms": 6.5567
+        },
+        {
+          "id": "q048",
+          "question": "Describe the Kalpana-1 mission objectives.",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 16.7578
+        },
+        {
+          "id": "q016",
+          "question": "Which satellites carry imaging radiometers?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 14.2873
+        }
+      ]
+    },
+    "hybrid_bm25_weighted": {
+      "strategy": "hybrid_bm25_weighted",
+      "metrics": {
+        "n_queries": 15,
+        "failed_queries": 5,
+        "source_hit@1": 0.2667,
+        "source_hit@3": 0.4667,
+        "source_hit@5": 0.6667,
+        "mrr": 0.4056,
+        "mean_latency_ms": 28.883,
+        "median_latency_ms": 24.944,
+        "p95_latency_ms": 51.721
+      },
+      "per_query": [
+        {
+          "id": "q040",
+          "question": "How do Cartosat products relate to land surface monitoring?",
+          "expected_sources": [
+            "OCM_AOD_ATBD V1_1.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_AOD_ATBD V1_1.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "mosdac-data-guidelines_english.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 15.9052
+        },
+        {
+          "id": "q038",
+          "question": "Explain cloud motion vectors from INSAT-3D and their applications.",
+          "expected_sources": [
+            "INSAT3D_Products.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 26.6064
+        },
+        {
+          "id": "q013",
+          "question": "Tell me about ocean color products from MOSDAC.",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "mosdac-data-guidelines_english.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "OCM_FLH_ATBD.pdf",
+            "OCM_POC_ATBD.pdf",
+            "mosdac-data-guidelines_english.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "OCM_POC_ATBD.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 51.7208
+        },
+        {
+          "id": "q010",
+          "question": "Which satellites observe rainfall?",
+          "expected_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf"
+          ],
+          "first_relevant_rank": 4,
+          "latency_ms": 56.9477
+        },
+        {
+          "id": "q049",
+          "question": "What are the products related to ocean temperature?",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_FLH_ATBD.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 35.0363
+        },
+        {
+          "id": "q037",
+          "question": "Which parameters does Megha-Tropiques observe and how are they measured?",
+          "expected_sources": [
+            "MT_ATBD_ver3_Final2.pdf",
+            "SAPHIR_L1.pdf"
+          ],
+          "retrieved_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "MT_ATBD_ver3_Final2.pdf"
+          ],
+          "first_relevant_rank": 3,
+          "latency_ms": 23.5481
+        },
+        {
+          "id": "q052",
+          "question": "List all products from ScatSat-1",
+          "expected_sources": [
+            "scatsat_level4_dataproducts.pdf"
+          ],
+          "retrieved_sources": [
+            "scatsat_level4_dataproducts.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf",
+            "scatsat_level4_dataproducts.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "INSAT-3DS_Operational_Products_V1.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 19.6729
+        },
+        {
+          "id": "q051",
+          "question": "What is the difference between Rainfall and Precipitation products?",
+          "expected_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "retrieved_sources": [
+            "MT_ATBD_ver3_Final2.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 2,
+          "latency_ms": 41.4348
+        },
+        {
+          "id": "q054",
+          "question": "What is the role of GSAT-31 in data relay?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "MT_ATBD_ver3_Final2.pdf"
+          ],
+          "first_relevant_rank": 2,
+          "latency_ms": 35.3015
+        },
+        {
+          "id": "q027",
+          "question": "whihc sattelites observ rain",
+          "expected_sources": [
+            "HEM_rain-revised-atbd.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf"
+          ],
+          "first_relevant_rank": 1,
+          "latency_ms": 17.2865
+        },
+        {
+          "id": "q022",
+          "question": "Which products use the ATBD algorithm?",
+          "expected_sources": [
+            "ATBD_INSAT-3D_SST_REV_V1.1.pdf",
+            "HEM_rain-revised-atbd.pdf"
+          ],
+          "retrieved_sources": [
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "SALP-ST-M-EA-15839-CN_0202[1]_vol20_products.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "ATBD-for-saphir-rain-ver2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "scatsat_level4_dataproducts.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 24.4878
+        },
+        {
+          "id": "q057",
+          "question": "Describe the cloud detection algorithm used in Oceansat-2.",
+          "expected_sources": [
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf"
+          ],
+          "retrieved_sources": [
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "Incremental-ATBD-12Feb2020.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 24.9439
+        },
+        {
+          "id": "q025",
+          "question": "How does water vapour estimation work?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT3D_Products.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_AOD_ATBD V1_1.pdf",
+            "OCM_FLH_ATBD.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "first_relevant_rank": 4,
+          "latency_ms": 25.2114
+        },
+        {
+          "id": "q048",
+          "question": "Describe the Kalpana-1 mission objectives.",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "INSAT_3D_ATBD_MAY_2015.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "SALP-MU-M-OP-15984-CN_0102[1]_handbook.pdf",
+            "MT_ATBD_ver3_Final2.pdf"
+          ],
+          "first_relevant_rank": 4,
+          "latency_ms": 15.4726
+        },
+        {
+          "id": "q016",
+          "question": "Which satellites carry imaging radiometers?",
+          "expected_sources": [
+            "INSAT_3D_ATBD_MAY_2015.pdf"
+          ],
+          "retrieved_sources": [
+            "OCM_AOD_ATBD V1_1.pdf",
+            "MT_ATBD_ver3_Final2.pdf",
+            "OCM_IOPS_ATBD.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf",
+            "OCM_AOD_ATBD V1_1.pdf",
+            "ATBD_AnalysedCHL_GlobalOcean.pdf",
+            "OCM_AnalysedCHL_GlobalOcean_ATVDv1.0.1.pdf",
+            "ATBD_SCAT_v1_fuldoc2.pdf"
+          ],
+          "first_relevant_rank": null,
+          "latency_ms": 19.6702
+        }
+      ]
+    }
+  }
+}
