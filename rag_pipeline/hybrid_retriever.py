@@ -6,15 +6,21 @@ Deduplicates by canonical chunk ID and preserves source metadata, dense rank/sco
 BM25 rank/score, and fused RRF score.
 """
 import logging
-import os
 import threading
-from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Dict, List, Optional, Set
 
 logger = logging.getLogger(__name__)
 
 _lock = threading.Lock()
 _hybrid_retriever = None
+
+
+def _dense_chunk_id(vectorstore, document) -> str:
+    """Resolve a dense search result to the FAISS docstore's canonical UUID."""
+    for doc_id, candidate in vectorstore.docstore._dict.items():
+        if candidate is document:
+            return str(doc_id)
+    raise RuntimeError("Dense result is not the FAISS docstore document")
 
 
 def reciprocal_rank_fusion(
@@ -41,11 +47,9 @@ def reciprocal_rank_fusion(
 
     n_lists = len(ranked_lists)
     if weights is None:
-        weights = [1.0 / n_lists] * n_lists
-    else:
-        # Normalize weights to sum to 1
-        total = sum(weights)
-        weights = [w / total for w in weights]
+        weights = [1.0] * n_lists
+    elif len(weights) != n_lists or any(weight < 0 for weight in weights):
+        raise ValueError("weights must be non-negative and match ranked_lists")
 
     # Accumulate RRF scores per chunk ID
     rrf_scores: Dict[str, float] = {}
@@ -54,11 +58,16 @@ def reciprocal_rank_fusion(
     bm25_ranks: Dict[str, int] = {}
     dense_scores: Dict[str, float] = {}
     bm25_scores: Dict[str, float] = {}
+    first_seen: Dict[str, int] = {}
 
     for list_idx, ranked_list in enumerate(ranked_lists):
         weight = weights[list_idx]
+        seen_in_list = set()
         for rank, item in enumerate(ranked_list):
             chunk_id = item["id"]
+            if chunk_id in seen_in_list:
+                continue
+            seen_in_list.add(chunk_id)
             rrf_score = weight / (k + rank + 1)  # rank is 1-indexed
 
             if chunk_id in rrf_scores:
@@ -66,6 +75,7 @@ def reciprocal_rank_fusion(
             else:
                 rrf_scores[chunk_id] = rrf_score
                 chunk_data[chunk_id] = item
+                first_seen[chunk_id] = len(first_seen)
 
             # Track ranks and scores per retrieval source
             if list_idx == 0:  # Dense (FAISS)
@@ -76,7 +86,7 @@ def reciprocal_rank_fusion(
                 bm25_scores[chunk_id] = item.get("score", 0.0)
 
     # Sort by RRF score
-    sorted_ids = sorted(rrf_scores.keys(), key=lambda x: rrf_scores[x], reverse=True)
+    sorted_ids = sorted(rrf_scores, key=lambda x: (-rrf_scores[x], first_seen[x]))
 
     results = []
     for rank, chunk_id in enumerate(sorted_ids):
@@ -149,7 +159,7 @@ class HybridRetriever:
             dense_list = []
             for doc, score in dense_results:
                 dense_list.append({
-                    "id": doc.metadata.get("source", "") + ":" + str(hash(doc.page_content)[:8]),
+                    "id": _dense_chunk_id(vectorstore, doc),
                     "source": doc.metadata.get("source", ""),
                     "text": doc.page_content,
                     "score": float(1.0 / (1.0 + float(score))),  # Convert L2 distance
@@ -173,27 +183,11 @@ class HybridRetriever:
             logger.warning("BM25 retrieval failed: %s", e)
             bm25_list = []
 
-        # Fuse with RRF
-        if dense_list and bm25_list:
-            results = reciprocal_rank_fusion(
-                [dense_list, bm25_list],
-                k=self.rrf_k,
-                weights=[self.dense_weight, self.bm25_weight],
-            )
-        elif dense_list:
-            # Only dense available
-            for i, r in enumerate(dense_list):
-                r["rrf_score"] = r.get("score", 0.0)
-                r["rank"] = i + 1
-            results = dense_list
-        elif bm25_list:
-            # Only BM25 available
-            for i, r in enumerate(bm25_list):
-                r["rrf_score"] = r.get("score", 0.0)
-                r["rank"] = i + 1
-            results = bm25_list
-        else:
-            results = []
+        results = reciprocal_rank_fusion(
+            [dense_list, bm25_list],
+            k=self.rrf_k,
+            weights=[self.dense_weight, self.bm25_weight],
+        )
 
         return results[:k]
 
@@ -211,13 +205,12 @@ class HybridRetriever:
         """
         results = self.search(query, k=k * 2, dense_query=dense_query, bm25_query=bm25_query)
 
-        # Deduplicate by source
-        seen_sources: Set[str] = set()
+        # Fusion already deduplicates by chunk identity; preserve sibling chunks.
+        seen_ids: Set[str] = set()
         deduped = []
         for r in results:
-            source = r.get("source", "")
-            if source not in seen_sources:
-                seen_sources.add(source)
+            if r["id"] not in seen_ids:
+                seen_ids.add(r["id"])
                 deduped.append(r)
 
         return deduped[:k]
